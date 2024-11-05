@@ -9,14 +9,29 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    animationpreviewform.cpp \
+    colormanagementform.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    spritecanvasform.cpp \
+    timelineform.cpp \
+    toolbarform.cpp
 
 HEADERS += \
-    mainwindow.h
+    animationpreviewform.h \
+    colormanagementform.h \
+    mainwindow.h \
+    spritecanvasform.h \
+    timelineform.h \
+    toolbarform.h
 
 FORMS += \
-    mainwindow.ui
+    animationpreviewform.ui \
+    colormanagementform.ui \
+    mainwindow.ui \
+    spritecanvasform.ui \
+    timelineform.ui \
+    toolbarform.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
