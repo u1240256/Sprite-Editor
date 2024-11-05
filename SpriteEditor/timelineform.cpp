@@ -8,8 +8,8 @@ TimelineForm::TimelineForm(QWidget *parent)
 {
     ui->setupUi(this);
     for(int i = 0; i < 10; i++) {
-        QLabel label("Hey");
-        ui->frameTimelineLayout->addWidget(&label);
+        QLabel* label = new QLabel("Hey");
+        ui->frameTimelineLayout->addWidget(label);
     }
 }
 
