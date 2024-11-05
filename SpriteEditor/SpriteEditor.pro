@@ -10,20 +10,32 @@ CONFIG += c++17
 
 SOURCES += \
     animationpreviewform.cpp \
+    animationpreviewmodel.cpp \
     colormanagementform.cpp \
+    colormanagementmodel.cpp \
+    framemanager.cpp \
     main.cpp \
     mainwindow.cpp \
     spritecanvasform.cpp \
+    spritecanvasmodel.cpp \
     timelineform.cpp \
-    toolbarform.cpp
+    togglebutton.cpp \
+    toolbarform.cpp \
+    toolbarmodel.cpp
 
 HEADERS += \
     animationpreviewform.h \
+    animationpreviewmodel.h \
     colormanagementform.h \
+    colormanagementmodel.h \
+    framemanager.h \
     mainwindow.h \
     spritecanvasform.h \
+    spritecanvasmodel.h \
     timelineform.h \
-    toolbarform.h
+    togglebutton.h \
+    toolbarform.h \
+    toolbarmodel.h
 
 FORMS += \
     animationpreviewform.ui \
