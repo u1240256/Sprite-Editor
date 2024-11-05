@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>399</width>
+    <width>197</width>
     <height>752</height>
    </rect>
   </property>
@@ -19,9 +19,9 @@
   <widget class="QWidget" name="verticalLayoutWidget">
    <property name="geometry">
     <rect>
-     <x>-1</x>
-     <y>9</y>
-     <width>411</width>
+     <x>0</x>
+     <y>0</y>
+     <width>191</width>
      <height>741</height>
     </rect>
    </property>

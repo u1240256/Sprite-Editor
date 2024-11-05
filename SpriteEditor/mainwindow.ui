@@ -17,18 +17,22 @@
    <widget class="QWidget" name="horizontalLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>0</x>
-      <y>0</y>
+      <x>10</x>
+      <y>10</y>
       <width>801</width>
       <height>541</height>
      </rect>
     </property>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
+    <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="2,6,3">
      <item>
-      <layout class="QVBoxLayout" name="toolBarLayout"/>
+      <layout class="QVBoxLayout" name="toolBarLayout">
+       <property name="sizeConstraint">
+        <enum>QLayout::SizeConstraint::SetFixedSize</enum>
+       </property>
+      </layout>
      </item>
      <item>
-      <layout class="QVBoxLayout" name="verticalLayout_5">
+      <layout class="QVBoxLayout" name="verticalLayout_5" stretch="3,1">
        <item>
         <layout class="QHBoxLayout" name="spriteCanvasLayout"/>
        </item>
@@ -38,7 +42,7 @@
       </layout>
      </item>
      <item>
-      <layout class="QVBoxLayout" name="verticalLayout_4">
+      <layout class="QVBoxLayout" name="verticalLayout_4" stretch="2,3">
        <item>
         <layout class="QHBoxLayout" name="animationPreviewLayout"/>
        </item>
