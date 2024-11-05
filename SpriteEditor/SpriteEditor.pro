@@ -10,19 +10,13 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    mainwindow.cpp \
-    spritecanvasform.cpp \
-    toolbarform.cpp
+    mainwindow.cpp
 
 HEADERS += \
-    mainwindow.h \
-    spritecanvasform.h \
-    toolbarform.h
+    mainwindow.h
 
 FORMS += \
-    mainwindow.ui \
-    spritecanvasform.ui \
-    toolbarform.ui
+    mainwindow.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
