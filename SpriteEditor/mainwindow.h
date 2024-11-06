@@ -6,6 +6,13 @@
 #include "timelineform.h"
 #include "spritecanvasform.h"
 #include "toolbarform.h"
+
+#include "animationpreviewmodel.h"
+#include "colormanagementmodel.h"
+#include "spritecanvasmodel.h"
+#include "framemanager.h"
+#include "toolbarmodel.h"
+
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
@@ -19,7 +26,12 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    MainWindow(ToolBarForm* toolBarForm, SpriteCanvasForm* spriteCanvasForm, TimelineForm* timelineForm, ColorManagementForm* colorManagementForm, AnimationPreviewForm* animationPreviewForm, QWidget* parent = nullptr);
+    MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
+               SpriteCanvasModel* spriteCanvasModel, SpriteCanvasForm* spriteCanvasForm,
+               FrameManager* frameManager, TimelineForm* timelineForm,
+               ColorManagementModel* colorManagementModel, ColorManagementForm* colorManagementForm,
+               AnimationPreviewModel* animationPreviewModel, AnimationPreviewForm* animationPreviewForm,
+               QWidget* parent = nullptr );
     ~MainWindow();
 
 private:

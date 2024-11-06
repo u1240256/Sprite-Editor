@@ -1,6 +1,7 @@
 #ifndef TIMELINEFORM_H
 #define TIMELINEFORM_H
 
+#include "framemanager.h"
 #include <QWidget>
 
 namespace Ui {
@@ -12,7 +13,7 @@ class TimelineForm : public QWidget
     Q_OBJECT
 
 public:
-    explicit TimelineForm(QWidget *parent = nullptr);
+    explicit TimelineForm(FrameManager* frameManager, QWidget* parent = nullptr);
     ~TimelineForm();
 
 private:
