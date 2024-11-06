@@ -8,7 +8,7 @@ class SpriteCanvasModel : public QObject
 {
     Q_OBJECT
 public:
-    explicit SpriteCanvasModel(QObject *parent = nullptr);
+    explicit SpriteCanvasModel( QObject *parent = nullptr );
 
 public slots:
     void inputsReceived( qreal xPosition, qreal yPosition );
