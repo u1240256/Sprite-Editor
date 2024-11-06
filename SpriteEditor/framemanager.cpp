@@ -1,5 +1,67 @@
 #include "framemanager.h"
+#include <QVector>
+#include <QColor>
+#include <QImage>
+#include <QString>
 
-FrameManager::FrameManager(QObject *parent)
-    : QObject{parent}
+FrameManager::FrameManager( QObject* parent )
+    : QObject { parent }
 {}
+
+void FrameManager::getFrame(int frameIndex) {
+    emit sendFrame( frameTimeline[ frameIndex ] );
+}
+
+void FrameManager::getFrameSize() {
+    emit sendFrameSize( frameSize );
+}
+
+void FrameManager::setFramePixel( int xPosition, int yPosition, QColor color ) {
+    frameTimeline[ activeFrameIndex ].setPixelColor( xPosition, yPosition, color );
+    emit frameChanged( activeFrameIndex );
+}
+
+void FrameManager::swapFrames( int leftIndex, int rightIndex ) {
+    QImage leftImage = frameTimeline[ leftIndex ];
+    frameTimeline[ leftIndex ] = frameTimeline[ rightIndex ];
+    frameTimeline[ rightIndex ] = leftImage;
+
+    emit frameChanged( leftIndex );
+    emit frameChanged( rightIndex );
+}
+
+void FrameManager::addFrame() {
+    QImage newFrame( frameSize, frameSize, QImage::Format_ARGB32 );
+
+    frameTimeline.push_back( newFrame );
+
+    emit frameChanged( frameTimeline.size() - 1 );
+}
+
+void FrameManager::deleteFrame( int indexToDelete ) {
+    frameTimeline.remove( indexToDelete ); //TODO: Does this shift everything left?
+
+    for ( int i = indexToDelete; i < frameTimeline.length(); i++ ) {
+        emit frameChanged( i );
+    }
+}
+
+void FrameManager::resize( int frameSize ) {
+    for ( int i = 0; i < frameTimeline.length(); i++ ) {
+        frameTimeline[ i ] = frameTimeline[ i ].scaled( frameSize, frameSize, Qt::KeepAspectRatio );
+        emit frameChanged( i );
+    }
+}
+
+void FrameManager::save() {
+    //TODO: IMPLEMENT
+}
+
+void FrameManager::load() {
+    //TODO: IMPLEMENT
+}
+
+void FrameManager::exportFile( QString fileName, QString directory ) {
+    fileName = directory;
+    //TODO: IMPLEMENT
+}
