@@ -18,20 +18,24 @@ class FrameManager : public QObject
     int frameSize = 16;
 
 public:
-    explicit FrameManager(QObject *parent = nullptr);
+    explicit FrameManager( QObject *parent = nullptr );
 
 signals:
-    void sendFrame(QImage frame);
+    void sendFrame( QImage frame );
 
-    void frameChanged(int indexOfChangedFrame);
+    void sendFrameSize( int frameSize );
 
-    void sendOnionSkin(int indexOfOnionSkinFrame);
+    void frameChanged( int indexOfChangedFrame );
 
-    void sendFrameCount(int frameCount);
+    void sendOnionSkin( int indexOfOnionSkinFrame );
+
+    void sendFrameCount( int frameCount );
 
 
 public slots:
     void getFrame( int index );
+
+    void getFrameSize();
 
     void setFramePixel( int xPosition, int yPosition, QColor color );
 

@@ -12,6 +12,10 @@ void FrameManager::getFrame(int frameIndex) {
     emit sendFrame( frameTimeline[ frameIndex ] );
 }
 
+void FrameManager::getFrameSize() {
+    emit sendFrameSize( frameSize );
+}
+
 void FrameManager::setFramePixel( int xPosition, int yPosition, QColor color ) {
     frameTimeline[ activeFrameIndex ].setPixelColor( xPosition, yPosition, color );
     emit frameChanged( activeFrameIndex );
