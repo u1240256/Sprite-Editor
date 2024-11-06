@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>535</width>
-    <height>449</height>
+    <width>500</width>
+    <height>500</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -16,17 +16,34 @@
   <property name="styleSheet">
    <string notr="true">QWidget {background-color:rgb(170, 0, 127) }</string>
   </property>
-  <widget class="QWidget" name="verticalLayoutWidget">
+  <widget class="QLabel" name="currentFrameImageLabel">
    <property name="geometry">
     <rect>
-     <x>-1</x>
-     <y>-1</y>
-     <width>531</width>
-     <height>441</height>
+     <x>0</x>
+     <y>0</y>
+     <width>500</width>
+     <height>500</height>
     </rect>
    </property>
-   <layout class="QVBoxLayout" name="verticalLayout"/>
+   <property name="text">
+    <string/>
+   </property>
   </widget>
+  <widget class="QLabel" name="onionSkinImageLabel">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>500</width>
+     <height>500</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+  <zorder>onionSkinImageLabel</zorder>
+  <zorder>currentFrameImageLabel</zorder>
  </widget>
  <resources/>
  <connections/>

@@ -4,6 +4,6 @@
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
 
-void connectSpriteCanvasAndFrameManager(SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager);
+void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager );
 
 #endif // SPRITEEDITORMODELCONNECTIONS_H
