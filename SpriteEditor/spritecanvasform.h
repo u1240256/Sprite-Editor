@@ -18,15 +18,16 @@ public:
     ~SpriteCanvasForm();
 
 signals:
-    void mousePressed( float xPosition, float yPosition );
-
-private slots:
-    void setCurrentFrameImage(QImage frameImage);
-
-    void setOnionSkinImage( QImage onionSkinImage );
+    void mousePressed( qreal xPosition, qreal yPosition );
 
 private:
     Ui::SpriteCanvasForm *ui;
+
+    void mousePressEvent( QMouseEvent* event );
+
+    void mouseMoveEvent( QMouseEvent* event );
+
+    void processMouseEvent( QMouseEvent* event );
 };
 
 #endif // SPRITECANVASFORM_H
