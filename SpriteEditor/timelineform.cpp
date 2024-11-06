@@ -1,8 +1,9 @@
 #include "timelineform.h"
 #include "ui_timelineform.h"
+#include "framemanager.h"
 #include <QLabel>
 
-TimelineForm::TimelineForm(QWidget *parent)
+TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::TimelineForm)
 {
