@@ -3,14 +3,47 @@
 
 #include <QObject>
 #include <QWidget>
+#include <QVector>
+#include <QColor>
+#include <QImage>
+#include <QString>
 
 class FrameManager : public QObject
 {
     Q_OBJECT
+
+    int activeFrameIndex;
+    QVector<QImage> frameTimeline;
+
 public:
     explicit FrameManager(QObject *parent = nullptr);
 
 signals:
+    void sendFrame(QImage frame);
+
+    void frameChanged(int indexOfChangedFrame);
+
+    void sendOnionSkin(int indexOfOnionSkinFrame);
+
+    void sendFrameCount(int frameCount);
+
+
+public slots:
+    void getFrame( int index );
+
+    void setFramePixel( int xPosition, int yPosition, QColor color );
+
+    void swapFrames( int leftIndex, int rightIndex );
+
+    void addFrame();
+
+    void deleteFrame( int indexToDelete );
+
+    void save();
+
+    void load();
+
+    void exportFile( QString fileName, QString directory );
 };
 
 #endif // FRAMEMANAGER_H
