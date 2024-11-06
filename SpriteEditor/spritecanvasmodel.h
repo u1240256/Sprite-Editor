@@ -11,7 +11,7 @@ public:
     explicit SpriteCanvasModel(QObject *parent = nullptr);
 
 public slots:
-    void inputsReceived( float xPosition, float yPosition );
+    void inputsReceived( qreal xPosition, qreal yPosition );
 
     void setHorizontalSymmetry( bool mirrorInutsHorizontally );
 
@@ -34,9 +34,9 @@ signals:
 
     void setFramePixel( int xPosition, int yPosition, QColor color );
 
-    void activeFrameChanged( QImage frame );
+    void activeFrameChanged( const QPixmap& frame);
 
-    void onionSkinFrameChanged( QImage onionSkinFrame );
+    void onionSkinFrameChanged( const QPixmap& frame );
 
 };
 
