@@ -15,6 +15,8 @@ class FrameManager : public QObject
     int activeFrameIndex;
     QVector<QImage> frameTimeline;
 
+    int frameSize = 16;
+
 public:
     explicit FrameManager(QObject *parent = nullptr);
 
@@ -38,6 +40,8 @@ public slots:
     void addFrame();
 
     void deleteFrame( int indexToDelete );
+
+    void resize( int frameSize );
 
     void save();
 
