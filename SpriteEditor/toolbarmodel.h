@@ -24,6 +24,7 @@ signals:
     void mirrorInputsVertically(bool);
     void displayOnionSkin(bool);
     void setSelectedColor(Color);
+    hekki
 
 
 public slots:
