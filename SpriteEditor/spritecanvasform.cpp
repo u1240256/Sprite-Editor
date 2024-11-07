@@ -31,9 +31,9 @@ SpriteCanvasForm::mouseMoveEvent( QMouseEvent *event ){
 }
 
 SpriteCanvasForm::processMouseEvent( QMouseEvent *event ){
-    qreal xPosition = event->position().x();
-    qreal yPosition = event->position().y();
-    emit mousePressed( xPosition, yPosition );
+    qreal xPercent = event->position().x() / this->width();
+    qreal yPercent = event->position().y() / this->height();
+    emit mousePressed( xPercent, yPercent );
 }
 
 SpriteCanvasForm::~SpriteCanvasForm()

@@ -18,7 +18,7 @@ public:
     ~SpriteCanvasForm();
 
 signals:
-    void mousePressed( qreal xPosition, qreal yPosition );
+    void mousePressed( qreal xPercent, qreal yPercent );
 
 private:
     Ui::SpriteCanvasForm *ui;
