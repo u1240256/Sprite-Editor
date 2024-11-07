@@ -27,7 +27,7 @@ void SpriteCanvasModel::setBrushColor( QColor color ){
     activeColor = color;
 }
 
-void SpriteCanvasModel::setHorizontalSymmetry( bool mirrorInutsHorizontally ){
+void SpriteCanvasModel::setHorizontalSymmetry( bool mirrorInputsHorizontally ){
     this->mirrorInputsHorizontally = mirrorInputsHorizontally;
 }
 
@@ -56,6 +56,10 @@ void SpriteCanvasModel::inputReceived( qreal xPercent, qreal yPercent ){
 
 void SpriteCanvasModel::setOnionSkinState( bool onionSkinIsActive ){
     this->onionSkinIsActive = onionSkinIsActive;
+    if( !onionSkinIsActive ){
+        onionSkinFrameImage = QPixmap(0, 0);
+        emit onionSkinFrameChanged( onionSkinFrameImage );
+    }
 }
 
 int SpriteCanvasModel::mirroredCoordinate( qreal coordinate ){
