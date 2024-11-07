@@ -1,5 +1,62 @@
-SpriteCanvasModel::SpriteCanvasModel(QObject *parent)
+#include "spritecanvasmodel.h"
+
+SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
     : QObject{parent}
 {
+    mirrorInputsHorizontally = false;
+    mirrorInputsVertically = false;
+    onionSkinIsActive = false;
+    activeColor = QColor(0, 0, 0, 0);
+    spriteDimensions = 0;
+}
 
+void SpriteCanvasModel::setActiveFrame( QImage newActiveFrame ){
+    spriteDimensions = newActiveFrame.width();
+    activeFrameImage = QPixmap::fromImage( newActiveFrame.scaledToWidth( 500 ) );
+    emit activeFrameChanged( activeFrameImage );
+}
+
+void SpriteCanvasModel::setOnionSkinFrame( QImage onionSkinFrame ){
+    onionSkinFrameImage = QPixmap::fromImage( onionSkinFrame.scaledToWidth( 500 ) );
+    emit onionSkinFrameChanged( onionSkinFrameImage );
+}
+
+void SpriteCanvasModel::setBrushColor( QColor color ){
+
+}
+
+void SpriteCanvasModel::setHorizontalSymmetry( bool mirrorInutsHorizontally ){
+    this->mirrorInputsHorizontally = mirrorInputsHorizontally;
+}
+
+void SpriteCanvasModel::setVerticalSymmetry( bool mirrorInputsVertically ){
+    this->mirrorInputsVertically = mirrorInputsVertically;
+}
+
+void SpriteCanvasModel::inputReceived( qreal xPercent, qreal yPercent ){
+    int xPosition = xPercent * frameDimensions;
+    int yPosition = yPercent * frameDimensions;
+
+    if( mirrorInputsHorizontally ){
+        xPosition = mirroredCoordinate( xPosition );
+    }
+
+    if( mirrorInputsVertically ){
+        yPosition = mirroredCoordinate( yPosition );
+    }
+
+    emit setFramePixel( xPosition, yPosition, activeColor );
+}
+
+void SpriteCanvasModel::setOnionSkinState( bool onionSkinIsActive ){
+
+}
+
+int SpriteCanvasModel::mirroredCoordinate( qreal coordinate ){
+    int centerCoordinate = frameDimensions / 2;
+
+    int distanceFromCenterCoordinate = coordinate - centerCoordinate;
+    int mirroredCoordinate = coordinate - ( 2 * distanceFromCenterCoordinate );
+
+    return mirroredCoordinate;
 }
