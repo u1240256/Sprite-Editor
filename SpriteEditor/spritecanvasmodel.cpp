@@ -48,6 +48,10 @@ void SpriteCanvasModel::inputReceived( qreal xPercent, qreal yPercent ){
     }
 
     emit setFramePixel( xPosition, yPosition, activeColor );
+
+    if( activeColor.alpha() != 0 ){
+        emit addColorToHistory( activeColor );
+    }
 }
 
 void SpriteCanvasModel::setOnionSkinState( bool onionSkinIsActive ){
