@@ -8,6 +8,9 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
     , ui( new Ui::SpriteCanvasForm )
 {
     ui->setupUi(this);
+    onionSkinEffect.setOpacity( 0.25 );
+    ui->onionSkinImageLabel->setGraphicsEffect( &onionSkinEffect );
+
     connect( spriteCanvasModel,
              &SpriteCanvasModel::activeFrameChanged,
              ui->currentFrameImageLabel,
@@ -19,21 +22,21 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
     connect( this,
              &SpriteCanvasForm::mousePressed,
              spriteCanvasModel,
-             &SpriteCanvasModel::inputsReceived );
+             &SpriteCanvasModel::inputReceived );
 }
 
-SpriteCanvasForm::mousePressEvent( QMouseEvent *event ){
+void SpriteCanvasForm::mousePressEvent( QMouseEvent *event ){
     processMouseEvent( event );
 }
 
-SpriteCanvasForm::mouseMoveEvent( QMouseEvent *event ){
+void SpriteCanvasForm::mouseMoveEvent( QMouseEvent *event ){
     processMouseEvent( event );
 }
 
-SpriteCanvasForm::processMouseEvent( QMouseEvent *event ){
-    qreal xPosition = event->position().x();
-    qreal yPosition = event->position().y();
-    emit mousePressed( xPosition, yPosition );
+void SpriteCanvasForm::processMouseEvent( QMouseEvent *event ){
+    qreal xPercent = event->position().x() / this->width();
+    qreal yPercent = event->position().y() / this->height();
+    emit mousePressed( xPercent, yPercent );
 }
 
 SpriteCanvasForm::~SpriteCanvasForm()

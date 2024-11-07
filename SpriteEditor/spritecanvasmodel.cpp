@@ -1,5 +1,72 @@
-SpriteCanvasModel::SpriteCanvasModel(QObject *parent)
+#include "spritecanvasmodel.h"
+
+SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
     : QObject{parent}
 {
+    mirrorInputsHorizontally = false;
+    mirrorInputsVertically = false;
+    onionSkinIsActive = false;
+    activeColor = QColor(0, 0, 0, 0);
+    spriteDimensions = 0;
+}
 
+void SpriteCanvasModel::setActiveFrame( QImage newActiveFrame ){
+    spriteDimensions = newActiveFrame.width();
+    activeFrameImage = QPixmap::fromImage( newActiveFrame.scaledToWidth( 500 ) );
+    emit activeFrameChanged( activeFrameImage );
+}
+
+void SpriteCanvasModel::setOnionSkinFrame( QImage onionSkinFrame ){
+    if( onionSkinIsActive ){
+        onionSkinFrameImage = QPixmap::fromImage( onionSkinFrame.scaledToWidth( 500 ) );
+        emit onionSkinFrameChanged( onionSkinFrameImage );
+    }
+}
+
+void SpriteCanvasModel::setBrushColor( QColor color ){
+    activeColor = color;
+}
+
+void SpriteCanvasModel::setHorizontalSymmetry( bool mirrorInputsHorizontally ){
+    this->mirrorInputsHorizontally = mirrorInputsHorizontally;
+}
+
+void SpriteCanvasModel::setVerticalSymmetry( bool mirrorInputsVertically ){
+    this->mirrorInputsVertically = mirrorInputsVertically;
+}
+
+void SpriteCanvasModel::inputReceived( qreal xPercent, qreal yPercent ){
+    int xPosition = xPercent * spriteDimensions;
+    int yPosition = yPercent * spriteDimensions;
+
+    if( mirrorInputsHorizontally ){
+        xPosition = mirroredCoordinate( xPosition );
+    }
+
+    if( mirrorInputsVertically ){
+        yPosition = mirroredCoordinate( yPosition );
+    }
+
+    emit setFramePixel( xPosition, yPosition, activeColor );
+
+    if( activeColor.alpha() != 0 ){
+        emit addColorToHistory( activeColor );
+    }
+}
+
+void SpriteCanvasModel::setOnionSkinState( bool onionSkinIsActive ){
+    this->onionSkinIsActive = onionSkinIsActive;
+    if( !onionSkinIsActive ){
+        onionSkinFrameImage = QPixmap(0, 0);
+        emit onionSkinFrameChanged( onionSkinFrameImage );
+    }
+}
+
+int SpriteCanvasModel::mirroredCoordinate( qreal coordinate ){
+    int centerCoordinate = spriteDimensions / 2;
+
+    int distanceFromCenterCoordinate = coordinate - centerCoordinate;
+    int mirroredCoordinate = coordinate - ( 2 * distanceFromCenterCoordinate );
+
+    return mirroredCoordinate;
 }
