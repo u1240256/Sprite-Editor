@@ -8,6 +8,9 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
     , ui( new Ui::SpriteCanvasForm )
 {
     ui->setupUi(this);
+    onionSkinEffect.setOpacity( 0.25 );
+    ui->onionSkinImageLabel->setGraphicsEffect( onionSkinEffect );
+
     connect( spriteCanvasModel,
              &SpriteCanvasModel::activeFrameChanged,
              ui->currentFrameImageLabel,

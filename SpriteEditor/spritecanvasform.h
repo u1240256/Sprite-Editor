@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QWidget>
 #include "spritecanvasmodel.h"
+#include "QGraphicsOpacityEffect"
 
 namespace Ui {
 class SpriteCanvasForm;
@@ -28,6 +29,8 @@ private:
     void mouseMoveEvent( QMouseEvent* event );
 
     void processMouseEvent( QMouseEvent* event );
+
+    QGraphicsOpacityEffect onionSkinEffect;
 };
 
 #endif // SPRITECANVASFORM_H
