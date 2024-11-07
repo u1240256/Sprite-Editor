@@ -5,6 +5,7 @@
 #include <QWidget>
 #include <QVector>
 #include <QImage>
+#include <QPushButton>
 
 namespace Ui {
 class TimelineForm;
@@ -13,7 +14,7 @@ class TimelineForm;
 class TimelineForm : public QWidget
 {
     Q_OBJECT
-    QVector<QImage> frameIcons;
+    QVector< QPushButton* > frameIcons;
 
 public:
     explicit TimelineForm( FrameManager* frameManager, QWidget* parent = nullptr );
@@ -21,7 +22,7 @@ public:
 
 public slots:
 
-    void frameChanged( int indexOfFrameChanged );
+    void frameChanged( QImage changedFrame, int indexOfFrameChanged );
 
 private:
     Ui::TimelineForm *ui;

@@ -19,8 +19,12 @@ TimelineForm::~TimelineForm()
     delete ui;
 }
 
-void TimelineForm::frameChanged( int indexOfFrameChanged ) {
-    if(indexOfFrameChanged >= frameIcons.length()) {
-        frameIcons.push_back()
+void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) {
+    if( indexOfFrameChanged >= frameIcons.length() ) {
+        frameIcons.push_back( new QPushButton( ui->scrollAreaWidgetContents ) );
     }
+
+    frameIcons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( changedFrame ) ) );
+    ui->scrollAreaWidgetContents->setMinimumWidth( 100 * frameIcons.size() );
+
 }
