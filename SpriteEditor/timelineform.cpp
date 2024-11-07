@@ -8,13 +8,19 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
     , ui(new Ui::TimelineForm)
 {
     ui->setupUi(this);
-    for(int i = 0; i < 10; i++) {
-        QLabel* label = new QLabel("Hey");
-        ui->frameTimelineLayout->addWidget(label);
-    }
+    QObject::connect( ui->addFrameButton,
+                     &QPushButton::clicked,
+                     frameManager,
+                     &FrameManager::addFrame );
 }
 
 TimelineForm::~TimelineForm()
 {
     delete ui;
+}
+
+void TimelineForm::frameChanged( int indexOfFrameChanged ) {
+    if(indexOfFrameChanged >= frameIcons.length()) {
+        frameIcons.push_back()
+    }
 }
