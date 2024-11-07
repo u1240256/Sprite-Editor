@@ -10,6 +10,11 @@ FrameManager::FrameManager( QObject* parent )
 
 void FrameManager::getFrame(int frameIndex) {
     emit sendFrame( frameTimeline[ frameIndex ] );
+    if(frameIndex == 0) {
+        emit sendOnionSkin( frameTimeline[ frameTimeline.length() - 1 ] );
+    } else {
+        emit sendOnionSkin( frameTimeline[ frameIndex - 1 ] );
+    }
 }
 
 void FrameManager::getFrameSize() {

@@ -27,7 +27,7 @@ signals:
 
     void frameChanged( int indexOfChangedFrame );
 
-    void sendOnionSkin( int indexOfOnionSkinFrame );
+    void sendOnionSkin( QImage onionSkinFrame );
 
     void sendFrameCount( int frameCount );
 
