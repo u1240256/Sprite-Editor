@@ -36,8 +36,8 @@ void SpriteCanvasModel::setVerticalSymmetry( bool mirrorInputsVertically ){
 }
 
 void SpriteCanvasModel::inputReceived( qreal xPercent, qreal yPercent ){
-    int xPosition = xPercent * frameDimensions;
-    int yPosition = yPercent * frameDimensions;
+    int xPosition = xPercent * spriteDimensions;
+    int yPosition = yPercent * spriteDimensions;
 
     if( mirrorInputsHorizontally ){
         xPosition = mirroredCoordinate( xPosition );
@@ -55,7 +55,7 @@ void SpriteCanvasModel::setOnionSkinState( bool onionSkinIsActive ){
 }
 
 int SpriteCanvasModel::mirroredCoordinate( qreal coordinate ){
-    int centerCoordinate = frameDimensions / 2;
+    int centerCoordinate = spriteDimensions / 2;
 
     int distanceFromCenterCoordinate = coordinate - centerCoordinate;
     int mirroredCoordinate = coordinate - ( 2 * distanceFromCenterCoordinate );
