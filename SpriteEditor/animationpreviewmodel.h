@@ -2,7 +2,8 @@
 #define ANIMATIONPREVIEWMODEL_H
 
 #include <QObject>
-#include <QWidget>
+#include <QImage>
+#include <QVector>
 
 class AnimationPreviewModel : public QObject
 {
@@ -10,7 +11,20 @@ class AnimationPreviewModel : public QObject
 public:
     explicit AnimationPreviewModel(QObject *parent = nullptr);
 
+public slots:
+    void setFramesPerSecond(int fps);
+    void setCurrentFrame(int frameIndex);
+    void setFrameCount(int count);
+    void incrementFrame(int frameIndex);
+
 signals:
+    void getFrame(int frameIndex);
+    void sendFrame(QImage frameImage);
+
+private:
+    QVector<QImage> frames;
+    int framesPerSecond;
+    int currentFrameIndex;
 };
 
 #endif // ANIMATIONPREVIEWMODEL_H

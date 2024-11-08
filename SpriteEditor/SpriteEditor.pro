@@ -18,6 +18,7 @@ SOURCES += \
     mainwindow.cpp \
     spritecanvasform.cpp \
     spritecanvasmodel.cpp \
+    spriteeditormodelconnections.cpp \
     timelineform.cpp \
     togglebutton.cpp \
     toolbarform.cpp \
@@ -32,6 +33,7 @@ HEADERS += \
     mainwindow.h \
     spritecanvasform.h \
     spritecanvasmodel.h \
+    spriteeditormodelconnections.h \
     timelineform.h \
     togglebutton.h \
     toolbarform.h \

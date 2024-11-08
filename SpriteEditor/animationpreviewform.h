@@ -2,6 +2,7 @@
 #define ANIMATIONPREVIEWFORM_H
 
 #include <QWidget>
+#include <QTimer>
 
 namespace Ui {
 class AnimationPreviewForm;
@@ -15,8 +16,19 @@ public:
     explicit AnimationPreviewForm(QWidget* parent = nullptr);
     ~AnimationPreviewForm();
 
+public slots:
+    void setCurrentFrameImage(QImage image);
+    void requestNextFrame();
+    void updateFrame();
+
+signals:
+    void framesPerSecondChanged(int fps);
+    void incrementFrame(int frameIndex);
+
 private:
     Ui::AnimationPreviewForm *ui;
+    QTimer* previewTimer;
+    int currentFrameIndex;
 };
 
 #endif // ANIMATIONPREVIEWFORM_H

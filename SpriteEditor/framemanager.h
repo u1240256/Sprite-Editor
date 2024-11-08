@@ -25,9 +25,9 @@ signals:
 
     void sendFrameSize( int frameSize );
 
-    void frameChanged( int indexOfChangedFrame );
+    void frameChanged( QImage frame, int indexOfChangedFrame );
 
-    void sendOnionSkin( int indexOfOnionSkinFrame );
+    void sendOnionSkin( QImage onionSkinFrame );
 
     void sendFrameCount( int frameCount );
 
@@ -40,6 +40,8 @@ public slots:
     void setFramePixel( int xPosition, int yPosition, QColor color );
 
     void swapFrames( int leftIndex, int rightIndex );
+
+    void updateActiveFrame( int activeFrameIndex );
 
     void addFrame();
 

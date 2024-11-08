@@ -2,6 +2,9 @@
 #define SPRITECANVASFORM_H
 
 #include <QWidget>
+#include <QWidget>
+#include "spritecanvasmodel.h"
+#include "QGraphicsOpacityEffect"
 
 namespace Ui {
 class SpriteCanvasForm;
@@ -12,11 +15,22 @@ class SpriteCanvasForm : public QWidget
     Q_OBJECT
 
 public:
-    explicit SpriteCanvasForm(QWidget *parent = nullptr);
+    explicit SpriteCanvasForm( SpriteCanvasModel* model, QWidget* parent = nullptr );
     ~SpriteCanvasForm();
+
+signals:
+    void mousePressed( qreal xPercent, qreal yPercent );
 
 private:
     Ui::SpriteCanvasForm *ui;
+
+    void mousePressEvent( QMouseEvent* event );
+
+    void mouseMoveEvent( QMouseEvent* event );
+
+    void processMouseEvent( QMouseEvent* event );
+
+    QGraphicsOpacityEffect onionSkinEffect;
 };
 
 #endif // SPRITECANVASFORM_H
