@@ -18,11 +18,12 @@ public:
 
 public slots:
     void setCurrentFrameImage(QImage image);
-    void requestNextFrame();
 
 signals:
     void framesPerSecondChanged(int fps);
     void incrementFrame(int frameIndex);
+
+    void requestNextFrame();
 
 private:
     Ui::AnimationPreviewForm *ui;

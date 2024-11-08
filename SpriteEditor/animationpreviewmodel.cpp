@@ -1,8 +1,15 @@
 #include "animationpreviewmodel.h"
 
-AnimationPreviewModel::AnimationPreviewModel(QObject *parent)
-    : QObject{parent}, framesPerSecond(24), currentFrameIndex(0)
+AnimationPreviewModel::AnimationPreviewModel(QObject *parent) :
+    QObject(parent),
+    framesPerSecond(0),
+    currentFrameIndex(0)
 {
+}
+
+void AnimationPreviewModel::loadFrames(const QVector<QImage>& frameImages)
+{
+    frames = frameImages;
 }
 
 void AnimationPreviewModel::setFramesPerSecond(int fps)
@@ -23,8 +30,15 @@ void AnimationPreviewModel::setFrameCount(int count)
     frames.resize(count);
 }
 
-void AnimationPreviewModel::incrementFrame(int frameIndex)
+void AnimationPreviewModel::incrementFrame()
 {
-    currentFrameIndex = (frameIndex + 1) % frames.size();
-    emit sendFrame(frames[currentFrameIndex]);
+    if (!frames.isEmpty()) {
+        currentFrameIndex = (currentFrameIndex + 1) % frames.size();
+        emit sendFrame(frames[currentFrameIndex]);
+    }
+}
+
+void AnimationPreviewModel::onRequestNextFrame()
+{
+    incrementFrame();
 }

@@ -11,14 +11,18 @@ class AnimationPreviewModel : public QObject
 public:
     explicit AnimationPreviewModel(QObject *parent = nullptr);
 
+    void loadFrames(const QVector<QImage>& frameImages);
+
 public slots:
     void setFramesPerSecond(int fps);
     void setCurrentFrame(int frameIndex);
     void setFrameCount(int count);
-    void incrementFrame(int frameIndex);
+    void incrementFrame();
+
+    void onRequestNextFrame();
 
 signals:
-    void getFrame(int frameIndex);
+    //void getFrame(int frameIndex);
     void sendFrame(QImage frameImage);
 
 private:
