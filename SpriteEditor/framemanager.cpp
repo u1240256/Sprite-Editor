@@ -41,7 +41,7 @@ void FrameManager::addFrame() {
     //TODO: Delete temporary code for testing frame creation.
     for( int i = 0; i < frameSize; i++ )  {
         for (int j = 0; j < frameSize; j++) {
-            newFrame.setPixelColor(i,j,QColor(i*10, j*10, ( i + j ) * 5));
+            newFrame.setPixelColor(i,j,QColor(i*10, j*10, (frameTimeline.size() * 50)));
         }
     }
 
