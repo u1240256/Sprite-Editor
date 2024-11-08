@@ -15,13 +15,15 @@ class TimelineForm : public QWidget
 {
     Q_OBJECT
     QVector< QPushButton* > frameIcons;
+    QVector< QPushButton* > deleteButtons;
+
+    int frameSize;
 
 public:
     explicit TimelineForm( FrameManager* frameManager, QWidget* parent = nullptr );
     ~TimelineForm();
 
 public slots:
-
     void frameChanged( QImage changedFrame, int indexOfFrameChanged );
 
 private:

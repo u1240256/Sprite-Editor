@@ -26,13 +26,21 @@ TimelineForm::~TimelineForm()
 
 void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) {
     if( indexOfFrameChanged >= frameIcons.length() ) {
-        frameIcons.push_back( new QPushButton( "TEST", ui->scrollAreaWidgetContents ) );
+        frameIcons.push_back( new QPushButton( ui->scrollAreaWidgetContents ) );
+        deleteButtons.push_back( new QPushButton( "Delete", ui->scrollAreaWidgetContents ));
+
+        frameIcons[ indexOfFrameChanged ]->move( 100 * indexOfFrameChanged, 0 );
+        frameIcons[ indexOfFrameChanged ]->setMinimumSize(100, 100);
+        frameIcons[ indexOfFrameChanged ]->show();
+
+        deleteButtons[ indexOfFrameChanged ]->move(100 * indexOfFrameChanged, 90);
+        deleteButtons[ indexOfFrameChanged ]->show();
+
+        ui->scrollAreaWidgetContents->setMinimumWidth( 100 * frameIcons.size() );
     }
 
-    frameIcons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( changedFrame ) ) );
-    frameIcons[ indexOfFrameChanged ]->move( 100 * indexOfFrameChanged, 100 );
-    ui->scrollAreaWidgetContents->setMinimumWidth( 100 * frameIcons.size() );
+    frameIcons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( changedFrame.scaled( frameIcons[ indexOfFrameChanged ]->size() ) ) ) );
+    frameIcons[ indexOfFrameChanged ]->setIconSize( frameIcons[ indexOfFrameChanged ]->size() );
 
-    frameIcons[ indexOfFrameChanged ]->show();
 
 }
