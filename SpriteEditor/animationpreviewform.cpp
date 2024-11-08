@@ -7,7 +7,7 @@ AnimationPreviewForm::AnimationPreviewForm( QWidget* parent ) :
 {
     ui->setupUi( this );
 
-    //connect(ui->fpsSlider, &QSlider::valueChanged, this, &AnimationPreviewForm::framesPerSecondChanged);
+    connect( ui->fpsSlider, &QSlider::valueChanged, this, &AnimationPreviewForm::framesPerSecondChanged );
 }
 
 AnimationPreviewForm::~AnimationPreviewForm()
