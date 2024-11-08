@@ -19,6 +19,7 @@ public:
 public slots:
     void setCurrentFrameImage(QImage image);
     void requestNextFrame();
+    void updateFrame();
 
 signals:
     void framesPerSecondChanged(int fps);
