@@ -2,29 +2,36 @@
 #define ANIMATIONPREVIEWMODEL_H
 
 #include <QObject>
-#include <QImage>
+#include <QPixmap>
 #include <QVector>
+#include <QTimer>
 
 class AnimationPreviewModel : public QObject
 {
     Q_OBJECT
 public:
-    explicit AnimationPreviewModel(QObject *parent = nullptr);
+    explicit AnimationPreviewModel( QObject *parent = nullptr );
+
+    //load the frame image
+    void loadFrames( const QVector<QPixmap>& framePixmaps );
 
 public slots:
-    void setFramesPerSecond(int fps);
-    void setCurrentFrame(int frameIndex);
-    void setFrameCount(int count);
-    void incrementFrame(int frameIndex);
+    void setFramesPerSecond( int fps );
+    void startAnimation();
+    void stopAnimation();
 
 signals:
-    void getFrame(int frameIndex);
-    void sendFrame(QImage frameImage);
+    //send the current frame image
+    void sendFrame( const QPixmap& framePixmap );
+
+private slots:
+    void updateFrame();
 
 private:
-    QVector<QImage> frames;
+    QVector<QPixmap> frames;
     int framesPerSecond;
     int currentFrameIndex;
+    QTimer* previewTimer;
 };
 
 #endif // ANIMATIONPREVIEWMODEL_H
