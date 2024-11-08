@@ -9,7 +9,6 @@ ToolBarModel::ToolBarModel(QObject *parent)
     QPushButton *onionSkinButton = new QPushButton("Onion Skin");
     QPushButton *horizontalSymmetryButton = new QPushButton("Horizontal Symmetry");
     QPushButton *verticalSymmetryButton = new QPushButton("Vertical Symmetry");
-
 }
 
 void ToolBarModel::buttonPressed(Tool tool, bool isPressed)
@@ -30,3 +29,4 @@ void ToolBarModel::buttonPressed(Tool tool, bool isPressed)
             break;
     }
 }
+void ToolBarModel::buttonPressed(Tool tool, bool isPressed) {}
