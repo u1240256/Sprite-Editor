@@ -38,11 +38,21 @@ void FrameManager::swapFrames( int leftIndex, int rightIndex ) {
 void FrameManager::addFrame() {
     QImage newFrame( frameSize, frameSize, QImage::Format_ARGB32 );
 
-    frameTimeline.push_back( newFrame );
+    //TODO: Delete temporary code for testing frame creation.
+    for( int i = 0; i < frameSize; i++ )  {
+        for (int j = 0; j < frameSize; j++) {
+            newFrame.setPixelColor(i,j,QColor(i*10, j*10, (frameTimeline.size() * 50)));
+        }
+    }
 
+    frameTimeline.push_back( newFrame );
     int changedIndex = frameTimeline.size() - 1;
 
     emit frameChanged( frameTimeline[ changedIndex ], changedIndex );
+}
+
+void FrameManager::updateActiveFrame( int activeFrameIndex ) {
+    emit sendFrame( frameTimeline[ activeFrameIndex ] );
 }
 
 void FrameManager::deleteFrame( int indexToDelete ) {

@@ -28,6 +28,10 @@ void AnimationPreviewForm::updateFrame()
     emit incrementFrame(currentFrameIndex);
 }
 
+void AnimationPreviewForm::requestNextFrame() {
+
+}
+
 // void AnimationPreviewForm::setFramesPerSecond(int fps)
 // {
 //     if (fps > 0) {

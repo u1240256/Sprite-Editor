@@ -41,6 +41,8 @@ public slots:
 
     void swapFrames( int leftIndex, int rightIndex );
 
+    void updateActiveFrame( int activeFrameIndex );
+
     void addFrame();
 
     void deleteFrame( int indexToDelete );

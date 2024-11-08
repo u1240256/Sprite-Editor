@@ -14,9 +14,6 @@ void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, F
                       &FrameManager::sendFrame,
                       spriteCanvasModel,
                       &SpriteCanvasModel::setActiveFrame );
-    // This is currently causing an error because the sendOnionSkin method has an int parameter
-    // While the setOnionSkinFrame method has a QImage parameter
-    // Can we change the sendOnionSkin method to contain a QImage parameter?
     QObject::connect( frameManager,
                       &FrameManager::sendOnionSkin,
                       spriteCanvasModel,
