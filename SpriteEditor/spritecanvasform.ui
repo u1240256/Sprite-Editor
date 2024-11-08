@@ -14,7 +14,7 @@
    <string>Form</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QWidget {background-color:rgb(170, 0, 127) }</string>
+   <string notr="true"/>
   </property>
   <widget class="QLabel" name="currentFrameImageLabel">
    <property name="geometry">
@@ -24,6 +24,9 @@
      <width>500</width>
      <height>500</height>
     </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"/>
    </property>
    <property name="text">
     <string/>
@@ -42,8 +45,34 @@
     <string/>
    </property>
   </widget>
+  <widget class="QFrame" name="frame">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>500</width>
+     <height>500</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QFrame { border: 10px solid white; border-radius: 10px; }</string>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+   <property name="lineWidth">
+    <number>0</number>
+   </property>
+   <property name="midLineWidth">
+    <number>0</number>
+   </property>
+  </widget>
   <zorder>onionSkinImageLabel</zorder>
   <zorder>currentFrameImageLabel</zorder>
+  <zorder>frame</zorder>
  </widget>
  <resources/>
  <connections/>
