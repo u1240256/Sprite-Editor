@@ -26,6 +26,9 @@ public:
 public slots:
     void frameChanged( QImage changedFrame, int indexOfFrameChanged );
 
+signals:
+    void frameIconClicked( int indexOfIconClicked );
+
 private:
     Ui::TimelineForm *ui;
 };

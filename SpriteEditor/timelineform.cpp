@@ -17,6 +17,11 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
                     &FrameManager::frameChanged,
                     this,
                      &TimelineForm::frameChanged);
+
+    QObject::connect( this,
+                     &TimelineForm::frameIconClicked,
+                     frameManager,
+                     &FrameManager::updateActiveFrame );
 }
 
 TimelineForm::~TimelineForm()
@@ -37,6 +42,8 @@ void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) 
         deleteButtons[ indexOfFrameChanged ]->show();
 
         ui->scrollAreaWidgetContents->setMinimumWidth( 100 * frameIcons.size() );
+
+        QObject::connect( frameIcons[ indexOfFrameChanged ], &QPushButton::clicked, this, [this, indexOfFrameChanged] {emit frameIconClicked ( indexOfFrameChanged ); } );
     }
 
     frameIcons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( changedFrame.scaled( frameIcons[ indexOfFrameChanged ]->size() ) ) ) );

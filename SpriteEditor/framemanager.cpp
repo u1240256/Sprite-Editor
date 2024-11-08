@@ -51,6 +51,10 @@ void FrameManager::addFrame() {
     emit frameChanged( frameTimeline[ changedIndex ], changedIndex );
 }
 
+void FrameManager::updateActiveFrame( int activeFrameIndex ) {
+    emit sendFrame( frameTimeline[ activeFrameIndex ] );
+}
+
 void FrameManager::deleteFrame( int indexToDelete ) {
     frameTimeline.remove( indexToDelete ); //TODO: Does this shift everything left?
 
