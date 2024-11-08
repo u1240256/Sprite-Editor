@@ -42,6 +42,8 @@ void FrameManager::addFrame() {
 
     int changedIndex = frameTimeline.size() - 1;
 
+    qDebug() << frameTimeline.size();
+
     emit frameChanged( frameTimeline[ changedIndex ], changedIndex );
 }
 

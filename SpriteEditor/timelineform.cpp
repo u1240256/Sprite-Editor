@@ -12,6 +12,11 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
                      &QPushButton::clicked,
                      frameManager,
                      &FrameManager::addFrame );
+
+    QObject::connect( frameManager,
+                    &FrameManager::frameChanged,
+                    this,
+                     &TimelineForm::frameChanged);
 }
 
 TimelineForm::~TimelineForm()
@@ -21,10 +26,13 @@ TimelineForm::~TimelineForm()
 
 void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) {
     if( indexOfFrameChanged >= frameIcons.length() ) {
-        frameIcons.push_back( new QPushButton( ui->scrollAreaWidgetContents ) );
+        frameIcons.push_back( new QPushButton( "TEST", ui->scrollAreaWidgetContents ) );
     }
 
     frameIcons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( changedFrame ) ) );
+    frameIcons[ indexOfFrameChanged ]->move( 100 * indexOfFrameChanged, 100 );
     ui->scrollAreaWidgetContents->setMinimumWidth( 100 * frameIcons.size() );
+
+    frameIcons[ indexOfFrameChanged ]->show();
 
 }
