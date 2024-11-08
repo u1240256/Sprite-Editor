@@ -10,7 +10,7 @@ class ToolBarModel : public QObject
 public:
     explicit ToolBarModel(QObject *parent = nullptr);
 
-    enum tools{
+    enum Tool{
         brush,
         erase,
         onionSkin,
@@ -23,8 +23,7 @@ signals:
     void mirrorInputsHorizontally(bool);
     void mirrorInputsVertically(bool);
     void displayOnionSkin(bool);
-    void setSelectedColor(Color);
-
+    void setSelectedColor(QColor Color);
 
 public slots:
     void buttonPressed(Tool tool, bool isPressed);

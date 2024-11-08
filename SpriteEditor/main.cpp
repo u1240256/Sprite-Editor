@@ -24,7 +24,7 @@ int main( int argc, char *argv[] )
 
     AnimationPreviewForm animationPreviewForm;
     ColorManagementForm colorManagementForm;
-    SpriteCanvasForm spriteCanvasForm;
+    SpriteCanvasForm spriteCanvasForm( &spriteCanvasModel );
     TimelineForm timelineForm( &frameManager );
     ToolBarForm toolBarForm;
 
