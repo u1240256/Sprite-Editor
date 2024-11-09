@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QPushButton>
 #include "ToolbarModel.h"
+#include "togglebutton.h"
 
 namespace Ui {
 class ToolBarForm;
@@ -19,6 +20,8 @@ public:
 
     ~ToolBarForm();
 
+    void deactivateOtherButtons(ToolBarModel::Tool activeTool);
+
 signals:
 
     void buttonPressed( ToolBarModel::Tool tool, bool isPressed );
@@ -26,6 +29,16 @@ signals:
 private:
 
     Ui::ToolBarForm *ui;
+
+    ToggleButton *brushToolButton;
+
+    ToggleButton *eraseToolButton;
+
+    ToggleButton *onionSkinButton;
+
+    ToggleButton *horizontalSymmetryButton;
+
+    ToggleButton *verticalSymmetryButton;
 
 private slots:
 
@@ -38,6 +51,8 @@ private slots:
     void onHorizontalSymmetryButtonToggled( bool checked );
 
     void onVerticalSymmetryButtonToggled( bool checked );
+
+    void onButtonToggled(ToolBarModel::Tool tool, bool checked);
 };
 
 #endif // TOOLBARFORM_H

@@ -4,32 +4,26 @@
 #include <QObject>
 #include <QPushButton>
 #include <QWidget>
+#include <toolbarmodel.h>
 
-enum class Tool{
-    brush,
-    erase,
-    onionSkin,
-    horizontalSymmetry,
-    verticalSymmetry
-};
 
 class ToggleButton : public QPushButton
 {
     Q_OBJECT
 
 public:
-    explicit ToggleButton(Tool tool, QWidget *parent = nullptr);
-    bool isToggled() const;
+    explicit ToggleButton( QWidget *parent = nullptr );
+    void setAssignedTool(ToolBarModel::Tool tool);
 
 signals:
-    void buttonPressed(Tool tool, bool toggled);
+    void buttonPressed(ToolBarModel::Tool tool, bool toggled);
 
-protected:
-    void mousePressEvent(QMouseEvent *event) override;
+private slots:
+    void isToggled(bool checked);
 
 private:
     bool value;
-    Tool toolType;
+    ToolBarModel::Tool assignedTool;
 };
 
 #endif // TOGGLEBUTTON_H
