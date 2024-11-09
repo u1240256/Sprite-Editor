@@ -1,20 +1,15 @@
 #include "togglebutton.h"
 #include <QMouseEvent>
 
-ToggleButton::ToggleButton(Tool tool, QWidget *parent)
-    :QPushButton(parent) , value(false), toolType(tool){
-
+ToggleButton::ToggleButton(QWidget *parent)
+    :QPushButton(parent) , value(false){
+    connect(this, &QPushButton::toggled, this, &ToggleButton::isToggled);
 }
 
-bool ToggleButton::isToggled() const {
-    return value;
+void ToggleButton::setAssignedTool(ToolBarModel::Tool tool) {
+    assignedTool = tool;
 }
 
-void ToggleButton::mousePressEvent(QMouseEvent *event) {
-    // Call the base class implementation
-    QPushButton::mousePressEvent(event);
-
-    value = !value;
-
-    emit buttonPressed(toolType, value);
+void ToggleButton::isToggled(bool checked){
+    emit buttonPressed(assignedTool, checked);
 }
