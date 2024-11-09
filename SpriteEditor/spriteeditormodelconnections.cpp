@@ -11,7 +11,7 @@ void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, F
                       frameManager,
                       &FrameManager::setFramePixel );
     QObject::connect( frameManager,
-                      &FrameManager::sendFrame,
+                      &FrameManager::activeFrameChanged,
                       spriteCanvasModel,
                       &SpriteCanvasModel::setActiveFrame );
     QObject::connect( frameManager,
