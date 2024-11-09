@@ -32,11 +32,22 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
                     &FrameManager::sendFrameCount,
                     this,
                     &TimelineForm::deleteExtraFrames );
+
+    QObject::connect ( this,
+                     &TimelineForm::getFrame,
+                     frameManager,
+                     &FrameManager::getFrame);
+
+    requestFrame(0);
 }
 
 TimelineForm::~TimelineForm()
 {
     delete ui;
+}
+
+void TimelineForm::requestFrame( int indexOfFrame ) {
+    emit getFrame( indexOfFrame );
 }
 
 void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) {

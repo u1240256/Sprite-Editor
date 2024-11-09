@@ -5,11 +5,14 @@
 #include <QString>
 
 FrameManager::FrameManager( QObject* parent )
-    : QObject { parent }
-{}
+    : QObject { parent } {
+
+    addFrame();
+}
 
 void FrameManager::getFrame(int frameIndex) {
     emit sendFrame( frameTimeline[ frameIndex ] );
+    emit frameChanged( frameTimeline[ frameIndex ], frameIndex );
     if(frameIndex == 0) {
         emit sendOnionSkin( frameTimeline[ frameTimeline.length() - 1 ] );
     } else {
@@ -52,18 +55,37 @@ void FrameManager::addFrame() {
     emit frameChanged( frameTimeline[ changedIndex ], changedIndex );
 }
 
-void FrameManager::updateActiveFrame( int activeFrameIndex ) {
+void FrameManager::updateActiveFrame( int newActiveFrameIndex ) {
+    activeFrameIndex = newActiveFrameIndex;
     emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
 }
 
 void FrameManager::deleteFrame( int indexToDelete ) {
-    frameTimeline.remove( indexToDelete ); //TODO: Does this shift everything left?
+    if ( frameTimeline.length() <= 1 ) {
+        frameTimeline[ indexToDelete ].fill( QColor( 0,0,0,0 ) );
 
-    for ( int i = indexToDelete; i < frameTimeline.length(); i++ ) {
-        emit frameChanged( frameTimeline[ i ], i );
+        emit frameChanged( frameTimeline[ indexToDelete ], indexToDelete );
+        emit activeFrameChanged( frameTimeline[ indexToDelete ]);
     }
+    else {
+        frameTimeline.remove( indexToDelete );
 
-    emit sendFrameCount( frameTimeline.length() );
+        for ( int i = indexToDelete; i < frameTimeline.length(); i++ ) {
+            emit frameChanged( frameTimeline[ i ], i );
+        }
+
+        emit sendFrameCount( frameTimeline.length() );
+
+        if ( activeFrameIndex - 1 < 0 ) {
+            activeFrameIndex = frameTimeline.length() - 1;
+        }
+        else {
+            activeFrameIndex--;
+        }
+
+        emit activeFrameChanged( frameTimeline [ activeFrameIndex ] );
+
+    }
 }
 
 void FrameManager::resize( int frameSize ) {

@@ -28,10 +28,14 @@ public slots:
 
     void deleteExtraFrames( int frameCount );
 
+    void requestFrame( int indexOfFrame );
+
 signals:
     void frameIconClicked( int indexOfIconClicked );
 
     void deleteFrame( int indexOfFrameToDelete );
+
+    void getFrame( int indexOfFrame );
 
 private:
     Ui::TimelineForm *ui;
