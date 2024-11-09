@@ -22,6 +22,16 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
                      &TimelineForm::frameIconClicked,
                      frameManager,
                      &FrameManager::updateActiveFrame );
+
+    QObject::connect( this,
+                     &TimelineForm::deleteFrame,
+                     frameManager,
+                     &FrameManager::deleteFrame );
+
+    QObject::connect( frameManager,
+                    &FrameManager::sendFrameCount,
+                    this,
+                    &TimelineForm::deleteExtraFrames );
 }
 
 TimelineForm::~TimelineForm()
@@ -44,11 +54,20 @@ void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) 
 
         ui->scrollAreaWidgetContents->setMinimumWidth( 50 * frameIcons.size() );
 
+        QObject::connect( deleteButtons[ indexOfFrameChanged ], &QPushButton::clicked, this, [this, indexOfFrameChanged] {emit deleteFrame ( indexOfFrameChanged ); } );
         QObject::connect( frameIcons[ indexOfFrameChanged ], &QPushButton::clicked, this, [this, indexOfFrameChanged] {emit frameIconClicked ( indexOfFrameChanged ); } );
     }
 
     frameIcons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( changedFrame.scaled( frameIcons[ indexOfFrameChanged ]->size() ) ) ) );
     frameIcons[ indexOfFrameChanged ]->setIconSize( frameIcons[ indexOfFrameChanged ]->size() );
+}
 
+void TimelineForm::deleteExtraFrames( int frameCount ) {
+    for(int i = frameCount; i < frameIcons.length(); i++) {
+        delete frameIcons[i];
+        delete deleteButtons[i];
 
+        frameIcons.remove(i);
+        deleteButtons.remove(i);
+    }
 }

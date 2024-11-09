@@ -26,8 +26,12 @@ public:
 public slots:
     void frameChanged( QImage changedFrame, int indexOfFrameChanged );
 
+    void deleteExtraFrames( int frameCount );
+
 signals:
     void frameIconClicked( int indexOfIconClicked );
+
+    void deleteFrame( int indexOfFrameToDelete );
 
 private:
     Ui::TimelineForm *ui;
