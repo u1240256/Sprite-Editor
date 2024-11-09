@@ -125,7 +125,13 @@ font: 12pt &quot;Segoe UI&quot;;</string>
       <item row="3" column="1">
        <widget class="QSlider" name="AlphaSlider">
         <property name="maximum">
+         <number>10</number>
+        </property>
+        <property name="singleStep">
          <number>1</number>
+        </property>
+        <property name="pageStep">
+         <number>10</number>
         </property>
         <property name="orientation">
          <enum>Qt::Orientation::Horizontal</enum>
