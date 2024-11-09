@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
+    <width>211</width>
     <height>394</height>
    </rect>
   </property>
@@ -21,8 +21,8 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>401</width>
-     <height>391</height>
+     <width>211</width>
+     <height>401</height>
     </rect>
    </property>
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -36,7 +36,7 @@
      <number>20</number>
     </property>
     <property name="bottomMargin">
-     <number>10</number>
+     <number>20</number>
     </property>
     <item>
      <layout class="QFormLayout" name="formLayout">
@@ -48,6 +48,16 @@ font: 12pt &quot;Segoe UI&quot;;</string>
         </property>
         <property name="text">
          <string>RED</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSlider" name="RedSlider">
+        <property name="maximum">
+         <number>255</number>
+        </property>
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
         </property>
        </widget>
       </item>
@@ -122,20 +132,10 @@ font: 12pt &quot;Segoe UI&quot;;</string>
         </property>
        </widget>
       </item>
-      <item row="4" column="0">
-       <layout class="QVBoxLayout" name="verticalLayout_3"/>
-      </item>
-      <item row="0" column="1">
-       <widget class="QSlider" name="RedSlider">
-        <property name="maximum">
-         <number>255</number>
-        </property>
-        <property name="orientation">
-         <enum>Qt::Orientation::Horizontal</enum>
-        </property>
-       </widget>
-      </item>
      </layout>
+    </item>
+    <item>
+     <widget class="QListWidget" name="listWidget"/>
     </item>
    </layout>
   </widget>

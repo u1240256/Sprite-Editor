@@ -12,3 +12,9 @@ ColorManagementForm::~ColorManagementForm()
 {
     delete ui;
 }
+
+void ColorManagementForm::on_AlphaSlider_actionTriggered(int action)
+{
+
+}
+
