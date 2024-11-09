@@ -24,6 +24,7 @@ void FrameManager::getFrameSize() {
 void FrameManager::setFramePixel( int xPosition, int yPosition, QColor color ) {
     frameTimeline[ activeFrameIndex ].setPixelColor( xPosition, yPosition, color );
     emit frameChanged( frameTimeline[ activeFrameIndex ], activeFrameIndex );
+    emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
 }
 
 void FrameManager::swapFrames( int leftIndex, int rightIndex ) {
@@ -52,7 +53,7 @@ void FrameManager::addFrame() {
 }
 
 void FrameManager::updateActiveFrame( int activeFrameIndex ) {
-    emit sendFrame( frameTimeline[ activeFrameIndex ] );
+    emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
 }
 
 void FrameManager::deleteFrame( int indexToDelete ) {
@@ -61,6 +62,8 @@ void FrameManager::deleteFrame( int indexToDelete ) {
     for ( int i = indexToDelete; i < frameTimeline.length(); i++ ) {
         emit frameChanged( frameTimeline[ i ], i );
     }
+
+    emit sendFrameCount( frameTimeline.length() );
 }
 
 void FrameManager::resize( int frameSize ) {
