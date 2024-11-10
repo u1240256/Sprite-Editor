@@ -33,6 +33,8 @@ public slots:
 
     void checkSpinBoxValue( QSpinBox* spinBox );
 
+    void updateSelectedFrame( int indexOfSelectedFrame );
+
 signals:
     void frameIconClicked( int indexOfIconClicked );
 

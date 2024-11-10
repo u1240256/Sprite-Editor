@@ -59,6 +59,11 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
                      this,
                      [this] { checkSpinBoxValue(ui->rightSwapIndexSpinBox); });
 
+    QObject::connect( frameManager,
+                     &FrameManager::sendSelectedIndex,
+                     this,
+                     &TimelineForm::updateSelectedFrame );
+
     requestFrame(0);
 }
 
@@ -70,7 +75,15 @@ TimelineForm::~TimelineForm()
 void TimelineForm::requestFrame( int indexOfFrame ) {
     emit getFrame( indexOfFrame );
     emit frameIconClicked( indexOfFrame );
-    frameIcons[indexOfFrame]->setStyleSheet( QString( "QPushButton {border: 2px solid yellow}" ));
+    updateSelectedFrame(indexOfFrame);
+}
+
+void TimelineForm::updateSelectedFrame( int indexOfSelectedFrame ) {
+    for ( QPushButton* frame : frameIcons ) {
+        frame->setStyleSheet( "QPushButton {border: 0px}" );
+    }
+
+    frameIcons[indexOfSelectedFrame]->setStyleSheet( QString( "QPushButton {border: 2px solid yellow}" ));
 }
 
 void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) {
@@ -90,11 +103,9 @@ void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) 
 
         QObject::connect( deleteButtons[ indexOfFrameChanged ], &QPushButton::clicked, this, [this, indexOfFrameChanged] {emit deleteFrame ( indexOfFrameChanged ); } );
         QObject::connect( frameIcons[ indexOfFrameChanged ], &QPushButton::clicked, this, [this, indexOfFrameChanged] {
-            for ( QPushButton* frame : frameIcons ) {
-                frame->setStyleSheet( "QPushButton {border: 0px}" );
-            }
-            frameIcons[ indexOfFrameChanged ]->setStyleSheet( QString( "QPushButton {border: 2px solid yellow}" ) );
-             emit frameIconClicked ( indexOfFrameChanged ); } );
+            emit frameIconClicked ( indexOfFrameChanged );
+            updateSelectedFrame( indexOfFrameChanged );
+        } );
     }
 
     frameIcons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( changedFrame.scaled( frameIcons[ indexOfFrameChanged ]->size() ) ) ) );

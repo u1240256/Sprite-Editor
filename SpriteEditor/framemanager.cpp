@@ -88,6 +88,7 @@ void FrameManager::deleteFrame( int indexToDelete ) {
         }
 
         emit activeFrameChanged( frameTimeline [ activeFrameIndex ] );
+        emit sendSelectedIndex( activeFrameIndex );
 
     }
 }
