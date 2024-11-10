@@ -14,7 +14,7 @@
    <string>Form</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QWidget {background-color:rgb(170, 0, 127) }</string>
+   <string notr="true">QWidget { border: 10px solid white; border-radius: 10px; }</string>
   </property>
   <widget class="QLabel" name="currentFrameImageLabel">
    <property name="geometry">
@@ -24,6 +24,9 @@
      <width>500</width>
      <height>500</height>
     </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"/>
    </property>
    <property name="text">
     <string/>
