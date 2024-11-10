@@ -25,6 +25,8 @@ public slots:
 
     void setBrushColor( QColor color );
 
+    void setCanvasDimensions( int newCanvasDimensions );
+
 signals:
     void getFrame( int frameIndex );
 
@@ -42,6 +44,7 @@ private:
     bool mirrorInputsVertically;
     bool onionSkinIsActive;
     int spriteDimensions;
+    int canvasDimensions;
     QPixmap activeFrameImage;
     QPixmap onionSkinFrameImage;
     int mirroredCoordinate( qreal coordinate );

@@ -23,6 +23,12 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
              &SpriteCanvasForm::mousePressed,
              spriteCanvasModel,
              &SpriteCanvasModel::inputReceived );
+    connect( this,
+             &SpriteCanvasForm::canvasDimensionsChanged,
+             spriteCanvasModel,
+             &SpriteCanvasModel::setCanvasDimensions);
+
+    spriteCanvasModel->setCanvasDimensions( this->height() );
 }
 
 void SpriteCanvasForm::mousePressEvent( QMouseEvent *event ){
@@ -33,8 +39,8 @@ void SpriteCanvasForm::mouseMoveEvent( QMouseEvent *event ){
     qreal xPosition = event->position().x();
     qreal yPosition = event->position().y();
 
-    bool xPositionIsInRange = 0 <= xPosition && xPosition <= this->width();
-    bool yPositionIsInRange = 0 <= yPosition && yPosition <= this->height();
+    bool xPositionIsInRange = 0 < xPosition && xPosition < this->width();
+    bool yPositionIsInRange = 0 < yPosition && yPosition < this->height();
 
     if( xPositionIsInRange && yPositionIsInRange ){
         processMouseEvent( event );
@@ -46,6 +52,19 @@ void SpriteCanvasForm::processMouseEvent( QMouseEvent *event ){
     qreal yPercent = event->position().y() / this->height();
 
     emit mousePressed( xPercent, yPercent );
+}
+
+void SpriteCanvasForm::resizeEvent( QResizeEvent* event ){
+    int newCanvasDimensions = event->size().height();
+
+    if( event->size().width() != newCanvasDimensions ){
+        this->resize( newCanvasDimensions, newCanvasDimensions );
+        return;
+    }
+
+    ui->currentFrameImageLabel->resize( newCanvasDimensions, newCanvasDimensions );
+    ui->onionSkinImageLabel->resize( newCanvasDimensions, newCanvasDimensions );
+    emit canvasDimensionsChanged( newCanvasDimensions );
 }
 
 SpriteCanvasForm::~SpriteCanvasForm()
