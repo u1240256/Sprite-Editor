@@ -25,6 +25,8 @@ signals:
 
     void activeFrameChanged( QImage frame );
 
+    void sendSelectedIndex( int indexOfSelectedFrame );
+
     void sendFrameSize( int frameSize );
 
     void frameChanged( QImage frame, int indexOfChangedFrame );
