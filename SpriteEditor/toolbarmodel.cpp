@@ -23,4 +23,3 @@ void ToolBarModel::buttonPressed(Tool tool, bool isPressed)
             break;
     }
 }
-//void ToolBarModel::buttonPressed(Tool tool, bool isPressed) {}
