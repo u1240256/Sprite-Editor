@@ -13,6 +13,8 @@
 #include "framemanager.h"
 #include "toolbarmodel.h"
 
+#include "resizedialogue.h"
+
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
@@ -37,6 +39,8 @@ public:
 private slots:
     void on_actionNew_triggered();
 
+    void on_actionResize_triggered();
+
 private:
     Ui::MainWindow *ui;
 
@@ -50,6 +54,8 @@ private:
     ColorManagementForm* colorManagementForm;
     AnimationPreviewModel* animationPreviewModel;
     AnimationPreviewForm* animationPreviewForm;
+
+    ResizeDialogue resizeDialogue;
 
 };
 #endif // MAINWINDOW_H

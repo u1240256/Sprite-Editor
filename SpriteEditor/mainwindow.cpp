@@ -30,7 +30,7 @@ MainWindow::MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
     ui->toolBarLayout->addWidget(toolBarForm);
     ui->spriteCanvasLayout->addWidget(spriteCanvasForm);
     ui->colorManagementLayout->addWidget(colorManagementForm);
-    connectSpriteCanvasAndFrameManager(spriteCanvasModel, frameManager);
+    connectSpriteCanvasAndFrameManager(spriteCanvasModel, frameManager, &resizeDialogue);
 }
 
 MainWindow::~MainWindow()
@@ -41,5 +41,11 @@ MainWindow::~MainWindow()
 void MainWindow::on_actionNew_triggered()
 {
     frameManager->newFile();
+}
+
+
+void MainWindow::on_actionResize_triggered()
+{
+    resizeDialogue.exec();
 }
 

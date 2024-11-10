@@ -16,6 +16,7 @@ SOURCES += \
     framemanager.cpp \
     main.cpp \
     mainwindow.cpp \
+    resizedialogue.cpp \
     spritecanvasform.cpp \
     spritecanvasmodel.cpp \
     spriteeditormodelconnections.cpp \
@@ -31,6 +32,7 @@ HEADERS += \
     colormanagementmodel.h \
     framemanager.h \
     mainwindow.h \
+    resizedialogue.h \
     spritecanvasform.h \
     spritecanvasmodel.h \
     spriteeditormodelconnections.h \
@@ -43,6 +45,7 @@ FORMS += \
     animationpreviewform.ui \
     colormanagementform.ui \
     mainwindow.ui \
+    resizedialogue.ui \
     spritecanvasform.ui \
     timelineform.ui \
     toolbarform.ui
