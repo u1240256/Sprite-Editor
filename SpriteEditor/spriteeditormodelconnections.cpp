@@ -5,7 +5,7 @@
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
 
-void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager ){
+void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager ) {
     QObject::connect( spriteCanvasModel,
                       &SpriteCanvasModel::setFramePixel,
                       frameManager,
