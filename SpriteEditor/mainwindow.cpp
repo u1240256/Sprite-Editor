@@ -30,7 +30,6 @@ MainWindow::MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
     ui->toolBarLayout->addWidget(toolBarForm);
     ui->spriteCanvasLayout->addWidget(spriteCanvasForm);
     ui->colorManagementLayout->addWidget(colorManagementForm);
-
     connectSpriteCanvasAndFrameManager(spriteCanvasModel, frameManager);
 }
 

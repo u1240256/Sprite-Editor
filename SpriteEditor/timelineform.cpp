@@ -2,6 +2,7 @@
 #include "ui_timelineform.h"
 #include "framemanager.h"
 #include <QLabel>
+#include <QTimer>
 
 TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
     : QWidget(parent)
@@ -49,12 +50,12 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
                      &FrameManager::swapFrames);
 
     QObject::connect( ui->leftSwapIndexSpinBox,
-                     &QSpinBox::valueChanged,
+                     &QSpinBox::textChanged,
                      this,
                      [this] { checkSpinBoxValue(ui->leftSwapIndexSpinBox); });
 
     QObject::connect( ui->rightSwapIndexSpinBox,
-                     &QSpinBox::valueChanged,
+                     &QSpinBox::textChanged,
                      this,
                      [this] { checkSpinBoxValue(ui->rightSwapIndexSpinBox); });
 
@@ -68,6 +69,7 @@ TimelineForm::~TimelineForm()
 
 void TimelineForm::requestFrame( int indexOfFrame ) {
     emit getFrame( indexOfFrame );
+    frameIcons[indexOfFrame]->setStyleSheet( QString( "QPushButton {border: 2px solid yellow}" ));
 }
 
 void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) {
@@ -109,9 +111,9 @@ void TimelineForm::deleteExtraFrames( int frameCount ) {
 }
 
 void TimelineForm::checkSpinBoxValue( QSpinBox* spinBox ) {
-    if(spinBox->value() >= frameIcons.length()) {
-        spinBox->setValue(0);
-    } else if(spinBox->value() < 0) {
-        spinBox->setValue(frameIcons.length() - 1);
+    if( spinBox->value() >= frameIcons.length() ) {
+        spinBox->setValue( 0 );
+    } else if( spinBox->value() < 0 ) {
+        spinBox->setValue( frameIcons.length() - 1 );
     }
 }
