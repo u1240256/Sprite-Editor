@@ -69,6 +69,7 @@ TimelineForm::~TimelineForm()
 
 void TimelineForm::requestFrame( int indexOfFrame ) {
     emit getFrame( indexOfFrame );
+    emit frameIconClicked( indexOfFrame );
     frameIcons[indexOfFrame]->setStyleSheet( QString( "QPushButton {border: 2px solid yellow}" ));
 }
 
