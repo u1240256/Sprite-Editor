@@ -38,6 +38,26 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
                      frameManager,
                      &FrameManager::getFrame);
 
+    QObject::connect( ui->swapButton,
+                     &QPushButton::clicked,
+                     this,
+                     [this] { emit swapFrames( ui->leftSwapIndexSpinBox->value(), ui->rightSwapIndexSpinBox->value()); });
+
+    QObject::connect( this,
+                     &TimelineForm::swapFrames,
+                     frameManager,
+                     &FrameManager::swapFrames);
+
+    QObject::connect( ui->leftSwapIndexSpinBox,
+                     &QSpinBox::valueChanged,
+                     this,
+                     [this] { checkSpinBoxValue(ui->leftSwapIndexSpinBox); });
+
+    QObject::connect( ui->rightSwapIndexSpinBox,
+                     &QSpinBox::valueChanged,
+                     this,
+                     [this] { checkSpinBoxValue(ui->rightSwapIndexSpinBox); });
+
     requestFrame(0);
 }
 
@@ -80,5 +100,13 @@ void TimelineForm::deleteExtraFrames( int frameCount ) {
 
         frameIcons.remove(i);
         deleteButtons.remove(i);
+    }
+}
+
+void TimelineForm::checkSpinBoxValue( QSpinBox* spinBox ) {
+    if(spinBox->value() >= frameIcons.length()) {
+        spinBox->setValue(0);
+    } else if(spinBox->value() < 0) {
+        spinBox->setValue(frameIcons.length() - 1);
     }
 }
