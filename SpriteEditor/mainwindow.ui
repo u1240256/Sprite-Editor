@@ -6,9 +6,15 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>883</width>
-    <height>634</height>
+    <width>900</width>
+    <height>700</height>
    </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+    <horstretch>0</horstretch>
+    <verstretch>0</verstretch>
+   </sizepolicy>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
@@ -19,11 +25,11 @@
      <rect>
       <x>10</x>
       <y>10</y>
-      <width>801</width>
-      <height>541</height>
+      <width>881</width>
+      <height>631</height>
      </rect>
     </property>
-    <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="2,6,3">
+    <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="2,7,3">
      <item>
       <layout class="QVBoxLayout" name="toolBarLayout">
        <property name="sizeConstraint">
@@ -32,7 +38,7 @@
       </layout>
      </item>
      <item>
-      <layout class="QVBoxLayout" name="verticalLayout_5" stretch="3,1">
+      <layout class="QVBoxLayout" name="verticalLayout_5" stretch="4,1">
        <item>
         <layout class="QHBoxLayout" name="spriteCanvasLayout"/>
        </item>
@@ -59,7 +65,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>883</width>
+     <width>900</width>
      <height>25</height>
     </rect>
    </property>
