@@ -8,17 +8,18 @@ SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
     onionSkinIsActive = false;
     activeColor = QColor(0, 0, 0, 0);
     spriteDimensions = 0;
+    canvasDimensions = 0;
 }
 
 void SpriteCanvasModel::setActiveFrame( QImage newActiveFrame ){
     spriteDimensions = newActiveFrame.width();
-    activeFrameImage = QPixmap::fromImage( newActiveFrame.scaledToWidth( 500 ) );
+    activeFrameImage = QPixmap::fromImage( newActiveFrame.scaledToWidth( canvasDimensions ) );
     emit activeFrameChanged( activeFrameImage );
 }
 
 void SpriteCanvasModel::setOnionSkinFrame( QImage onionSkinFrame ){
     if( onionSkinIsActive ){
-        onionSkinFrameImage = QPixmap::fromImage( onionSkinFrame.scaledToWidth( 500 ) );
+        onionSkinFrameImage = QPixmap::fromImage( onionSkinFrame.scaledToWidth( canvasDimensions ) );
         emit onionSkinFrameChanged( onionSkinFrameImage );
     }
 }
@@ -69,4 +70,8 @@ int SpriteCanvasModel::mirroredCoordinate( qreal coordinate ){
     int mirroredCoordinate = coordinate - ( 2 * distanceFromCenterCoordinate );
 
     return mirroredCoordinate;
+}
+
+void SpriteCanvasModel::setCanvasDimensions( int newCanvasDimensions ){
+    canvasDimensions = newCanvasDimensions;
 }

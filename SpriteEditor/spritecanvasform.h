@@ -21,6 +21,8 @@ public:
 signals:
     void mousePressed( qreal xPercent, qreal yPercent );
 
+    void canvasDimensionsChanged( int canvasDimensions );
+
 private:
     Ui::SpriteCanvasForm *ui;
 
@@ -31,6 +33,8 @@ private:
     void processMouseEvent( QMouseEvent* event );
 
     QGraphicsOpacityEffect onionSkinEffect;
+
+    void resizeEvent( QResizeEvent* event );
 };
 
 #endif // SPRITECANVASFORM_H
