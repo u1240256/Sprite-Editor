@@ -51,7 +51,11 @@ public slots:
 
     void resize( int frameSize );
 
+    void newFile();
+
     void save();
+
+    void saveAs();
 
     void load();
 

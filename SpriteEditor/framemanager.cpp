@@ -99,7 +99,15 @@ void FrameManager::resize( int frameSize ) {
     }
 }
 
+void FrameManager::newFile() {
+    //TODO: IMPLEMENT
+}
+
 void FrameManager::save() {
+    //TODO: IMPLEMENT
+}
+
+void FrameManager::saveAs() {
     //TODO: IMPLEMENT
 }
 
