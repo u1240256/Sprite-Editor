@@ -5,6 +5,7 @@
 #include <QWidget>
 #include <QVector>
 #include <QImage>
+#include <QSpinBox>
 #include <QPushButton>
 
 namespace Ui {
@@ -26,8 +27,20 @@ public:
 public slots:
     void frameChanged( QImage changedFrame, int indexOfFrameChanged );
 
+    void deleteExtraFrames( int frameCount );
+
+    void requestFrame( int indexOfFrame );
+
+    void checkSpinBoxValue( QSpinBox* spinBox );
+
 signals:
     void frameIconClicked( int indexOfIconClicked );
+
+    void deleteFrame( int indexOfFrameToDelete );
+
+    void getFrame( int indexOfFrame );
+
+    void swapFrames( int leftIndex, int rightIndex );
 
 private:
     Ui::TimelineForm *ui;

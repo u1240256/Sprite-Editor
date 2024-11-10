@@ -22,11 +22,52 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
                      &TimelineForm::frameIconClicked,
                      frameManager,
                      &FrameManager::updateActiveFrame );
+
+    QObject::connect( this,
+                     &TimelineForm::deleteFrame,
+                     frameManager,
+                     &FrameManager::deleteFrame );
+
+    QObject::connect( frameManager,
+                    &FrameManager::sendFrameCount,
+                    this,
+                    &TimelineForm::deleteExtraFrames );
+
+    QObject::connect ( this,
+                     &TimelineForm::getFrame,
+                     frameManager,
+                     &FrameManager::getFrame);
+
+    QObject::connect( ui->swapButton,
+                     &QPushButton::clicked,
+                     this,
+                     [this] { emit swapFrames( ui->leftSwapIndexSpinBox->value(), ui->rightSwapIndexSpinBox->value()); });
+
+    QObject::connect( this,
+                     &TimelineForm::swapFrames,
+                     frameManager,
+                     &FrameManager::swapFrames);
+
+    QObject::connect( ui->leftSwapIndexSpinBox,
+                     &QSpinBox::valueChanged,
+                     this,
+                     [this] { checkSpinBoxValue(ui->leftSwapIndexSpinBox); });
+
+    QObject::connect( ui->rightSwapIndexSpinBox,
+                     &QSpinBox::valueChanged,
+                     this,
+                     [this] { checkSpinBoxValue(ui->rightSwapIndexSpinBox); });
+
+    requestFrame(0);
 }
 
 TimelineForm::~TimelineForm()
 {
     delete ui;
+}
+
+void TimelineForm::requestFrame( int indexOfFrame ) {
+    emit getFrame( indexOfFrame );
 }
 
 void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) {
@@ -44,11 +85,33 @@ void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) 
 
         ui->scrollAreaWidgetContents->setMinimumWidth( 50 * frameIcons.size() );
 
-        QObject::connect( frameIcons[ indexOfFrameChanged ], &QPushButton::clicked, this, [this, indexOfFrameChanged] {emit frameIconClicked ( indexOfFrameChanged ); } );
+        QObject::connect( deleteButtons[ indexOfFrameChanged ], &QPushButton::clicked, this, [this, indexOfFrameChanged] {emit deleteFrame ( indexOfFrameChanged ); } );
+        QObject::connect( frameIcons[ indexOfFrameChanged ], &QPushButton::clicked, this, [this, indexOfFrameChanged] {
+            for ( QPushButton* frame : frameIcons ) {
+                frame->setStyleSheet( "QPushButton {border: 0px}" );
+            }
+            frameIcons[ indexOfFrameChanged ]->setStyleSheet( QString( "QPushButton {border: 2px solid yellow}" ) );
+             emit frameIconClicked ( indexOfFrameChanged ); } );
     }
 
     frameIcons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( changedFrame.scaled( frameIcons[ indexOfFrameChanged ]->size() ) ) ) );
-    frameIcons[ indexOfFrameChanged ]->setIconSize( frameIcons[ indexOfFrameChanged ]->size() );
+    frameIcons[ indexOfFrameChanged ]->setIconSize( QSize( 48, 48 ) );
+}
 
+void TimelineForm::deleteExtraFrames( int frameCount ) {
+    for(int i = frameCount; i < frameIcons.length(); i++) {
+        delete frameIcons[i];
+        delete deleteButtons[i];
 
+        frameIcons.remove(i);
+        deleteButtons.remove(i);
+    }
+}
+
+void TimelineForm::checkSpinBoxValue( QSpinBox* spinBox ) {
+    if(spinBox->value() >= frameIcons.length()) {
+        spinBox->setValue(0);
+    } else if(spinBox->value() < 0) {
+        spinBox->setValue(frameIcons.length() - 1);
+    }
 }

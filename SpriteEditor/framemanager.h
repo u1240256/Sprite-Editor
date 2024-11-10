@@ -23,6 +23,8 @@ public:
 signals:
     void sendFrame( QImage frame );
 
+    void activeFrameChanged( QImage frame );
+
     void sendFrameSize( int frameSize );
 
     void frameChanged( QImage frame, int indexOfChangedFrame );
