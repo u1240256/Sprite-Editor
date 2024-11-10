@@ -19,7 +19,10 @@ MainWindow::MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
                        AnimationPreviewModel* animationPreviewModel, AnimationPreviewForm* animationPreviewForm,
                        QWidget* parent)
     : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+    , ui(new Ui::MainWindow), toolBarModel(toolBarModel), toolBarForm(toolBarForm),
+    spriteCanvasModel(spriteCanvasModel), spriteCanvasForm(spriteCanvasForm), frameManager(frameManager), timelineForm(timelineForm),
+    colorManagementModel(colorManagementModel), colorManagementForm(colorManagementForm), animationPreviewModel(animationPreviewModel),
+    animationPreviewForm(animationPreviewForm)
 {
     ui->setupUi(this);
     ui->animationPreviewLayout->addWidget(animationPreviewForm);
@@ -35,3 +38,9 @@ MainWindow::~MainWindow()
 {
     delete ui;
 }
+
+void MainWindow::on_actionNew_triggered()
+{
+    frameManager->newFile();
+}
+

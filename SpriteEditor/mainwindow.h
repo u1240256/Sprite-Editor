@@ -34,7 +34,22 @@ public:
                QWidget* parent = nullptr );
     ~MainWindow();
 
+private slots:
+    void on_actionNew_triggered();
+
 private:
     Ui::MainWindow *ui;
+
+    ToolBarModel* toolBarModel;
+    ToolBarForm* toolBarForm;
+    SpriteCanvasModel* spriteCanvasModel;
+    SpriteCanvasForm* spriteCanvasForm;
+    FrameManager* frameManager;
+    TimelineForm* timelineForm;
+    ColorManagementModel* colorManagementModel;
+    ColorManagementForm* colorManagementForm;
+    AnimationPreviewModel* animationPreviewModel;
+    AnimationPreviewForm* animationPreviewForm;
+
 };
 #endif // MAINWINDOW_H
