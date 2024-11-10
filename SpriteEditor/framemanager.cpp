@@ -37,6 +37,10 @@ void FrameManager::swapFrames( int leftIndex, int rightIndex ) {
 
     emit frameChanged( frameTimeline[ leftIndex ], leftIndex );
     emit frameChanged( frameTimeline[ rightIndex ], rightIndex );
+
+    if ( activeFrameIndex == leftIndex || activeFrameIndex == rightIndex ) {
+        emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
+    }
 }
 
 void FrameManager::addFrame() {
