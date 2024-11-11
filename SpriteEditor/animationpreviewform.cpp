@@ -42,6 +42,7 @@ AnimationPreviewForm::AnimationPreviewForm( AnimationPreviewModel* animationPrev
             &AnimationPreviewForm::resetFpsSlider);
 
     animationPreviewModel->setPreviewDimensions( ui->currentFrameImageLabel->height() );
+    ui->fpsSlider->setValue( 12 );
 }
 
 void AnimationPreviewForm::resetFpsSlider(){
