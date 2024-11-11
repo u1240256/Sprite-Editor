@@ -7,7 +7,7 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
     : QWidget( parent )
     , ui( new Ui::SpriteCanvasForm )
 {
-    ui->setupUi(this);
+    ui->setupUi( this );
     onionSkinEffect.setOpacity( 0.25 );
     ui->onionSkinImageLabel->setGraphicsEffect( &onionSkinEffect );
 
