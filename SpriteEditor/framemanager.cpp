@@ -55,7 +55,7 @@ void FrameManager::addFrame() {
 
     frameTimeline.push_back( newFrame );
     int changedIndex = frameTimeline.size() - 1;
-
+    emit sendFrameCount( frameTimeline.length() );
     emit frameChanged( frameTimeline[ changedIndex ], changedIndex );
 }
 
