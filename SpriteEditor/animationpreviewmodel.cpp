@@ -75,7 +75,7 @@ void AnimationPreviewModel::getPreviousFrameAndStopAnimation(){
     --currentFrameIndex;
 
     if(currentFrameIndex < 0){
-        currentFrameIndex = frameCount;
+        currentFrameIndex = frameCount - 1;
     }
 
     emit getFrame( currentFrameIndex );
