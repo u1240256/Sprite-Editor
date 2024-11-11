@@ -1,6 +1,7 @@
 #ifndef ANIMATIONPREVIEWFORM_H
 #define ANIMATIONPREVIEWFORM_H
 
+#include "animationpreviewmodel.h"
 #include <QWidget>
 
 namespace Ui {
@@ -12,11 +13,8 @@ class AnimationPreviewForm : public QWidget
     Q_OBJECT
 
 public:
-    explicit AnimationPreviewForm( QWidget* parent = nullptr );
+    explicit AnimationPreviewForm( AnimationPreviewModel* animationPreviewModel, QWidget* parent = nullptr );
     ~AnimationPreviewForm();
-
-signals:
-    void framesPerSecondChanged( int fps );
 
 private:
     Ui::AnimationPreviewForm *ui;
