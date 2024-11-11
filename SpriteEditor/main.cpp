@@ -22,7 +22,7 @@ int main( int argc, char *argv[] )
     FrameManager frameManager;
     ToolBarModel toolBarModel;
 
-    AnimationPreviewForm animationPreviewForm;
+    AnimationPreviewForm animationPreviewForm( &animationPreviewModel );
     ColorManagementForm colorManagementForm;
     SpriteCanvasForm spriteCanvasForm( &spriteCanvasModel );
     TimelineForm timelineForm( &frameManager );

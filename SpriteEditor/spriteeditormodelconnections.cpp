@@ -24,3 +24,20 @@ void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, F
                      frameManager,
                      &FrameManager::resize);
 }
+
+void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* animationPreviewModel, FrameManager* frameManager ){
+    QObject::connect( animationPreviewModel,
+                      &AnimationPreviewModel::getFrame,
+                      frameManager,
+                      &FrameManager::getFrame );
+    QObject::connect( frameManager,
+                      &FrameManager::sendFrame,
+                      animationPreviewModel,
+                      &AnimationPreviewModel::setCurrentFrame );
+    QObject::connect( frameManager,
+                      &FrameManager::sendFrameCount,
+                      animationPreviewModel,
+                      &AnimationPreviewModel::setFrameCount );
+}
+
+
