@@ -24,6 +24,28 @@ AnimationPreviewForm::AnimationPreviewForm( AnimationPreviewModel* animationPrev
             &QSlider::valueChanged,
             ui->fpsSpinBox,
             &QSpinBox::setValue);
+    connect( ui->nextFramePushButton,
+             &QPushButton::clicked,
+             animationPreviewModel,
+             &AnimationPreviewModel::getNextFrameAndStopAnimation);
+    connect( ui->previousFramePushButton,
+            &QPushButton::clicked,
+            animationPreviewModel,
+            &AnimationPreviewModel::getPreviousFrameAndStopAnimation);
+    connect( ui->nextFramePushButton,
+            &QPushButton::clicked,
+            this,
+            &AnimationPreviewForm::resetFpsSlider);
+    connect( ui->previousFramePushButton,
+            &QPushButton::clicked,
+            this,
+            &AnimationPreviewForm::resetFpsSlider);
+
+    animationPreviewModel->setPreviewDimensions( ui->currentFrameImageLabel->height() );
+}
+
+void AnimationPreviewForm::resetFpsSlider(){
+    ui->fpsSlider->setValue( 0 );
 }
 
 AnimationPreviewForm::~AnimationPreviewForm()

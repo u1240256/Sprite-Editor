@@ -4,48 +4,79 @@ AnimationPreviewModel::AnimationPreviewModel( QObject *parent ):
     QObject( parent ),
     framesPerSecond( 24 ),
     currentFrameIndex( 0 ),
-    previewTimer( new QTimer( this ) )
+    frameCount( 0 ),
+    previewDimensions( 0 ),
+    previewTimer( QTimer( this ) )
 {
-    connect( previewTimer, &QTimer::timeout, this, &AnimationPreviewModel::updateFrame );
-}
-
-void AnimationPreviewModel::loadFrames( const QVector<QPixmap>& framePixmaps )
-{
-    frames = framePixmaps;
-    currentFrameIndex = 0;
+    connect( &previewTimer,
+             &QTimer::timeout,
+             this,
+             &AnimationPreviewModel::getNextFrame );
 }
 
 void AnimationPreviewModel::setFramesPerSecond( int fps )
 {
     framesPerSecond = fps;
     if ( framesPerSecond > 0 ) {
-        previewTimer->setInterval( 1000 / framesPerSecond );
-        if ( !previewTimer->isActive() ) {
-            previewTimer->start();
+        previewTimer.setInterval( 1000 / framesPerSecond );
+        if ( !previewTimer.isActive() ) {
+            previewTimer.start();
         }
     } else {
-        previewTimer->stop();
+        previewTimer.stop();
     }
 }
 
 void AnimationPreviewModel::startAnimation()
 {
-    if ( framesPerSecond > 0 && !previewTimer->isActive() ) {
-        previewTimer->start(1000 / framesPerSecond);
+    if ( framesPerSecond > 0 && !previewTimer.isActive() ) {
+        previewTimer.start(1000 / framesPerSecond);
     }
 }
 
 void AnimationPreviewModel::stopAnimation()
 {
-    if ( previewTimer->isActive() ) {
-        previewTimer->stop();
+    if ( previewTimer.isActive() ) {
+        previewTimer.stop();
     }
 }
 
-void AnimationPreviewModel::updateFrame()
-{
-    if ( !frames.isEmpty() ) {
-        emit sendFrame( frames[currentFrameIndex] );
-        currentFrameIndex = ( currentFrameIndex + 1 ) % frames.size();
+void AnimationPreviewModel::setCurrentFrame( QImage frame ){
+    currentFrameImage = QPixmap::fromImage( frame.scaledToWidth( previewDimensions ) );
+    emit sendFrame( currentFrameImage );
+}
+
+void AnimationPreviewModel::setFrameCount( int newFrameCount ){
+    frameCount = newFrameCount;
+}
+
+void AnimationPreviewModel::setPreviewDimensions( int newPreviewDimensions ){
+    previewDimensions = newPreviewDimensions;
+}
+
+void AnimationPreviewModel::getNextFrame(){
+    ++currentFrameIndex;
+
+    if(currentFrameIndex >= frameCount){
+        currentFrameIndex = 0;
     }
+
+    emit getFrame( currentFrameIndex );
+}
+
+void AnimationPreviewModel::getNextFrameAndStopAnimation(){
+    stopAnimation();
+    getNextFrame();
+}
+
+void AnimationPreviewModel::getPreviousFrameAndStopAnimation(){
+    stopAnimation();
+
+    --currentFrameIndex;
+
+    if(currentFrameIndex < 0){
+        currentFrameIndex = frameCount;
+    }
+
+    emit getFrame( currentFrameIndex );
 }

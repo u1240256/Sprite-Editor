@@ -16,6 +16,9 @@ public:
     explicit AnimationPreviewForm( AnimationPreviewModel* animationPreviewModel, QWidget* parent = nullptr );
     ~AnimationPreviewForm();
 
+private slots:
+    void resetFpsSlider();
+
 private:
     Ui::AnimationPreviewForm *ui;
 };
