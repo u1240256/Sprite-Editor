@@ -67,3 +67,9 @@ void MainWindow::on_actionSave_triggered()
     emit saveFile();
 }
 
+
+void MainWindow::on_actionExport_triggered()
+{
+    emit exportProject();
+}
+

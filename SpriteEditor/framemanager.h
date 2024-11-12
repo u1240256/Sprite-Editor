@@ -18,6 +18,7 @@ class FrameManager : public QObject
     int frameSize = 16;
 
     QString savedFileName = "";
+    QString savedFileDirectory = "";
     bool savedSinceLastEdit = false;
 
 public:
@@ -66,7 +67,7 @@ public slots:
 
     void load();
 
-    void exportFile( QString fileName, QString directory );
+    void exportFile();
 
 private:
     QByteArray imageToByteArray( QImage image );

@@ -39,7 +39,10 @@ public:
 
 signals:
     void loadFile();
+
     void saveFile();
+
+    void exportProject();
 
 public slots:
     void on_actionNew_triggered();
@@ -50,8 +53,9 @@ public slots:
 
     void on_actionLoad_triggered();
 
-private slots:
     void on_actionSave_triggered();
+
+    void on_actionExport_triggered();
 
 private:
     Ui::MainWindow *ui;
@@ -69,6 +73,5 @@ private:
 
     ResizeDialogue resizeDialogue;
     SaveAsDialogue saveAsDialogue;
-
 };
 #endif // MAINWINDOW_H
