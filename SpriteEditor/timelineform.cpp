@@ -45,10 +45,6 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
                      &QPushButton::clicked,
                      this,
                      [this] { emit swapFrames( ui->firstSwapIndexBox->value() - 1, ui->secondSwapIndexBox->value() - 1 ); } );
-    QObject::connect( ui->swapButton,
-                     &QPushButton::clicked,
-                     this,
-                     [this] { emit swapFrames( ui->firstSwapIndexBox->value() - 1, ui->secondSwapIndexBox->value() - 1 ); } );
 
     // Connections from frameManager to ui.
     QObject::connect( frameManager,
