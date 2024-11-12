@@ -15,35 +15,61 @@ public:
     explicit SpriteCanvasModel( QObject *parent = nullptr );
 
 public slots:
-    void inputReceived( qreal xPercent, qreal yPercent );
+    ///
+    /// \brief inputReceived - Processes inputs made to the canvas
+    ///        from a sprite canvas form.
+    /// \param xPercent - The x position of the input as a percent
+    ///        of the width of the canvas.
+    /// \param yPercent
+    ///
+    void inputReceived( int xPositionOnCanvas, int yPositionOnCanvas );
 
+    ///
+    /// \brief setHorizontalSymmetry - Enables or disables the mirroring of
+    ///        inputs across the central vertical axis.
+    /// \param mirrorInputsHorizontally - If true, any input made by the user to
+    ///        one location on the canvas will also be applied to a location
+    ///        that is equally distant from the central vertical axis but
+    ///        in the opposite horizontal direction.
+    ///
     void setHorizontalSymmetry( bool mirrorInutsHorizontally );
 
+    ///
+    /// \brief setVerticalSymmetry - Enables or disables the mirroring of
+    ///        inputs across the central horizontal axis.
+    /// \param mirrorInputsVertically - If true, any input made by the user to
+    ///        one location on the canvas will also be applied to a location
+    ///        that is equally distant from the central horizontal axis but
+    ///        in the opposite vertical direction.
+    ///
     void setVerticalSymmetry( bool mirrorInputsVertically );
 
     ///
-    /// \brief Changes the state of the
-    /// \param onionSkinIsActive
+    /// \brief setOnionSkinState - Sets the visibility of the sprite frame
+    ///        underlayed behind the frame actively associated with the canvas.
+    /// \param onionSkinIsActive - If true, the underlayed sprite frame
+    ///        will be visible. Otherwise, the underlayed sprite frame
+    ///        will not be visible.
     ///
     void setOnionSkinState( bool newOnionSkinState );
 
     ///
-    /// \brief Sets the sprite frame that will be underlayed behind
-    ///        the frame actively associated with the canvas.
-    /// \param onionSkinFrame The sprite frame to underlay.
+    /// \brief setOnionSkinFrame - Sets the sprite frame that will be
+    ///        underlayed behind the frame actively associated with the canvas.
+    /// \param onionSkinFrame - The sprite frame to underlay.
     ///
     void setOnionSkinFrame( QImage onionSkinFrame );
 
     ///
-    /// \brief Sets the sprite frame actively associated with the canvas.
-    /// \param newActiveFrame The sprite frame to associate with the canvas.
+    /// \brief setActiveFrame - Sets the sprite frame actively associated with the canvas.
+    /// \param newActiveFrame - The sprite frame to associate with the canvas.
     ///
     void setActiveFrame( QImage newActiveFrame );
 
     ///
-    /// \brief Sets the color that pixels on the active sprite frame are
+    /// \brief setBrushColor - Sets the color that pixels on the active sprite frame are
     ///        changed to when input is received.
-    /// \param color The color that pixels on the active sprite frame
+    /// \param color - The color that pixels on the active sprite frame
     ///        will be changed to when input is received.
     ///
     void setBrushColor( QColor color );
@@ -71,6 +97,7 @@ private:
     QPixmap activeFrameImage;
     QPixmap onionSkinFrameImage;
     int mirroredCoordinate( qreal coordinate );
+    void sendMirroredInput( int xPositionOnSprtie, int yPositionOnSprite );
 
 };
 

@@ -42,19 +42,15 @@ void SpriteCanvasModel::setVerticalSymmetry( bool mirrorInputsVertically ){
     this->mirrorInputsVertically = mirrorInputsVertically;
 }
 
-void SpriteCanvasModel::inputReceived( qreal xPercent, qreal yPercent ){
-    int xPosition = xPercent * spriteDimensions;
-    int yPosition = yPercent * spriteDimensions;
+void SpriteCanvasModel::inputReceived( int xPositionOnCanvas, int yPositionOnCanvas ){
+    int xPositionOnSprite = ( xPositionOnCanvas / canvasDimensions ) * spriteDimensions;
+    int yPositionOnSprite = ( yPositionOnCanvas / canvasDimensions ) * spriteDimensions;
 
-    if( mirrorInputsHorizontally ){
-        xPosition = mirroredCoordinate( xPosition );
+    emit setFramePixel( xPositionOnSprite, yPositionOnSprite, activeColor );
+
+    if( mirrorInputsHorizontally || mirrorInputsVertically ){
+        sendMirroredInput( xPositionOnSprite, yPositionOnSprite );
     }
-
-    if( mirrorInputsVertically ){
-        yPosition = mirroredCoordinate( yPosition );
-    }
-
-    emit setFramePixel( xPosition, yPosition, activeColor );
 
     if( activeColor.alpha() != 0 ){
         emit addColorToHistory( activeColor );
@@ -70,7 +66,19 @@ void SpriteCanvasModel::setOnionSkinState( bool newOnionSkinState ){
     emit onionSkinStateChanged( newOnionSkinState );
 }
 
-int SpriteCanvasModel::mirroredCoordinate( qreal coordinate ){
+void SpriteCanvasModel::sendMirroredInput( int xPositionOnSprite, int yPositionOnSprite ){
+    if( mirrorInputsHorizontally ){
+        xPositionOnSprite = mirroredCoordinate( xPositionOnSprite );
+    }
+
+    if( mirrorInputsVertically ){
+        yPositionOnSprite = mirroredCoordinate( yPositionOnSprite );
+    }
+
+    emit setFramePixel( xPositionOnSprite, yPositionOnSprite, activeColor );
+}
+
+int SpriteCanvasModel::mirroredCoordinate( int coordinate ){
     int centerCoordinate = spriteDimensions / 2;
 
     int distanceFromCenterCoordinate = coordinate - centerCoordinate;

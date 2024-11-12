@@ -54,10 +54,10 @@ void SpriteCanvasForm::mouseMoveEvent( QMouseEvent *event ){
 }
 
 void SpriteCanvasForm::processMouseEvent( QMouseEvent *event ){
-    qreal xPercent = event->position().x() / this->width();
-    qreal yPercent = event->position().y() / this->height();
+    int xPositionOnCanvas = event->position().x();
+    int yPositionOnCanvas = event->position().y();
 
-    emit mousePressed( xPercent, yPercent );
+    emit mousePressed( xPositionOnCanvas, yPositionOnCanvas );
 }
 
 void SpriteCanvasForm::resizeEvent( QResizeEvent* event ){
