@@ -240,12 +240,12 @@ void FrameManager::load() {
     QImage image;
     for( int i = 0; i < jsonObject[ "Count" ].toInt(); i++ ) {
         QString imageNames = "QImage";
-        image.loadFromData(QByteArray::fromBase64( jsonObject[ imageNames.append( std::to_string( i ))].toString().toLatin1()));
-        frameTimeline.push_back(image);
+        image.loadFromData( QByteArray::fromBase64( jsonObject[ imageNames.append( std::to_string( i ))].toString().toLatin1() ));
+        frameTimeline.push_back( image );
         emit frameChanged( frameTimeline[ i ], i );
     }
     emit sendFrameCount( frameTimeline.length() );
-    updateActiveFrame(0);
+    updateActiveFrame( 0 );
 
     savedFileDirectory = fileName;
     savedSinceLastEdit = true;
@@ -259,24 +259,22 @@ void FrameManager::exportFile() {
     //Get the folder location.
     QString fileDirectory = QFileDialog::getExistingDirectory();
     if( fileDirectory.isEmpty() ) {
-        qDebug() << "Cancelled save";
         return;
     }
 
     //Create a directory for the exported project.
-    QDir path(fileDirectory);
-    path.mkdir(savedFileName + "_exports");
-    fileDirectory.append(+ "/" + savedFileName + "_exports");
+    QDir path( fileDirectory);
+    path.mkdir( savedFileName + "_exports" );
+    fileDirectory.append( "/" + savedFileName + "_exports" );
 
     //Saves the QImages as a series of PNGs to an existing directory.
     for( int i = 0; i < frameTimeline.length(); i++ ) {
         QString copy = fileDirectory + "/" + savedFileName + "_frame";
-        qDebug() << copy;
-        frameTimeline[i].save(copy.append( std::to_string( i )) + ".png", "PNG", 100);
+        frameTimeline[ i ].save( copy.append( std::to_string( i )) + ".png", "PNG", 100 );
     }
 }
 
-QByteArray FrameManager::imageToByteArray(QImage image) {
+QByteArray FrameManager::imageToByteArray( QImage image ) {
     QByteArray arr;
     QBuffer buffer( &arr );
     buffer.open( QIODevice::WriteOnly );
