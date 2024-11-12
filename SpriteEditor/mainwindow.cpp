@@ -33,7 +33,7 @@ MainWindow::MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
     connectSpriteCanvasAndFrameManager(spriteCanvasModel, frameManager);
     connectAnimationPreviewAndFrameManager(animationPreviewModel, frameManager);
 
-    connectFileMenuAndFrameManager(frameManager, &resizeDialogue, &saveAsDialogue);
+    connectFileMenuAndFrameManager(this, frameManager, &resizeDialogue, &saveAsDialogue);
 }
 
 MainWindow::~MainWindow()
@@ -46,9 +46,18 @@ void MainWindow::on_actionNew_triggered()
     frameManager->newFile();
 }
 
-
 void MainWindow::on_actionResize_triggered()
 {
     resizeDialogue.exec();
+}
+
+void MainWindow::on_actionSave_As_triggered()
+{
+    saveAsDialogue.exec();
+}
+
+void MainWindow::on_actionLoad_triggered()
+{
+    emit loadFile();
 }
 

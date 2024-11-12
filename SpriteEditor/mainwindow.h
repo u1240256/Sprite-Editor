@@ -37,10 +37,17 @@ public:
                QWidget* parent = nullptr );
     ~MainWindow();
 
+signals:
+    void loadFile();
+
 private slots:
     void on_actionNew_triggered();
 
     void on_actionResize_triggered();
+
+    void on_actionSave_As_triggered();
+
+    void on_actionLoad_triggered();
 
 private:
     Ui::MainWindow *ui;
