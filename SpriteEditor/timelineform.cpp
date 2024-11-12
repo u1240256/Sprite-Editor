@@ -4,7 +4,7 @@
  * Authors:
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
- * Start Date: 11/10/24
+ * Start Date: 11/5/24
  * End Date: 11/12/24
  */
 
@@ -14,9 +14,9 @@
 #include <QLabel>
 #include <QTimer>
 
-TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::TimelineForm)
+TimelineForm::TimelineForm( FrameManager* frameManager, QWidget *parent )
+    : QWidget( parent )
+    , ui( new Ui::TimelineForm )
 {
     ui->setupUi(this);
 
@@ -28,7 +28,7 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
     QObject::connect ( this,
                      &TimelineForm::getFrame,
                      frameManager,
-                     &FrameManager::getFrame);
+                     &FrameManager::getFrame );
     QObject::connect( this,
                      &TimelineForm::frameIconClicked,
                      frameManager,
@@ -40,17 +40,17 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
     QObject::connect( this,
                      &TimelineForm::swapFrames,
                      frameManager,
-                     &FrameManager::swapFrames);
+                     &FrameManager::swapFrames );
     QObject::connect( ui->swapButton,
                      &QPushButton::clicked,
                      this,
-                     [this] { emit swapFrames( ui->firstSwapIndexBox->value() - 1, ui->secondSwapIndexBox->value() - 1 ); } );
+                     [ this ] { emit swapFrames( ui->firstSwapIndexBox->value() - 1, ui->secondSwapIndexBox->value() - 1 ); });
 
     // Connections from frameManager to ui.
     QObject::connect( frameManager,
                     &FrameManager::frameChanged,
                     this,
-                     &TimelineForm::frameChanged);
+                     &TimelineForm::frameChanged );
     QObject::connect( frameManager,
                     &FrameManager::sendFrameCount,
                     this,
@@ -65,13 +65,11 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
     QObject::connect( ui->firstSwapIndexBox,
                      &QSpinBox::textChanged,
                      this,
-                     [this] { checkSpinBoxValue(ui->firstSwapIndexBox); });
+                     [ this ] { checkSpinBoxValue(ui->firstSwapIndexBox); });
     QObject::connect( ui->secondSwapIndexBox,
                      &QSpinBox::textChanged,
                      this,
-                     [this] { checkSpinBoxValue(ui->secondSwapIndexBox); });
-
-
+                     [ this ] { checkSpinBoxValue(ui->secondSwapIndexBox); });
 
     // Get first frame when the form is constructed.
     requestFrame( 0 );
@@ -85,7 +83,7 @@ TimelineForm::~TimelineForm()
 void TimelineForm::requestFrame( int indexOfFrame ) {
     emit getFrame( indexOfFrame );
     emit frameIconClicked( indexOfFrame );
-    updateSelectedFrame(indexOfFrame);
+    updateSelectedFrame( indexOfFrame );
 }
 
 void TimelineForm::updateSelectedFrame( int indexOfSelectedFrame ) {
@@ -108,15 +106,15 @@ QPushButton* TimelineForm::createButton( float x, float y, int width, int height
 
 void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) {
     if( indexOfFrameChanged >= frameIcons.length() ) {
-        frameIcons.push_back( createButton( 50 * indexOfFrameChanged, 0, 50, 50 ) );
-        deleteButtons.push_back( createButton( 50 * indexOfFrameChanged, 50, 50, 30 ) );
+        frameIcons.push_back( createButton( 50 * indexOfFrameChanged, 0, 50, 50 ));
+        deleteButtons.push_back( createButton( 50 * indexOfFrameChanged, 50, 50, 30 ));
 
         // Expand area that timeline takes up to allow scrolling.
         ui->scrollAreaWidgetContents->setMinimumWidth( 50 * frameIcons.size() );
 
         // Connect frame icon click to a frameIconClicked signal.
         QObject::connect( frameIcons[ indexOfFrameChanged ], &QPushButton::clicked, this,
-            [this, indexOfFrameChanged] {
+            [ this, indexOfFrameChanged ] {
                 emit frameIconClicked ( indexOfFrameChanged );
                 updateSelectedFrame( indexOfFrameChanged );
             }
@@ -124,24 +122,24 @@ void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) 
 
         // Connect delete button click to deleteFrame signal.
         QObject::connect( deleteButtons[ indexOfFrameChanged ], &QPushButton::clicked, this,
-            [this, indexOfFrameChanged] {
+            [ this, indexOfFrameChanged ] {
                 emit deleteFrame ( indexOfFrameChanged );
             }
         );
 
     }
 
-    frameIcons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( changedFrame.scaled( frameIcons[ indexOfFrameChanged ]->size() ) ) ) );
+    frameIcons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( changedFrame.scaled( frameIcons[ indexOfFrameChanged ]->size() ))));
     frameIcons[ indexOfFrameChanged ]->setIconSize( QSize( 48, 48 ) );
 }
 
 void TimelineForm::deleteExtraFrames( int frameCount ) {
     for(int i = frameIcons.length() - 1; i >= frameCount; i--) {
-        delete frameIcons[i];
-        delete deleteButtons[i];
+        delete frameIcons[ i ];
+        delete deleteButtons[ i ];
 
-        frameIcons.remove(i);
-        deleteButtons.remove(i);
+        frameIcons.remove( i );
+        deleteButtons.remove( i );
     }
 }
 
