@@ -20,15 +20,15 @@ int main( int argc, char *argv[] )
     ColorManagementModel colorManagementModel;
     SpriteCanvasModel spriteCanvasModel;
     FrameManager frameManager;
-    ToolBarModel toolBarModel;
+    ToolBarModel *toolBarModel = new ToolBarModel(&spriteCanvasModel);
 
     AnimationPreviewForm animationPreviewForm( &animationPreviewModel );
-    ColorManagementForm colorManagementForm;
+    ColorManagementForm colorManagementForm(&spriteCanvasModel);
     SpriteCanvasForm spriteCanvasForm( &spriteCanvasModel );
     TimelineForm timelineForm( &frameManager );
-    ToolBarForm toolBarForm;
+    ToolBarForm toolBarForm(&spriteCanvasModel);
 
-    MainWindow w(&toolBarModel, &toolBarForm,
+    MainWindow w(toolBarModel, &toolBarForm,
                  &spriteCanvasModel, &spriteCanvasForm,
                  &frameManager, &timelineForm,
                  &colorManagementModel, &colorManagementForm,

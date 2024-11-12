@@ -1,4 +1,4 @@
-#include "colormanagementmodel.h"
+    #include "colormanagementmodel.h"
 
 ColorManagementModel::ColorManagementModel(QObject *parent)
     : QObject{parent}

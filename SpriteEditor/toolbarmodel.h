@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QWidget>
+#include <spritecanvasmodel.h>
 
 class ToolBarModel : public QObject
 {
@@ -10,7 +11,7 @@ class ToolBarModel : public QObject
 
 public:
 
-    explicit ToolBarModel(QObject *parent = nullptr);
+    explicit ToolBarModel(SpriteCanvasModel *canvasModel, QObject *parent = nullptr);
 
     enum Tool{
         brush,
@@ -37,6 +38,9 @@ signals:
 public slots:
 
     void buttonPressed(Tool tool, bool isPressed);
+
+private:
+    SpriteCanvasModel *canvasModel;
 };
 
 #endif // TOOLBARMODEL_H

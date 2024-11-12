@@ -1,9 +1,10 @@
 #include "toolbarform.h"
 #include "ui_toolbarform.h"
 
-ToolBarForm::ToolBarForm(QWidget *parent)
+ToolBarForm::ToolBarForm(SpriteCanvasModel *spriteCanvasModel, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::ToolBarForm)
+    , toolModel(new ToolBarModel(spriteCanvasModel))
 {
 
     brushToolButton = new ToggleButton( this );
@@ -29,15 +30,17 @@ ToolBarForm::ToolBarForm(QWidget *parent)
 
     ui->setupUi(this);
 
-    connect( ui->brushToolButton, &QPushButton::toggled, this, &ToolBarForm::onBrushToolButtonToggled );
+    connect(this, &ToolBarForm::buttonPressed, toolModel, &ToolBarModel::buttonPressed);
 
-    connect( ui->eraseToolButton, &QPushButton::toggled, this, &ToolBarForm::onEraseToolButtonToggled );
+    connect( ui->brushToolButton, &QPushButton::clicked, this, &ToolBarForm::onBrushToolButtonToggled );
 
-    connect( ui->onionSkinButtonTool, &QPushButton::toggled, this, &ToolBarForm::onOnionSkinButtonToggled);
+    connect( ui->eraseToolButton, &QPushButton::clicked, this, &ToolBarForm::onEraseToolButtonToggled );
 
-    connect( ui->horizontalSymmetryToolButton, &QPushButton::toggled, this, &ToolBarForm::onHorizontalSymmetryButtonToggled );
+    connect( ui->onionSkinButtonTool, &QPushButton::clicked, this, &ToolBarForm::onOnionSkinButtonToggled);
 
-    connect( ui->verticalSymmetryToolButton, &QPushButton::toggled, this, &ToolBarForm::onVerticalSymmetryButtonToggled );
+    connect( ui->horizontalSymmetryToolButton, &QPushButton::clicked, this, &ToolBarForm::onHorizontalSymmetryButtonToggled );
+
+    connect( ui->verticalSymmetryToolButton, &QPushButton::clicked, this, &ToolBarForm::onVerticalSymmetryButtonToggled );
 }
 
 ToolBarForm::~ToolBarForm()
@@ -68,27 +71,27 @@ void ToolBarForm::deactivateOtherButtons( ToolBarModel::Tool activeTool )
 }
 
 
-void ToolBarForm::onBrushToolButtonToggled( bool checked )
+void ToolBarForm::onBrushToolButtonToggled( )
 {
-    emit buttonPressed( ToolBarModel::brush, checked );
+    emit buttonPressed( ToolBarModel::brush, true );
 }
 
-void ToolBarForm::onEraseToolButtonToggled( bool checked )
+void ToolBarForm::onEraseToolButtonToggled( )
 {
-    emit buttonPressed( ToolBarModel::erase, checked );
+    emit buttonPressed( ToolBarModel::erase, true );
 }
 
-void ToolBarForm::onOnionSkinButtonToggled( bool checked )
+void ToolBarForm::onOnionSkinButtonToggled( )
 {
-    emit buttonPressed( ToolBarModel::onionSkin, checked );
+    emit buttonPressed( ToolBarModel::onionSkin, true );
 }
 
-void ToolBarForm::onHorizontalSymmetryButtonToggled( bool checked )
+void ToolBarForm::onHorizontalSymmetryButtonToggled( )
 {
-    emit buttonPressed( ToolBarModel::horizontalSymmetry, checked );
+    emit buttonPressed( ToolBarModel::horizontalSymmetry, true );
 }
 
-void ToolBarForm::onVerticalSymmetryButtonToggled( bool checked )
+void ToolBarForm::onVerticalSymmetryButtonToggled( )
 {
-    emit buttonPressed( ToolBarModel::verticalSymmetry, checked );
+    emit buttonPressed( ToolBarModel::verticalSymmetry, true );
 }
