@@ -1,3 +1,12 @@
+/* Assignment 8: Sprite Editor
+ * CS 3505
+ * timelineform.h
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/5/24
+ * End Date: 11/12/24
+ */
 #ifndef TIMELINEFORM_H
 #define TIMELINEFORM_H
 
