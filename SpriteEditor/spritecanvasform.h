@@ -35,6 +35,8 @@ private:
     QGraphicsOpacityEffect onionSkinEffect;
 
     void resizeEvent( QResizeEvent* event );
+
+    void updateTransparencyGrid();
 };
 
 #endif // SPRITECANVASFORM_H

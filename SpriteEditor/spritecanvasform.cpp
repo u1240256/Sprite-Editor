@@ -1,6 +1,7 @@
 #include "spritecanvasform.h"
 #include "ui_spritecanvasform.h"
 #include "spritecanvasmodel.h"
+#include "dynamicgrid.h"
 #include <QMouseEvent>
 
 SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidget *parent )
@@ -29,6 +30,7 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
              &SpriteCanvasModel::setCanvasDimensions);
 
     spriteCanvasModel->setCanvasDimensions( this->height() );
+    updateTransparencyGrid();
 }
 
 void SpriteCanvasForm::mousePressEvent( QMouseEvent *event ){
@@ -64,7 +66,14 @@ void SpriteCanvasForm::resizeEvent( QResizeEvent* event ){
 
     ui->currentFrameImageLabel->resize( newCanvasDimensions, newCanvasDimensions );
     ui->onionSkinImageLabel->resize( newCanvasDimensions, newCanvasDimensions );
+    ui->transparencyGridLabel->resize( newCanvasDimensions, newCanvasDimensions );
+    updateTransparencyGrid();
+
     emit canvasDimensionsChanged( newCanvasDimensions );
+}
+
+void SpriteCanvasForm::updateTransparencyGrid(){
+    ui->transparencyGridLabel->setPixmap( generateTransparencyGrid( this->height() ) );
 }
 
 SpriteCanvasForm::~SpriteCanvasForm()
