@@ -10,14 +10,10 @@ ResizeDialogue::ResizeDialogue(QWidget *parent)
     QObject::connect(ui->buttonBox,
                      &QDialogButtonBox::accepted,
                      this,
-                     [this] {startResize(ui->heightSpinBox->value());});
+                     [this] { emit sendResize( ui->heightSpinBox->value() ); });
 }
 
 ResizeDialogue::~ResizeDialogue()
 {
     delete ui;
-}
-
-void ResizeDialogue::startResize(int frameSize) {
-    emit sendResize( frameSize );
 }
