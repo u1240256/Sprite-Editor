@@ -32,6 +32,8 @@ void FrameManager::setFramePixel( int xPosition, int yPosition, QColor color ) {
     frameTimeline[ activeFrameIndex ].setPixelColor( xPosition, yPosition, color );
     emit frameChanged( frameTimeline[ activeFrameIndex ], activeFrameIndex );
     emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
+
+    savedSinceLastEdit = false;
 }
 
 void FrameManager::swapFrames( int leftIndex, int rightIndex ) {
@@ -54,8 +56,8 @@ void FrameManager::addFrame() {
 
     //TODO: Delete temporary code for testing frame creation.
     for( int i = 0; i < frameSize; i++ )  {
-        for (int j = 0; j < frameSize; j++) {
-            newFrame.setPixelColor(i,j,QColor(i*10, j*10, (frameTimeline.size() * 50)));
+        for ( int j = 0; j < frameSize; j++ ) {
+            newFrame.setPixelColor( i, j, QColor( i * 10, j * 10, ( frameTimeline.size() * 50 )));
         }
     }
 
@@ -107,14 +109,12 @@ void FrameManager::resize( int newFrameSize ) {
     for ( int i = 0; i < frameTimeline.length(); i++ ) {
         QImage scaledImage( newFrameSize, newFrameSize, QImage::Format_ARGB32 );
 
-        scaledImage.fill( QColor(0,0,0,0) );
+        scaledImage.fill( QColor( 0,0,0,0 ) );
 
-        for( int j = 0; (j < frameSize) && (j < newFrameSize); j++ ) {
-            for( int k = 0; (k < frameSize) && (k < newFrameSize); k++ ) {
-                qDebug() << j;
+        for( int j = 0; ( j < frameSize ) && ( j < newFrameSize ); j++ ) {
+            for( int k = 0; ( k < frameSize ) && ( k < newFrameSize ); k++ ) {
                 scaledImage.setPixelColor( j, k, frameTimeline[ i ].pixelColor( j, k ) );
             }
-
         }
 
         frameTimeline[ i ] = scaledImage;
@@ -144,7 +144,7 @@ void FrameManager::save() {
         emit requestSaveAs();
     }
     else if ( !savedSinceLastEdit ) {
-        saveAs(savedFileName);
+        saveAsHelper( savedFileName );
     }
 }
 
@@ -155,7 +155,10 @@ void FrameManager::saveAs( QString fileName ) {
         qDebug() << "Cancelled save";
         return;
     }
+    saveAsHelper( fileDirectory + "/" + fileName );
+}
 
+void FrameManager::saveAsHelper( QString fileName ) {
     //Put all the QImages into a json object.
     QJsonObject jsonForProject;
     for( int i = 0; i < frameTimeline.length(); i++ ) {
@@ -166,7 +169,7 @@ void FrameManager::saveAs( QString fileName ) {
 
     //Turn that json object into a document and make a file.
     QJsonDocument documentForProject( jsonForProject );
-    QFile fileForProject(fileDirectory + "/" + fileName );
+    QFile fileForProject( fileName );
 
 
     //Write to that file with the JSON info.
@@ -212,7 +215,7 @@ void FrameManager::load() {
     }
     emit sendFrameCount( frameTimeline.length() );
 
-    fileForProject.fileName();
+    savedFileName = fileName;
     savedSinceLastEdit = true;
 }
 
@@ -221,10 +224,10 @@ void FrameManager::exportFile( QString fileName, QString directory ) {
     //TODO: IMPLEMENT
 }
 
-QByteArray FrameManager::imageToByteArray(QImage img) {
+QByteArray FrameManager::imageToByteArray(QImage image) {
     QByteArray arr;
-    QBuffer buffer(&arr);
-    buffer.open(QIODevice::WriteOnly);
-    img.save(&buffer, "PNG");
+    QBuffer buffer( &arr );
+    buffer.open( QIODevice::WriteOnly );
+    image.save( &buffer, "PNG" );
     return arr.toBase64();
 }

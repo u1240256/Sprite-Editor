@@ -69,7 +69,9 @@ public slots:
     void exportFile( QString fileName, QString directory );
 
 private:
-    QByteArray imageToByteArray(QImage img);
+    QByteArray imageToByteArray( QImage image );
+
+    void saveAsHelper( QString fileName );
 };
 
 #endif // FRAMEMANAGER_H
