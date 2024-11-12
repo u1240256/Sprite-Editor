@@ -17,6 +17,9 @@ class FrameManager : public QObject
 
     int frameSize = 16;
 
+    QString savedFileName = "";
+    bool savedSinceLastEdit = false;
+
 public:
     explicit FrameManager( QObject *parent = nullptr );
 
@@ -34,6 +37,8 @@ signals:
     void sendOnionSkin( QImage onionSkinFrame );
 
     void sendFrameCount( int frameCount );
+
+    void requestSaveAs();
 
 
 public slots:
@@ -57,11 +62,16 @@ public slots:
 
     void save();
 
-    void saveAs();
+    void saveAs( QString fileName );
 
     void load();
 
     void exportFile( QString fileName, QString directory );
+
+private:
+    QByteArray imageToByteArray( QImage image );
+
+    void saveAsHelper( QString fileName );
 };
 
 #endif // FRAMEMANAGER_H

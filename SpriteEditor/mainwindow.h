@@ -14,6 +14,7 @@
 #include "toolbarmodel.h"
 
 #include "resizedialogue.h"
+#include "saveasdialogue.h"
 
 #include <QMainWindow>
 
@@ -36,10 +37,21 @@ public:
                QWidget* parent = nullptr );
     ~MainWindow();
 
-private slots:
+signals:
+    void loadFile();
+    void saveFile();
+
+public slots:
     void on_actionNew_triggered();
 
     void on_actionResize_triggered();
+
+    void on_actionSave_As_triggered();
+
+    void on_actionLoad_triggered();
+
+private slots:
+    void on_actionSave_triggered();
 
 private:
     Ui::MainWindow *ui;
@@ -56,6 +68,7 @@ private:
     AnimationPreviewForm* animationPreviewForm;
 
     ResizeDialogue resizeDialogue;
+    SaveAsDialogue saveAsDialogue;
 
 };
 #endif // MAINWINDOW_H

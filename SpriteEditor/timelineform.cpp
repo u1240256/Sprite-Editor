@@ -64,7 +64,7 @@ TimelineForm::TimelineForm(FrameManager* frameManager, QWidget *parent)
                      this,
                      &TimelineForm::updateSelectedFrame );
 
-    requestFrame(0);
+    requestFrame( 0 );
 }
 
 TimelineForm::~TimelineForm()
@@ -83,7 +83,7 @@ void TimelineForm::updateSelectedFrame( int indexOfSelectedFrame ) {
         frame->setStyleSheet( "QPushButton {border: 0px}" );
     }
 
-    frameIcons[indexOfSelectedFrame]->setStyleSheet( QString( "QPushButton {border: 2px solid yellow}" ));
+    frameIcons[ indexOfSelectedFrame ]->setStyleSheet( QString( "QPushButton {border: 2px solid yellow}" ));
 }
 
 void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) {
@@ -113,7 +113,7 @@ void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) 
 }
 
 void TimelineForm::deleteExtraFrames( int frameCount ) {
-    for(int i = frameCount; i < frameIcons.length(); i++) {
+    for(int i = frameIcons.length() - 1; i >= frameCount; i--) {
         delete frameIcons[i];
         delete deleteButtons[i];
 
