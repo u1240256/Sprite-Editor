@@ -1,3 +1,12 @@
+/* Assignment 8: Sprite Editor
+ * CS 3505
+ * mainwindow.h
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/5/24
+ * End Date: 11/12/24
+ */
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
@@ -56,6 +65,8 @@ public slots:
     void on_actionSave_triggered();
 
     void on_actionExport_triggered();
+
+    void changeWindowName( QString windowName );
 
 private:
     Ui::MainWindow *ui;

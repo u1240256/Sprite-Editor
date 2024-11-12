@@ -1,3 +1,12 @@
+/* Assignment 8: Sprite Editor
+ * CS 3505
+ * framemanager.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/5/24
+ * End Date: 11/12/24
+ */
 #include "framemanager.h"
 #include <QVector>
 #include <QColor>
@@ -12,6 +21,7 @@
 FrameManager::FrameManager( QObject* parent )
     : QObject { parent } {
 
+    // Create the first frame when program is launched.
     addFrame();
 }
 
@@ -28,20 +38,20 @@ void FrameManager::setFramePixel( int xPosition, int yPosition, QColor color ) {
     frameTimeline[ activeFrameIndex ].setPixelColor( xPosition, yPosition, color );
     emit frameChanged( frameTimeline[ activeFrameIndex ], activeFrameIndex );
     emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
-    emit sendFrameCount( frameTimeline.length() );
 
     savedSinceLastEdit = false;
 }
 
-void FrameManager::swapFrames( int leftIndex, int rightIndex ) {
-    QImage leftImage = frameTimeline[ leftIndex ];
-    frameTimeline[ leftIndex ] = frameTimeline[ rightIndex ];
-    frameTimeline[ rightIndex ] = leftImage;
+void FrameManager::swapFrames( int firstIndex, int secondIndex ) {
+    QImage firstImage = frameTimeline[ firstIndex ];
+    frameTimeline[ firstIndex ] = frameTimeline[ secondIndex ];
+    frameTimeline[ secondIndex ] = firstImage;
 
-    emit frameChanged( frameTimeline[ leftIndex ], leftIndex );
-    emit frameChanged( frameTimeline[ rightIndex ], rightIndex );
+    emit frameChanged( frameTimeline[ firstIndex ], firstIndex );
+    emit frameChanged( frameTimeline[ secondIndex ], secondIndex );
 
-    if ( activeFrameIndex == leftIndex || activeFrameIndex == rightIndex ) {
+    if ( activeFrameIndex == firstIndex || activeFrameIndex == secondIndex ) {
+        // Tell the canvas to update if the currently selected frame was swapped.
         emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
     }
 
@@ -51,6 +61,7 @@ void FrameManager::swapFrames( int leftIndex, int rightIndex ) {
 void FrameManager::addFrame() {
     QImage newFrame( frameSize, frameSize, QImage::Format_ARGB32 );
 
+    newFrame.fill( QColor(0, 0, 0 , 0) );
     //TODO: Delete temporary code for testing frame creation.
     for( int i = 0; i < frameSize; i++ )  {
         for ( int j = 0; j < frameSize; j++ ) {
@@ -59,8 +70,10 @@ void FrameManager::addFrame() {
     }
 
     frameTimeline.push_back( newFrame );
-    int changedIndex = frameTimeline.size() - 1;
+
     emit sendFrameCount( frameTimeline.length() );
+
+    int changedIndex = frameTimeline.size() - 1;
     emit frameChanged( frameTimeline[ changedIndex ], changedIndex );
 
     savedSinceLastEdit = false;
@@ -68,8 +81,11 @@ void FrameManager::addFrame() {
 
 void FrameManager::updateActiveFrame( int newActiveFrameIndex ) {
     activeFrameIndex = newActiveFrameIndex;
+
     emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
+
     if(activeFrameIndex == 0) {
+        // Send the onion skin of the last frame if the user is selecting the first frame.
         emit sendOnionSkin( frameTimeline[ frameTimeline.length() - 1 ] );
     } else {
         emit sendOnionSkin( frameTimeline[ activeFrameIndex - 1 ] );
@@ -78,14 +94,16 @@ void FrameManager::updateActiveFrame( int newActiveFrameIndex ) {
 
 void FrameManager::deleteFrame( int indexToDelete ) {
     if ( frameTimeline.length() <= 1 ) {
-        frameTimeline[ indexToDelete ].fill( QColor( 0,0,0,0 ) );
+        // If there is only one frame, clear the frame instead of deleting it.
+        frameTimeline[ indexToDelete ].fill( QColor( 0, 0, 0, 0 ) );
 
         emit frameChanged( frameTimeline[ indexToDelete ], indexToDelete );
-        emit activeFrameChanged( frameTimeline[ indexToDelete ]);
+        emit activeFrameChanged( frameTimeline[ indexToDelete ] );
     }
     else {
         frameTimeline.remove( indexToDelete );
 
+        //  Inform model that every frame to the right of the deleted frame has changed. (They've been shifted left.)
         for ( int i = indexToDelete; i < frameTimeline.length(); i++ ) {
             emit frameChanged( frameTimeline[ i ], i );
         }
@@ -113,6 +131,9 @@ void FrameManager::resize( int newFrameSize ) {
 
         scaledImage.fill( QColor( 0,0,0,0 ) );
 
+        // Fill in all possible pixels from the original frame.
+        // If the new frame will be bigger: there will be empty pixels in the bottom right of the new image.
+        // If the new frame will be smaller: pixels in the bottom right of the original image are cut off.
         for( int j = 0; ( j < frameSize ) && ( j < newFrameSize ); j++ ) {
             for( int k = 0; ( k < frameSize ) && ( k < newFrameSize ); k++ ) {
                 scaledImage.setPixelColor( j, k, frameTimeline[ i ].pixelColor( j, k ) );
@@ -138,7 +159,10 @@ void FrameManager::newFile() {
     emit sendSelectedIndex( 0 );
 
     savedFileDirectory = "";
+    savedFileName = "";
     savedSinceLastEdit = false;
+
+    emit changeWindowName( "untitled" );
 }
 
 void FrameManager::save() {
@@ -154,10 +178,11 @@ void FrameManager::saveAs( QString fileName ) {
     //Get the folder location.
     QString fileDirectory = QFileDialog::getExistingDirectory();
     if( fileName.isEmpty() ) {
-        qDebug() << "Cancelled save";
         return;
     }
     saveAsHelper( fileDirectory + "/" + fileName );
+
+    emit changeWindowName( fileName );
 }
 
 void FrameManager::saveAsHelper( QString fileName ) {
@@ -173,7 +198,6 @@ void FrameManager::saveAsHelper( QString fileName ) {
     QJsonDocument documentForProject( jsonForProject );
     QFile fileForProject( fileName );
 
-
     //Write to that file with the JSON info.
     if(fileForProject.open(QIODevice::WriteOnly)) {
         QTextStream stream( &fileForProject );
@@ -184,8 +208,6 @@ void FrameManager::saveAsHelper( QString fileName ) {
         savedSinceLastEdit = true;
 
         savedFileName = savedFileDirectory.right( savedFileDirectory.length() - savedFileDirectory.lastIndexOf('/') - 1 );
-    } else {
-        qDebug() << "Could not save the file";
     }
 }
 
@@ -194,11 +216,16 @@ void FrameManager::load() {
     QFileDialog fileDialog;
     fileDialog.setNameFilter( tr( "JSON files (*.json)" ));
     fileDialog.setOption( QFileDialog::DontUseNativeDialog );
-    QString fileName = fileDialog.getOpenFileName();
+    fileDialog.exec();
+    QVector<QString> selectedFiles = fileDialog.selectedFiles();
 
-    //If cancelled, say it.
-    if( fileName.isEmpty() ) {
-        qDebug() << "Cancelled load";
+    if ( selectedFiles.isEmpty() ) {
+        return;
+    }
+
+    QString fileName = fileDialog.selectedFiles()[0];
+
+    if( !fileName.endsWith(".json") ) {
         return;
     }
 
@@ -213,41 +240,41 @@ void FrameManager::load() {
     QImage image;
     for( int i = 0; i < jsonObject[ "Count" ].toInt(); i++ ) {
         QString imageNames = "QImage";
-        image.loadFromData(QByteArray::fromBase64( jsonObject[ imageNames.append( std::to_string( i ))].toString().toLatin1()));
-        frameTimeline.push_back(image);
+        image.loadFromData( QByteArray::fromBase64( jsonObject[ imageNames.append( std::to_string( i ))].toString().toLatin1() ));
+        frameTimeline.push_back( image );
         emit frameChanged( frameTimeline[ i ], i );
     }
     emit sendFrameCount( frameTimeline.length() );
-    updateActiveFrame(0);
+    updateActiveFrame( 0 );
 
     savedFileDirectory = fileName;
     savedSinceLastEdit = true;
 
     savedFileName = savedFileDirectory.right( savedFileDirectory.length() - savedFileDirectory.lastIndexOf('/') - 1 );
+
+    emit changeWindowName( savedFileName );
 }
 
 void FrameManager::exportFile() {
     //Get the folder location.
     QString fileDirectory = QFileDialog::getExistingDirectory();
     if( fileDirectory.isEmpty() ) {
-        qDebug() << "Cancelled save";
         return;
     }
 
     //Create a directory for the exported project.
-    QDir path(fileDirectory);
-    path.mkdir(savedFileName + "_exports");
-    fileDirectory.append(+ "/" + savedFileName + "_exports");
+    QDir path( fileDirectory);
+    path.mkdir( savedFileName + "_exports" );
+    fileDirectory.append( "/" + savedFileName + "_exports" );
 
     //Saves the QImages as a series of PNGs to an existing directory.
     for( int i = 0; i < frameTimeline.length(); i++ ) {
         QString copy = fileDirectory + "/" + savedFileName + "_frame";
-        qDebug() << copy;
-        frameTimeline[i].save(copy.append( std::to_string( i )) + ".png", "PNG", 100);
+        frameTimeline[ i ].save( copy.append( std::to_string( i )) + ".png", "PNG", 100 );
     }
 }
 
-QByteArray FrameManager::imageToByteArray(QImage image) {
+QByteArray FrameManager::imageToByteArray( QImage image ) {
     QByteArray arr;
     QBuffer buffer( &arr );
     buffer.open( QIODevice::WriteOnly );

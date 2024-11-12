@@ -18,9 +18,7 @@ void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, F
     QObject::connect( frameManager,
                       &FrameManager::sendOnionSkin,
                       spriteCanvasModel,
-                      &SpriteCanvasModel::setOnionSkinFrame );
-
-
+                     &SpriteCanvasModel::setOnionSkinFrame );
 }
 
 void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* animationPreviewModel, FrameManager* frameManager ){
@@ -68,6 +66,11 @@ void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frame
                      &MainWindow::exportProject,
                      frameManager,
                      &FrameManager::exportFile);
+
+    QObject::connect( frameManager,
+                     &FrameManager::changeWindowName,
+                     mainWindow,
+                     &MainWindow::changeWindowName);
 }
 
 
