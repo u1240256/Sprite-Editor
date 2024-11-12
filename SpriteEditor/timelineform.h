@@ -24,14 +24,20 @@ class TimelineForm;
 class TimelineForm : public QWidget
 {
     Q_OBJECT
-    QVector< QPushButton* > frameIcons;
-    QVector< QPushButton* > deleteButtons;
 
     int frameSize;
+
+    QString deselectedFrameStyle = "QPushButton {border: 0px}";
+    QString selectedFrameStyle = "QPushButton {border: 2px solid yellow}";
+
+    QVector< QPushButton* > frameIcons;
+    QVector< QPushButton* > deleteButtons;
 
 public:
     explicit TimelineForm( FrameManager* frameManager, QWidget* parent = nullptr );
     ~TimelineForm();
+
+    QPushButton* createButton( float x, float y, int width, int height );
 
 public slots:
     void frameChanged( QImage changedFrame, int indexOfFrameChanged );
