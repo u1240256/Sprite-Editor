@@ -3,6 +3,10 @@
 #include <QColor>
 #include <QImage>
 #include <QString>
+#include <QJsonDocument>
+#include <QFileDialog>
+#include <QJsonObject>
+#include <QBuffer>
 
 FrameManager::FrameManager( QObject* parent )
     : QObject { parent } {
@@ -128,15 +132,77 @@ void FrameManager::save() {
     //TODO: IMPLEMENT
 }
 
-void FrameManager::saveAs() {
-    //TODO: IMPLEMENT
+void FrameManager::saveAs( QString fileName ) {
+    //Get the folder location.
+    QString fileDirectory = QFileDialog::getExistingDirectory();
+    if( fileName.isEmpty() ) {
+        qDebug() << "Cancelled save";
+        return;
+    }
+
+    //Put all the QImages into a json object.
+    QJsonObject jsonForProject;
+    for( int i = 0; i < frameTimeline.length(); i++ ) {
+        QString copy = "QImage";
+        jsonForProject.insert( copy.append( std::to_string( i )), QString::fromLatin1( imageToByteArray( frameTimeline[ i ] )));
+    }
+    jsonForProject.insert( "Count", frameTimeline.length() );
+
+    //Turn that json object into a document and make a file.
+    QJsonDocument documentForProject( jsonForProject );
+    QFile fileForProject(fileDirectory + "/" + fileName );
+
+
+    //Write to that file with the JSON info.
+    if(fileForProject.open(QIODevice::WriteOnly)) {
+        QTextStream stream( &fileForProject );
+        stream << documentForProject.toJson();
+        fileForProject.close();
+    } else {
+        qDebug() << "Could not save the file";
+    }
 }
 
 void FrameManager::load() {
-    //TODO: IMPLEMENT
+    //Get the file location.
+    QFileDialog fileDialog;
+    fileDialog.setNameFilter( tr( "JSON files (*.json)" ));
+    fileDialog.setOption( QFileDialog::DontUseNativeDialog );
+    QString fileName = fileDialog.getOpenFileName();
+
+    //If cancelled, say it.
+    if( fileName.isEmpty() ) {
+        qDebug() << "Cancelled load";
+        return;
+    }
+
+    //Open JSON to read.
+    QFile fileForProject( fileName );
+    fileForProject.open(QIODevice::ReadOnly);
+    QJsonDocument documentForProject = QJsonDocument::fromJson( fileForProject.readAll() );
+    QJsonObject jsonObject = documentForProject.object();
+
+    frameTimeline.clear();
+    //Convert and display it.
+    QImage image;
+    for( int i = 0; i < jsonObject[ "Count" ].toInt(); i++ ) {
+        QString imageNames = "QImage";
+        image.loadFromData(QByteArray::fromBase64( jsonObject[ imageNames.append( std::to_string( i ))].toString().toLatin1()));
+        frameTimeline.push_back(image);
+        emit frameChanged( frameTimeline[ i ], i );
+    }
+    emit sendFrameCount( frameTimeline.length() );
 }
 
 void FrameManager::exportFile( QString fileName, QString directory ) {
     fileName = directory;
     //TODO: IMPLEMENT
+}
+
+QByteArray FrameManager::imageToByteArray(QImage img) {
+    QByteArray arr;
+    QBuffer buffer(&arr);
+    buffer.open(QIODevice::WriteOnly);
+    img.save(&buffer, "PNG");
+    return arr.toBase64();
 }

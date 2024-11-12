@@ -57,11 +57,14 @@ public slots:
 
     void save();
 
-    void saveAs();
+    void saveAs( QString fileName );
 
     void load();
 
     void exportFile( QString fileName, QString directory );
+
+private:
+    QByteArray imageToByteArray(QImage img);
 };
 
 #endif // FRAMEMANAGER_H
