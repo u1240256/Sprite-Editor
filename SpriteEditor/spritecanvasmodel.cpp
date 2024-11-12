@@ -12,16 +12,22 @@ SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
 }
 
 void SpriteCanvasModel::setActiveFrame( QImage newActiveFrame ){
+    if( newActiveFrame.isNull() ){
+        return;
+    }
+
     spriteDimensions = newActiveFrame.width();
     activeFrameImage = QPixmap::fromImage( newActiveFrame.scaledToWidth( canvasDimensions ) );
     emit activeFrameChanged( activeFrameImage );
 }
 
 void SpriteCanvasModel::setOnionSkinFrame( QImage onionSkinFrame ){
-    if( onionSkinIsActive ){
-        onionSkinFrameImage = QPixmap::fromImage( onionSkinFrame.scaledToWidth( canvasDimensions ) );
-        emit onionSkinFrameChanged( onionSkinFrameImage );
+    if( onionSkinFrame.isNull() ){
+        return;
     }
+
+    onionSkinFrameImage = QPixmap::fromImage( onionSkinFrame.scaledToWidth( canvasDimensions ) );
+    emit onionSkinFrameChanged( onionSkinFrameImage );
 }
 
 void SpriteCanvasModel::setBrushColor( QColor color ){
@@ -55,12 +61,13 @@ void SpriteCanvasModel::inputReceived( qreal xPercent, qreal yPercent ){
     }
 }
 
-void SpriteCanvasModel::setOnionSkinState( bool onionSkinIsActive ){
-    this->onionSkinIsActive = onionSkinIsActive;
-    if( !onionSkinIsActive ){
-        onionSkinFrameImage = QPixmap(0, 0);
-        emit onionSkinFrameChanged( onionSkinFrameImage );
+void SpriteCanvasModel::setOnionSkinState( bool newOnionSkinState ){
+    if( onionSkinIsActive == newOnionSkinState ){
+        return;
     }
+
+    onionSkinIsActive = newOnionSkinState;
+    emit onionSkinStateChanged( newOnionSkinState );
 }
 
 int SpriteCanvasModel::mirroredCoordinate( qreal coordinate ){

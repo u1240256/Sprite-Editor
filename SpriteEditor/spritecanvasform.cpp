@@ -20,6 +20,10 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
              &SpriteCanvasModel::onionSkinFrameChanged,
              ui->onionSkinImageLabel,
              &QLabel::setPixmap );
+    connect( spriteCanvasModel,
+            &SpriteCanvasModel::onionSkinStateChanged,
+            ui->onionSkinImageLabel,
+            &QLabel::setVisible);
     connect( this,
              &SpriteCanvasForm::mousePressed,
              spriteCanvasModel,
