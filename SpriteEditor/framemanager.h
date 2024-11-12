@@ -18,6 +18,7 @@ class FrameManager : public QObject
     int frameSize = 16;
 
     QString savedFileName = "";
+    QString savedFileDirectory = "";
     bool savedSinceLastEdit = false;
 
 public:
