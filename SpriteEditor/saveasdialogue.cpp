@@ -10,14 +10,10 @@ SaveAsDialogue::SaveAsDialogue(QWidget *parent)
     QObject::connect(ui->buttonBox,
                      &QDialogButtonBox::accepted,
                      this,
-                     [ this ] { startSaveAs( ui->fileNameLineEdit->text() ); });
+                     [ this ] { emit saveAs( ui->fileNameLineEdit->text() + ".json"); });
 }
 
 SaveAsDialogue::~SaveAsDialogue()
 {
     delete ui;
-}
-
-void SaveAsDialogue::startSaveAs( QString fileName ) {
-    emit saveAs( fileName + ".json" );
 }
