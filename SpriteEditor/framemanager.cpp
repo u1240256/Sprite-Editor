@@ -32,15 +32,15 @@ void FrameManager::setFramePixel( int xPosition, int yPosition, QColor color ) {
     savedSinceLastEdit = false;
 }
 
-void FrameManager::swapFrames( int leftIndex, int rightIndex ) {
-    QImage leftImage = frameTimeline[ leftIndex ];
-    frameTimeline[ leftIndex ] = frameTimeline[ rightIndex ];
-    frameTimeline[ rightIndex ] = leftImage;
+void FrameManager::swapFrames( int firstIndex, int secondIndex ) {
+    QImage leftImage = frameTimeline[ firstIndex ];
+    frameTimeline[ firstIndex ] = frameTimeline[ secondIndex ];
+    frameTimeline[ secondIndex ] = leftImage;
 
-    emit frameChanged( frameTimeline[ leftIndex ], leftIndex );
-    emit frameChanged( frameTimeline[ rightIndex ], rightIndex );
+    emit frameChanged( frameTimeline[ firstIndex ], firstIndex );
+    emit frameChanged( frameTimeline[ secondIndex ], secondIndex );
 
-    if ( activeFrameIndex == leftIndex || activeFrameIndex == rightIndex ) {
+    if ( activeFrameIndex == firstIndex || activeFrameIndex == secondIndex ) {
         emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
     }
 
