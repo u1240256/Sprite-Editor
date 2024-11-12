@@ -14,6 +14,7 @@
 #include "toolbarmodel.h"
 
 #include "resizedialogue.h"
+#include "saveasdialogue.h"
 
 #include <QMainWindow>
 
@@ -56,6 +57,7 @@ private:
     AnimationPreviewForm* animationPreviewForm;
 
     ResizeDialogue resizeDialogue;
+    SaveAsDialogue saveAsDialogue;
 
 };
 #endif // MAINWINDOW_H

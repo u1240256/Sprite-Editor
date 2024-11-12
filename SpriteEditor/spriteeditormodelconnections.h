@@ -4,9 +4,11 @@
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
 #include "resizedialogue.h"
+#include "saveasdialogue.h"
 #include "animationpreviewmodel.h"
 
-void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager, ResizeDialogue* resizeDialogue );
+void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager );
 void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* AnimationPreviewModel, FrameManager* FrameManager );
+void connectFileMenuAndFrameManager( FrameManager* frameManager, ResizeDialogue* resizeDialogue, SaveAsDialogue* saveAsDialogue );
 
 #endif // SPRITEEDITORMODELCONNECTIONS_H
