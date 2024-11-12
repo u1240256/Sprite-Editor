@@ -63,6 +63,11 @@ void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frame
                      &MainWindow::saveFile,
                      frameManager,
                      &FrameManager::save);
+
+    QObject::connect( mainWindow,
+                     &MainWindow::exportProject,
+                     frameManager,
+                     &FrameManager::exportFile);
 }
 
 
