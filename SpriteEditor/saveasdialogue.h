@@ -15,6 +15,13 @@ public:
     explicit SaveAsDialogue(QWidget *parent = nullptr);
     ~SaveAsDialogue();
 
+signals:
+
+    void saveAs( QString fileName );
+
+public slots:
+    void startSaveAs( QString fileName );
+
 private:
     Ui::SaveAsDialogue *ui;
 };
