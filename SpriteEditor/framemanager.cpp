@@ -93,12 +93,25 @@ void FrameManager::deleteFrame( int indexToDelete ) {
     }
 }
 
-void FrameManager::resize( int frameSize ) {
-    this->frameSize = frameSize;
+void FrameManager::resize( int newFrameSize ) {
     for ( int i = 0; i < frameTimeline.length(); i++ ) {
-        frameTimeline[ i ] = frameTimeline[ i ].scaled( frameSize, frameSize, Qt::KeepAspectRatioByExpanding );
+        QImage scaledImage( newFrameSize, newFrameSize, QImage::Format_ARGB32 );
+
+        scaledImage.fill( QColor(0,0,0,0) );
+
+        for( int j = 0; (j < frameSize) && (j < newFrameSize); j++ ) {
+            for( int k = 0; (k < frameSize) && (k < newFrameSize); k++ ) {
+                qDebug() << j;
+                scaledImage.setPixelColor( j, k, frameTimeline[ i ].pixelColor( j, k ) );
+            }
+
+        }
+
+        frameTimeline[ i ] = scaledImage;
         emit frameChanged( frameTimeline[ i ], i );
     }
+
+    frameSize = newFrameSize;
 
     emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
 }
