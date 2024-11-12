@@ -96,7 +96,7 @@ void FrameManager::deleteFrame( int indexToDelete ) {
 void FrameManager::resize( int frameSize ) {
     this->frameSize = frameSize;
     for ( int i = 0; i < frameTimeline.length(); i++ ) {
-        frameTimeline[ i ] = frameTimeline[ i ].scaled( frameSize, frameSize, Qt::IgnoreAspectRatio );
+        frameTimeline[ i ] = frameTimeline[ i ].scaled( frameSize, frameSize, Qt::KeepAspectRatioByExpanding );
         emit frameChanged( frameTimeline[ i ], i );
     }
 
@@ -107,6 +107,8 @@ void FrameManager::newFile() {
     frameTimeline.clear();
     emit sendFrameCount(frameTimeline.length());
     addFrame();
+    updateActiveFrame( 0 );
+    emit sendSelectedIndex( 0 );
 }
 
 void FrameManager::save() {
