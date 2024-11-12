@@ -30,8 +30,10 @@ MainWindow::MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
     ui->toolBarLayout->addWidget(toolBarForm);
     ui->spriteCanvasLayout->addWidget(spriteCanvasForm);
     ui->colorManagementLayout->addWidget(colorManagementForm);
-    connectSpriteCanvasAndFrameManager(spriteCanvasModel, frameManager, &resizeDialogue);
+    connectSpriteCanvasAndFrameManager(spriteCanvasModel, frameManager);
     connectAnimationPreviewAndFrameManager(animationPreviewModel, frameManager);
+
+    connectFileMenuAndFrameManager(this, frameManager, &resizeDialogue, &saveAsDialogue);
 }
 
 MainWindow::~MainWindow()
@@ -44,9 +46,30 @@ void MainWindow::on_actionNew_triggered()
     frameManager->newFile();
 }
 
-
 void MainWindow::on_actionResize_triggered()
 {
     resizeDialogue.exec();
+}
+
+void MainWindow::on_actionSave_As_triggered()
+{
+    saveAsDialogue.exec();
+}
+
+void MainWindow::on_actionLoad_triggered()
+{
+    emit loadFile();
+}
+
+
+void MainWindow::on_actionSave_triggered()
+{
+    emit saveFile();
+}
+
+
+void MainWindow::on_actionExport_triggered()
+{
+    emit exportProject();
 }
 

@@ -13,10 +13,12 @@ SOURCES += \
     animationpreviewmodel.cpp \
     colormanagementform.cpp \
     colormanagementmodel.cpp \
+    dynamicgrid.cpp \
     framemanager.cpp \
     main.cpp \
     mainwindow.cpp \
     resizedialogue.cpp \
+    saveasdialogue.cpp \
     spritecanvasform.cpp \
     spritecanvasmodel.cpp \
     spriteeditormodelconnections.cpp \
@@ -30,9 +32,11 @@ HEADERS += \
     animationpreviewmodel.h \
     colormanagementform.h \
     colormanagementmodel.h \
+    dynamicgrid.h \
     framemanager.h \
     mainwindow.h \
     resizedialogue.h \
+    saveasdialogue.h \
     spritecanvasform.h \
     spritecanvasmodel.h \
     spriteeditormodelconnections.h \
@@ -46,6 +50,7 @@ FORMS += \
     colormanagementform.ui \
     mainwindow.ui \
     resizedialogue.ui \
+    saveasdialogue.ui \
     spritecanvasform.ui \
     timelineform.ui \
     toolbarform.ui

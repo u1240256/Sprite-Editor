@@ -55,11 +55,16 @@ void AnimationPreviewModel::setPreviewDimensions( int newPreviewDimensions ){
 }
 
 void AnimationPreviewModel::getNextFrame(){
-    ++currentFrameIndex;
+    // ++currentFrameIndex;
 
-    if(currentFrameIndex >= frameCount){
-        currentFrameIndex = 0;
+    // if(currentFrameIndex >= frameCount){
+    //     currentFrameIndex = 0;
+    // }
+    if (frameCount <= 0) {
+        return;
     }
+
+    currentFrameIndex = (currentFrameIndex + 1) % frameCount;
 
     emit getFrame( currentFrameIndex );
 }
@@ -70,13 +75,22 @@ void AnimationPreviewModel::getNextFrameAndStopAnimation(){
 }
 
 void AnimationPreviewModel::getPreviousFrameAndStopAnimation(){
+    // stopAnimation();
+
+    // --currentFrameIndex;
+
+    // if(currentFrameIndex < 0){
+    //     currentFrameIndex = frameCount - 1;
+    // }
+
+    // emit getFrame( currentFrameIndex );
+
     stopAnimation();
 
-    --currentFrameIndex;
-
-    if(currentFrameIndex < 0){
-        currentFrameIndex = frameCount;
+    if (frameCount <= 0) {
+        return;
     }
 
+    currentFrameIndex = (currentFrameIndex - 1 + frameCount) % frameCount;
     emit getFrame( currentFrameIndex );
 }

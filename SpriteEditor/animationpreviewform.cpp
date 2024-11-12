@@ -1,6 +1,7 @@
 #include "animationpreviewform.h"
 #include "ui_animationpreviewform.h"
 #include "animationpreviewmodel.h"
+#include "dynamicgrid.h"
 
 AnimationPreviewForm::AnimationPreviewForm( AnimationPreviewModel* animationPreviewModel, QWidget* parent ) :
     QWidget( parent ),
@@ -42,6 +43,8 @@ AnimationPreviewForm::AnimationPreviewForm( AnimationPreviewModel* animationPrev
             &AnimationPreviewForm::resetFpsSlider);
 
     animationPreviewModel->setPreviewDimensions( ui->currentFrameImageLabel->height() );
+    ui->fpsSlider->setValue( 12 );
+    ui->transparencyGridLabel->setPixmap( generateTransparencyGrid( ui->transparencyGridLabel->height() ) );
 }
 
 void AnimationPreviewForm::resetFpsSlider(){

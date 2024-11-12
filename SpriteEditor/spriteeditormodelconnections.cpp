@@ -4,8 +4,9 @@
 #include "toolbarmodel.h"
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
+#include "mainwindow.h"
 
-void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager, ResizeDialogue* resizeDialogue ) {
+void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager ) {
     QObject::connect( spriteCanvasModel,
                       &SpriteCanvasModel::setFramePixel,
                       frameManager,
@@ -19,10 +20,7 @@ void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, F
                       spriteCanvasModel,
                       &SpriteCanvasModel::setOnionSkinFrame );
 
-    QObject::connect( resizeDialogue,
-                     &ResizeDialogue::sendResize,
-                     frameManager,
-                     &FrameManager::resize);
+
 }
 
 void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* animationPreviewModel, FrameManager* frameManager ){
@@ -38,6 +36,38 @@ void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* animationPre
                       &FrameManager::sendFrameCount,
                       animationPreviewModel,
                       &AnimationPreviewModel::setFrameCount );
+}
+
+void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frameManager, ResizeDialogue* resizeDialogue, SaveAsDialogue* saveAsDialogue ) {
+    QObject::connect( resizeDialogue,
+                     &ResizeDialogue::sendResize,
+                     frameManager,
+                     &FrameManager::resize);
+
+    QObject::connect( saveAsDialogue,
+                     &SaveAsDialogue::saveAs,
+                     frameManager,
+                     &FrameManager::saveAs);
+
+    QObject::connect(frameManager,
+                     &FrameManager::requestSaveAs,
+                     mainWindow,
+                     &MainWindow::on_actionSave_As_triggered);
+
+    QObject::connect( mainWindow,
+                     &MainWindow::loadFile,
+                     frameManager,
+                     &FrameManager::load);
+
+    QObject::connect( mainWindow,
+                     &MainWindow::saveFile,
+                     frameManager,
+                     &FrameManager::save);
+
+    QObject::connect( mainWindow,
+                     &MainWindow::exportProject,
+                     frameManager,
+                     &FrameManager::exportFile);
 }
 
 
