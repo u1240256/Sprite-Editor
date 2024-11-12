@@ -13,6 +13,7 @@ SOURCES += \
     animationpreviewmodel.cpp \
     colormanagementform.cpp \
     colormanagementmodel.cpp \
+    dynamicgrid.cpp \
     framemanager.cpp \
     main.cpp \
     mainwindow.cpp \
@@ -30,6 +31,7 @@ HEADERS += \
     animationpreviewmodel.h \
     colormanagementform.h \
     colormanagementmodel.h \
+    dynamicgrid.h \
     framemanager.h \
     mainwindow.h \
     resizedialogue.h \
