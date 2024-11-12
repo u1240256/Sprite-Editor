@@ -61,13 +61,7 @@ void FrameManager::swapFrames( int firstIndex, int secondIndex ) {
 void FrameManager::addFrame() {
     QImage newFrame( frameSize, frameSize, QImage::Format_ARGB32 );
 
-    newFrame.fill( QColor(0, 0, 0 , 0) );
-    //TODO: Delete temporary code for testing frame creation.
-    for( int i = 0; i < frameSize; i++ )  {
-        for ( int j = 0; j < frameSize; j++ ) {
-            newFrame.setPixelColor( i, j, QColor( i * 10, j * 10, ( frameTimeline.size() * 50 )));
-        }
-    }
+    newFrame.fill( QColor( 0, 0, 0, 0 ) );
 
     frameTimeline.push_back( newFrame );
 
