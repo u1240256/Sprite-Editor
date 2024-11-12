@@ -41,6 +41,8 @@ signals:
 
     void requestSaveAs();
 
+    void changeWindowName( QString windowName );
+
 
 public slots:
     void getFrame( int index );

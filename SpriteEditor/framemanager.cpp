@@ -18,6 +18,11 @@ FrameManager::FrameManager( QObject* parent )
 void FrameManager::getFrame(int frameIndex) {
     emit sendFrame( frameTimeline[ frameIndex ] );
     emit frameChanged( frameTimeline[ frameIndex ], frameIndex );
+    if(frameIndex == 0) {
+        emit sendOnionSkin( frameTimeline[ frameTimeline.length() - 1 ] );
+    } else {
+        emit sendOnionSkin( frameTimeline[ frameIndex - 1 ] );
+    }
 }
 
 void FrameManager::getFrameSize() {
@@ -28,7 +33,6 @@ void FrameManager::setFramePixel( int xPosition, int yPosition, QColor color ) {
     frameTimeline[ activeFrameIndex ].setPixelColor( xPosition, yPosition, color );
     emit frameChanged( frameTimeline[ activeFrameIndex ], activeFrameIndex );
     emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
-    emit sendFrameCount( frameTimeline.length() );
 
     savedSinceLastEdit = false;
 }
@@ -69,11 +73,6 @@ void FrameManager::addFrame() {
 void FrameManager::updateActiveFrame( int newActiveFrameIndex ) {
     activeFrameIndex = newActiveFrameIndex;
     emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
-    if(activeFrameIndex == 0) {
-        emit sendOnionSkin( frameTimeline[ frameTimeline.length() - 1 ] );
-    } else {
-        emit sendOnionSkin( frameTimeline[ activeFrameIndex - 1 ] );
-    }
 }
 
 void FrameManager::deleteFrame( int indexToDelete ) {
@@ -137,16 +136,18 @@ void FrameManager::newFile() {
     updateActiveFrame( 0 );
     emit sendSelectedIndex( 0 );
 
-    savedFileDirectory = "";
+    savedFileName = "";
     savedSinceLastEdit = false;
+
+    emit changeWindowName( "untitled" );
 }
 
 void FrameManager::save() {
-    if ( savedFileDirectory == "" ) {
+    if ( savedFileName == "" ) {
         emit requestSaveAs();
     }
     else if ( !savedSinceLastEdit ) {
-        saveAsHelper( savedFileDirectory );
+        saveAsHelper( savedFileName );
     }
 }
 
@@ -157,6 +158,7 @@ void FrameManager::saveAs( QString fileName ) {
         qDebug() << "Cancelled save";
         return;
     }
+    emit changeWindowName( fileName );
     saveAsHelper( fileDirectory + "/" + fileName );
 }
 
@@ -180,10 +182,8 @@ void FrameManager::saveAsHelper( QString fileName ) {
         stream << documentForProject.toJson();
         fileForProject.close();
 
-        savedFileDirectory = fileName;
+        savedFileName = fileName;
         savedSinceLastEdit = true;
-
-        savedFileName = savedFileDirectory.right( savedFileDirectory.length() - savedFileDirectory.lastIndexOf('/') - 1 );
     } else {
         qDebug() << "Could not save the file";
     }
@@ -194,7 +194,8 @@ void FrameManager::load() {
     QFileDialog fileDialog;
     fileDialog.setNameFilter( tr( "JSON files (*.json)" ));
     fileDialog.setOption( QFileDialog::DontUseNativeDialog );
-    QString fileName = fileDialog.getOpenFileName();
+    fileDialog.exec();
+    QString fileName = fileDialog.selectedFiles()[0];
 
     //If cancelled, say it.
     if( fileName.isEmpty() ) {
@@ -218,12 +219,10 @@ void FrameManager::load() {
         emit frameChanged( frameTimeline[ i ], i );
     }
     emit sendFrameCount( frameTimeline.length() );
-    updateActiveFrame(0);
 
-    savedFileDirectory = fileName;
+    savedFileName = fileName;
     savedSinceLastEdit = true;
-
-    savedFileName = savedFileDirectory.right( savedFileDirectory.length() - savedFileDirectory.lastIndexOf('/') - 1 );
+    emit changeWindowName( savedFileName );
 }
 
 void FrameManager::exportFile() {
@@ -236,12 +235,12 @@ void FrameManager::exportFile() {
 
     //Create a directory for the exported project.
     QDir path(fileDirectory);
-    path.mkdir(savedFileName + "_exports");
-    fileDirectory.append(+ "/" + savedFileName + "_exports");
+    path.mkdir("export");
+    fileDirectory.append("/export");
 
     //Saves the QImages as a series of PNGs to an existing directory.
     for( int i = 0; i < frameTimeline.length(); i++ ) {
-        QString copy = fileDirectory + "/" + savedFileName + "_frame";
+        QString copy = fileDirectory + "/export";
         qDebug() << copy;
         frameTimeline[i].save(copy.append( std::to_string( i )) + ".png", "PNG", 100);
     }

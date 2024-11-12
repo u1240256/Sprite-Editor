@@ -57,6 +57,8 @@ public slots:
 
     void on_actionExport_triggered();
 
+    void changeWindowName( QString windowName );
+
 private:
     Ui::MainWindow *ui;
 

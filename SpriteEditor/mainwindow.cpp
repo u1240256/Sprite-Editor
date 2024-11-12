@@ -34,6 +34,7 @@ MainWindow::MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
     connectAnimationPreviewAndFrameManager(animationPreviewModel, frameManager);
 
     connectFileMenuAndFrameManager(this, frameManager, &resizeDialogue, &saveAsDialogue);
+    this->setWindowTitle("Sprite Editor - untitled");
 }
 
 MainWindow::~MainWindow()
@@ -73,3 +74,6 @@ void MainWindow::on_actionExport_triggered()
     emit exportProject();
 }
 
+void MainWindow::changeWindowName( QString windowName ) {
+    this->setWindowTitle( "Sprite Editor - " + windowName );
+}
