@@ -18,7 +18,9 @@
 #include "mainwindow.h"
 
 void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager );
+
 void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* AnimationPreviewModel, FrameManager* FrameManager );
+
 ///
 /// \brief connectFileMenuAndFrameManager - Adds connections between signals and slots of the file menu, frame manager, and pop-up boxes.
 /// \param mainWindow - The main window to add connections between.
