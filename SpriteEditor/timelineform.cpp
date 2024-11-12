@@ -134,7 +134,7 @@ void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) 
 }
 
 void TimelineForm::deleteExtraFrames( int frameCount ) {
-    for(int i = frameIcons.length() - 1; i >= frameCount; i--) {
+    for( int i = frameIcons.length() - 1; i >= frameCount; i-- ) {
         delete frameIcons[ i ];
         delete deleteButtons[ i ];
 
