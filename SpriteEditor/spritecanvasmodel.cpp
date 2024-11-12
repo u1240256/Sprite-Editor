@@ -42,7 +42,7 @@ void SpriteCanvasModel::setVerticalSymmetry( bool mirrorInputsVertically ){
     this->mirrorInputsVertically = mirrorInputsVertically;
 }
 
-void SpriteCanvasModel::inputReceived( int xPositionOnCanvas, int yPositionOnCanvas ){
+void SpriteCanvasModel::inputReceived( qreal xPositionOnCanvas, qreal yPositionOnCanvas ){
     int xPositionOnSprite = ( xPositionOnCanvas / canvasDimensions ) * spriteDimensions;
     int yPositionOnSprite = ( yPositionOnCanvas / canvasDimensions ) * spriteDimensions;
 

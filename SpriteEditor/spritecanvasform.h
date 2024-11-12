@@ -19,7 +19,7 @@ public:
     ~SpriteCanvasForm();
 
 signals:
-    void mousePressed( int xPositionOnCanvas, int yPositionOnCanvas );
+    void mousePressed( qreal xPositionOnCanvas, qreal yPositionOnCanvas );
 
     void canvasDimensionsChanged( int canvasDimensions );
 

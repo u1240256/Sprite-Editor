@@ -22,7 +22,7 @@ public slots:
     ///        of the width of the canvas.
     /// \param yPercent
     ///
-    void inputReceived( int xPositionOnCanvas, int yPositionOnCanvas );
+    void inputReceived( qreal xPositionOnCanvas, qreal yPositionOnCanvas );
 
     ///
     /// \brief setHorizontalSymmetry - Enables or disables the mirroring of
@@ -97,7 +97,7 @@ private:
     QPixmap activeFrameImage;
     QPixmap onionSkinFrameImage;
     int mirroredCoordinate( int coordinate );
-    void sendMirroredInput( int xPositionOnSprtie, int yPositionOnSprite );
+    void sendMirroredInput( int xPositionOnSprite, int yPositionOnSprite );
 
 };
 
