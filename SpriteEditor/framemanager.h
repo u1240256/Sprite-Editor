@@ -66,7 +66,7 @@ public slots:
 
     void load();
 
-    void exportFile( QString fileName, QString directory );
+    void exportFile();
 
 private:
     QByteArray imageToByteArray( QImage image );

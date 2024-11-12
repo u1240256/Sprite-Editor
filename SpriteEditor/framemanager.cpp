@@ -7,6 +7,7 @@
 #include <QFileDialog>
 #include <QJsonObject>
 #include <QBuffer>
+#include <QDir>
 
 FrameManager::FrameManager( QObject* parent )
     : QObject { parent } {
@@ -219,9 +220,25 @@ void FrameManager::load() {
     savedSinceLastEdit = true;
 }
 
-void FrameManager::exportFile( QString fileName, QString directory ) {
-    fileName = directory;
-    //TODO: IMPLEMENT
+void FrameManager::exportFile() {
+    //Get the folder location.
+    QString fileDirectory = QFileDialog::getExistingDirectory();
+    if( fileDirectory.isEmpty() ) {
+        qDebug() << "Cancelled save";
+        return;
+    }
+
+    //Create a directory for the exported project.
+    QDir path(fileDirectory);
+    path.mkdir("export");
+    fileDirectory.append("/export");
+
+    //Saves the QImages as a series of PNGs to an existing directory.
+    for( int i = 0; i < frameTimeline.length(); i++ ) {
+        QString copy = fileDirectory + "/export";
+        qDebug() << copy;
+        frameTimeline[i].save(copy.append( std::to_string( i )) + ".png", "PNG", 100);
+    }
 }
 
 QByteArray FrameManager::imageToByteArray(QImage image) {
