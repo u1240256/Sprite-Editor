@@ -32,6 +32,8 @@ MainWindow::MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
     ui->colorManagementLayout->addWidget(colorManagementForm);
     connectSpriteCanvasAndFrameManager(spriteCanvasModel, frameManager, &resizeDialogue);
     connectAnimationPreviewAndFrameManager(animationPreviewModel, frameManager);
+    connect( toolBarModel , &ToolBarModel::setEraseMode, spriteCanvasModel, &SpriteCanvasModel::setEraseMode );
+    connect( toolBarModel , &ToolBarModel::setBrushMode, spriteCanvasModel, &SpriteCanvasModel::setBrushMode );
 }
 
 MainWindow::~MainWindow()

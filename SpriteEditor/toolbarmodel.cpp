@@ -8,18 +8,25 @@ ToolBarModel::ToolBarModel(QObject *parent)
 void ToolBarModel::buttonPressed(Tool tool, bool isPressed)
 {
     switch(tool){
+
         case brush:
+            emit setBrushMode( isPressed );
             break;
+
         case erase:
+            emit setEraseMode( isPressed );
             break;
+
         case onionSkin:
-            emit displayOnionSkin(isPressed);
+            emit displayOnionSkin(  isPressed );
             break;
+
         case horizontalSymmetry:
-            emit mirrorInputsHorizontally(isPressed);
+            emit mirrorInputsHorizontally( isPressed );
             break;
+
         case verticalSymmetry:
-            emit mirrorInputsVertically(isPressed);
+            emit mirrorInputsVertically( isPressed );
             break;
     }
 }

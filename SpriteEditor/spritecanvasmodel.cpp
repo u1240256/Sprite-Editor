@@ -9,6 +9,8 @@ SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
     activeColor = QColor(0, 0, 0, 0);
     spriteDimensions = 0;
     canvasDimensions = 0;
+    eraseModeActivated = false;
+    brushModeActivated = false;
 }
 
 void SpriteCanvasModel::setActiveFrame( QImage newActiveFrame ){
@@ -36,9 +38,26 @@ void SpriteCanvasModel::setVerticalSymmetry( bool mirrorInputsVertically ){
     this->mirrorInputsVertically = mirrorInputsVertically;
 }
 
+void SpriteCanvasModel::setBrushMode( bool active ){
+    brushModeActivated = active;
+
+    if( active ){
+        setEraseMode( false );
+    }
+}
+
+void SpriteCanvasModel::setEraseMode( bool active ){
+    eraseModeActivated = active;
+
+    if( active ){
+        setBrushMode( false );
+    }
+}
+
 void SpriteCanvasModel::inputReceived( qreal xPercent, qreal yPercent ){
     int xPosition = xPercent * spriteDimensions;
     int yPosition = yPercent * spriteDimensions;
+    QColor pixelColor;
 
     if( mirrorInputsHorizontally ){
         xPosition = mirroredCoordinate( xPosition );
@@ -48,9 +67,18 @@ void SpriteCanvasModel::inputReceived( qreal xPercent, qreal yPercent ){
         yPosition = mirroredCoordinate( yPosition );
     }
 
-    emit setFramePixel( xPosition, yPosition, activeColor );
+    if( eraseModeActivated ){
+        pixelColor = QColor{ 0 , 0 , 0 , 0 };
+    } else if( brushModeActivated ){
+        pixelColor = activeColor;
+    } else {
+        return;
+        // will implement it later
+    }
 
-    if( activeColor.alpha() != 0 ){
+    emit setFramePixel( xPosition, yPosition, pixelColor );
+
+    if( brushModeActivated && activeColor.alpha() != 0 ){
         emit addColorToHistory( activeColor );
     }
 }
