@@ -4,6 +4,7 @@
 #include "toolbarmodel.h"
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
+#include "mainwindow.h"
 
 void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager ) {
     QObject::connect( spriteCanvasModel,
@@ -37,11 +38,21 @@ void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* animationPre
                       &AnimationPreviewModel::setFrameCount );
 }
 
-void connectFileMenuAndFrameManager( FrameManager* frameManager, ResizeDialogue* resizeDialogue, SaveAsDialogue* saveAsDialogue ) {
+void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frameManager, ResizeDialogue* resizeDialogue, SaveAsDialogue* saveAsDialogue ) {
     QObject::connect( resizeDialogue,
                      &ResizeDialogue::sendResize,
                      frameManager,
                      &FrameManager::resize);
+
+    QObject::connect( saveAsDialogue,
+                     &SaveAsDialogue::saveAs,
+                     frameManager,
+                     &FrameManager::saveAs);
+
+    QObject::connect( mainWindow,
+                     &MainWindow::loadFile,
+                     frameManager,
+                     &FrameManager::load);
 }
 
 

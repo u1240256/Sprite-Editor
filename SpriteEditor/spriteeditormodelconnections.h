@@ -6,9 +6,10 @@
 #include "resizedialogue.h"
 #include "saveasdialogue.h"
 #include "animationpreviewmodel.h"
+#include "mainwindow.h"
 
 void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager );
 void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* AnimationPreviewModel, FrameManager* FrameManager );
-void connectFileMenuAndFrameManager( FrameManager* frameManager, ResizeDialogue* resizeDialogue, SaveAsDialogue* saveAsDialogue );
+void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frameManager, ResizeDialogue* resizeDialogue, SaveAsDialogue* saveAsDialogue );
 
 #endif // SPRITEEDITORMODELCONNECTIONS_H
