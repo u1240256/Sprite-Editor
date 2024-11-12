@@ -96,7 +96,7 @@ private:
     int canvasDimensions;
     QPixmap activeFrameImage;
     QPixmap onionSkinFrameImage;
-    int mirroredCoordinate( qreal coordinate );
+    int mirroredCoordinate( int coordinate );
     void sendMirroredInput( int xPositionOnSprtie, int yPositionOnSprite );
 
 };
