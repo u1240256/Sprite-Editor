@@ -10,13 +10,13 @@
 #include "saveasdialogue.h"
 #include "ui_saveasdialogue.h"
 
-SaveAsDialogue::SaveAsDialogue(QWidget *parent)
-    : QDialog(parent)
-    , ui(new Ui::SaveAsDialogue)
+SaveAsDialogue::SaveAsDialogue( QWidget *parent )
+    : QDialog( parent )
+    , ui( new Ui::SaveAsDialogue )
 {
-    ui->setupUi(this);
+    ui->setupUi( this );
 
-    QObject::connect(ui->buttonBox,
+    QObject::connect( ui->buttonBox,
                      &QDialogButtonBox::accepted,
                      this,
                      [ this ] { emit saveAs( ui->fileNameLineEdit->text() + ".json"); });
