@@ -39,8 +39,9 @@ public:
 
 signals:
     void loadFile();
+    void saveFile();
 
-private slots:
+public slots:
     void on_actionNew_triggered();
 
     void on_actionResize_triggered();
@@ -48,6 +49,9 @@ private slots:
     void on_actionSave_As_triggered();
 
     void on_actionLoad_triggered();
+
+private slots:
+    void on_actionSave_triggered();
 
 private:
     Ui::MainWindow *ui;

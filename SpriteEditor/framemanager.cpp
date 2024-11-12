@@ -45,6 +45,8 @@ void FrameManager::swapFrames( int leftIndex, int rightIndex ) {
     if ( activeFrameIndex == leftIndex || activeFrameIndex == rightIndex ) {
         emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
     }
+
+    savedSinceLastEdit = false;
 }
 
 void FrameManager::addFrame() {
@@ -61,6 +63,8 @@ void FrameManager::addFrame() {
     int changedIndex = frameTimeline.size() - 1;
     emit sendFrameCount( frameTimeline.length() );
     emit frameChanged( frameTimeline[ changedIndex ], changedIndex );
+
+    savedSinceLastEdit = false;
 }
 
 void FrameManager::updateActiveFrame( int newActiveFrameIndex ) {
@@ -95,6 +99,8 @@ void FrameManager::deleteFrame( int indexToDelete ) {
         emit sendSelectedIndex( activeFrameIndex );
 
     }
+
+    savedSinceLastEdit = false;
 }
 
 void FrameManager::resize( int newFrameSize ) {
@@ -118,6 +124,8 @@ void FrameManager::resize( int newFrameSize ) {
     frameSize = newFrameSize;
 
     emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
+
+    savedSinceLastEdit = false;
 }
 
 void FrameManager::newFile() {
@@ -126,10 +134,18 @@ void FrameManager::newFile() {
     addFrame();
     updateActiveFrame( 0 );
     emit sendSelectedIndex( 0 );
+
+    savedFileName = "";
+    savedSinceLastEdit = false;
 }
 
 void FrameManager::save() {
-    //TODO: IMPLEMENT
+    if ( savedFileName == "" ) {
+        emit requestSaveAs();
+    }
+    else if ( !savedSinceLastEdit ) {
+        saveAs(savedFileName);
+    }
 }
 
 void FrameManager::saveAs( QString fileName ) {
@@ -158,6 +174,9 @@ void FrameManager::saveAs( QString fileName ) {
         QTextStream stream( &fileForProject );
         stream << documentForProject.toJson();
         fileForProject.close();
+
+        savedFileName = fileName;
+        savedSinceLastEdit = true;
     } else {
         qDebug() << "Could not save the file";
     }
@@ -192,6 +211,9 @@ void FrameManager::load() {
         emit frameChanged( frameTimeline[ i ], i );
     }
     emit sendFrameCount( frameTimeline.length() );
+
+    fileForProject.fileName();
+    savedSinceLastEdit = true;
 }
 
 void FrameManager::exportFile( QString fileName, QString directory ) {

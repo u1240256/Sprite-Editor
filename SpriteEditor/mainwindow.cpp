@@ -61,3 +61,9 @@ void MainWindow::on_actionLoad_triggered()
     emit loadFile();
 }
 
+
+void MainWindow::on_actionSave_triggered()
+{
+    emit saveFile();
+}
+
