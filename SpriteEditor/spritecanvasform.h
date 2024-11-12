@@ -19,7 +19,7 @@ public:
     ~SpriteCanvasForm();
 
 signals:
-    void mousePressed( qreal xPercent, qreal yPercent );
+    void mousePressed( qreal xPositionOnCanvas, qreal yPositionOnCanvas );
 
     void canvasDimensionsChanged( int canvasDimensions );
 
@@ -35,6 +35,8 @@ private:
     QGraphicsOpacityEffect onionSkinEffect;
 
     void resizeEvent( QResizeEvent* event );
+
+    void updateTransparencyGrid();
 };
 
 #endif // SPRITECANVASFORM_H

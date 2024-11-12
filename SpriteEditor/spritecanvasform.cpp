@@ -1,6 +1,7 @@
 #include "spritecanvasform.h"
 #include "ui_spritecanvasform.h"
 #include "spritecanvasmodel.h"
+#include "dynamicgrid.h"
 #include <QMouseEvent>
 
 SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidget *parent )
@@ -19,6 +20,10 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
              &SpriteCanvasModel::onionSkinFrameChanged,
              ui->onionSkinImageLabel,
              &QLabel::setPixmap );
+    connect( spriteCanvasModel,
+            &SpriteCanvasModel::onionSkinStateChanged,
+            ui->onionSkinImageLabel,
+            &QLabel::setVisible);
     connect( this,
              &SpriteCanvasForm::mousePressed,
              spriteCanvasModel,
@@ -29,6 +34,7 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
              &SpriteCanvasModel::setCanvasDimensions);
 
     spriteCanvasModel->setCanvasDimensions( this->height() );
+    updateTransparencyGrid();
 }
 
 void SpriteCanvasForm::mousePressEvent( QMouseEvent *event ){
@@ -48,10 +54,10 @@ void SpriteCanvasForm::mouseMoveEvent( QMouseEvent *event ){
 }
 
 void SpriteCanvasForm::processMouseEvent( QMouseEvent *event ){
-    qreal xPercent = event->position().x() / this->width();
-    qreal yPercent = event->position().y() / this->height();
+    qreal xPositionOnCanvas = event->position().x();
+    qreal yPositionOnCanvas = event->position().y();
 
-    emit mousePressed( xPercent, yPercent );
+    emit mousePressed( xPositionOnCanvas, yPositionOnCanvas );
 }
 
 void SpriteCanvasForm::resizeEvent( QResizeEvent* event ){
@@ -64,7 +70,14 @@ void SpriteCanvasForm::resizeEvent( QResizeEvent* event ){
 
     ui->currentFrameImageLabel->resize( newCanvasDimensions, newCanvasDimensions );
     ui->onionSkinImageLabel->resize( newCanvasDimensions, newCanvasDimensions );
+    ui->transparencyGridLabel->resize( newCanvasDimensions, newCanvasDimensions );
+    updateTransparencyGrid();
+
     emit canvasDimensionsChanged( newCanvasDimensions );
+}
+
+void SpriteCanvasForm::updateTransparencyGrid(){
+    ui->transparencyGridLabel->setPixmap( generateTransparencyGrid( this->height() ) );
 }
 
 SpriteCanvasForm::~SpriteCanvasForm()
