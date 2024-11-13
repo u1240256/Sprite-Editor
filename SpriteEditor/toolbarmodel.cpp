@@ -18,6 +18,9 @@ void ToolBarModel::buttonPressed(Tool tool, bool isPressed)
 {
     switch(tool){
 
+    // change color whats currently toggled and have tool bar keep track of bools
+    // grid of colors
+    // stack
     case brush:
         emit setBrushMode( isPressed );
         break;
