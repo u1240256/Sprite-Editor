@@ -1,6 +1,6 @@
 /* Assignment 8: Sprite Editor
  * CS 3505
- * spritecanvasform.h
+ * spritecanvasform.cpp
  * Authors:
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj

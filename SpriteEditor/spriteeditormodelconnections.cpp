@@ -5,7 +5,7 @@
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/5/24
- * End Date: 11/12/24
+ * End Date: 11/13/24
  */
 #include "spriteeditormodelconnections.h"
 #include "animationpreviewmodel.h"
@@ -15,15 +15,22 @@
 #include "framemanager.h"
 #include "mainwindow.h"
 
+///
+/// \brief connectSpriteCanvasAndFrameManager -
+/// \param spriteCanvasModel -
+/// \param frameManager -
+///
 void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager ) {
     QObject::connect( spriteCanvasModel,
                       &SpriteCanvasModel::setFramePixel,
                       frameManager,
                       &FrameManager::setFramePixel );
+
     QObject::connect( frameManager,
                       &FrameManager::activeFrameChanged,
                       spriteCanvasModel,
                       &SpriteCanvasModel::setActiveFrame );
+
     QObject::connect( frameManager,
                       &FrameManager::sendOnionSkin,
                       spriteCanvasModel,

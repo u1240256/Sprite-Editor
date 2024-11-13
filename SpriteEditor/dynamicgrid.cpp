@@ -1,9 +1,15 @@
+/* Assignment 8: Sprite Editor
+ * CS 3505
+ * dynamicgrid.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/5/24
+ * End Date: 11/13/24
+ */
 #include "dynamicgrid.h"
 #include <QPixmap>
 #include <QImage>
-
-const QColor LIGHT_GREY(230, 230, 230);
-const QColor DARK_GREY(180, 180, 180);
 
 QPixmap generateTransparencyGrid( int imageDimensions ){
     int gridDimensions = imageDimensions / 10;
