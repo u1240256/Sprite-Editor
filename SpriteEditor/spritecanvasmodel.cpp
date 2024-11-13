@@ -1,4 +1,5 @@
 #include "spritecanvasmodel.h"
+#include <QDebug>
 
 SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
     : QObject{parent}
@@ -13,6 +14,7 @@ SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
 
 void SpriteCanvasModel::setActiveFrame( QImage newActiveFrame ){
     if( newActiveFrame.isNull() ){
+        qWarning("Null Active Frame Sent To Canvas!");
         return;
     }
 
@@ -23,6 +25,7 @@ void SpriteCanvasModel::setActiveFrame( QImage newActiveFrame ){
 
 void SpriteCanvasModel::setOnionSkinFrame( QImage onionSkinFrame ){
     if( onionSkinFrame.isNull() ){
+        qWarning("Null Onion Skin Frame Sent To Canvas!");
         return;
     }
 
@@ -82,7 +85,7 @@ int SpriteCanvasModel::mirroredCoordinate( int coordinate ){
     // The center coordinate is (spriteDimensions / 2) - 1 + 0.5
     // The 0.5 is added to account for even sprite dimensions
     // The 1 is subtracted to account for the coordinates being 0-indexed
-    // Madelyn Warr, a student not in this class, helped develop this formula
+    // Madelyn Warr, a student not in this class, helped develop this algorithm
     qreal centerCoordinate = (spriteDimensions / 2) - 0.5;
 
     qreal distanceFromCenterCoordinate = coordinate - centerCoordinate;
