@@ -10,18 +10,21 @@ class ColorManagementModel : public QObject
 public:
     explicit ColorManagementModel(QObject *parent = nullptr);
 
-    QColor getSelectedColor() const;
+    QColor activeColor;
     const std::vector<QColor>& getColorHistory() const;
 
 
 signals:
-    void changedColor(const QColor &color);
+    void changedColor(QColor color);
     void sendColorHistory(const std::vector<QColor> &history);
 
 public slots:
     //void addColorToHistory(const QColor &color);
     //void setColor(const QColor &color);
     //void getColorHistory();
+    void setColor(QColor color);
+    void brushModeActivated( bool isActivated );
+    void setEraseMode( bool isActivated );
 
 private:
     QColor selectedColor;

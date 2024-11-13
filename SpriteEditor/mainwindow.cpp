@@ -41,8 +41,9 @@ MainWindow::MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
     ui->colorManagementLayout->addWidget(colorManagementForm);
     connectSpriteCanvasAndFrameManager(spriteCanvasModel, frameManager);
     connectAnimationPreviewAndFrameManager(animationPreviewModel, frameManager);
-    connectToolbarAndColor(toolBarModel, colorManagementForm);
+    connectToolbarAndColor(toolBarModel, colorManagementModel);
     connectToolbarAndSpriteCanvas(toolBarModel , spriteCanvasModel);
+    connectColorAndSpriteCanvas(colorManagementModel, spriteCanvasModel);
 
     connectFileMenuAndFrameManager(this, frameManager, &resizeDialogue, &saveAsDialogue);
     this->setWindowTitle("Sprite Editor - untitled");

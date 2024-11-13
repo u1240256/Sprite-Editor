@@ -16,7 +16,7 @@ class ToolBarForm : public QWidget
 
 public:
 
-    explicit ToolBarForm( QWidget *parent = nullptr );
+    explicit ToolBarForm(ToolBarModel* toolBarModel, QWidget *parent = nullptr );
 
     ~ToolBarForm();
 

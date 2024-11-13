@@ -1,10 +1,10 @@
 #include "toolbarform.h"
 #include "ui_toolbarform.h"
 
-ToolBarForm::ToolBarForm(QWidget *parent)
+ToolBarForm::ToolBarForm(ToolBarModel* toolBarModel , QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::ToolBarForm)
-    , toolModel(new ToolBarModel())
+    , toolModel(toolBarModel)
 {
 
     brushToolButton = new ToggleButton( this );

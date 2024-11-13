@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include <spritecanvasmodel.h>
+#include "colormanagementmodel.h"
 
 namespace Ui {
 class ColorManagementForm;
@@ -13,21 +14,18 @@ class ColorManagementForm : public QWidget
     Q_OBJECT
 
 public:
-    explicit ColorManagementForm( QWidget* parent = nullptr );
+    explicit ColorManagementForm(ColorManagementModel* colorModel, QWidget* parent = nullptr );
     ~ColorManagementForm( );
 
-
 signals:
-    void colorChanged( QColor color );
+    //void colorChanged( QColor color );
+    void colorUpdated( QColor color );
     std::vector<QColor> getColorHistory();
 
 private slots:
     void updateColor( );
     //void setColorHistory( std::vector<QColor> );
 
-public slots:
-    void brushModeActivated( bool isActivated );
-    void setEraseMode( bool isActivated );
 
 private:
     Ui::ColorManagementForm *ui;

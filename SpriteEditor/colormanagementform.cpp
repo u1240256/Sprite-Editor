@@ -1,7 +1,7 @@
 #include "colormanagementform.h"
 #include "ui_colormanagementform.h"
 
-ColorManagementForm::ColorManagementForm( QWidget *parent)
+ColorManagementForm::ColorManagementForm(ColorManagementModel* colorModel ,QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::ColorManagementForm)
 {
@@ -10,8 +10,7 @@ ColorManagementForm::ColorManagementForm( QWidget *parent)
     connect(ui->GreenSlider , &QSlider::valueChanged, this, &ColorManagementForm::updateColor);
     connect(ui->BlueSlider , &QSlider::valueChanged, this, &ColorManagementForm::updateColor);
     connect(ui->AlphaSlider , &QSlider::valueChanged, this, &ColorManagementForm::updateColor);
-
-    activeColor = QColor( 0 , 0 , 0 , 0);
+    connect(this, &ColorManagementForm::colorUpdated, colorModel, &ColorManagementModel::setColor);
 }
 
 ColorManagementForm::~ColorManagementForm()
@@ -28,7 +27,7 @@ void ColorManagementForm::updateColor(){
     QColor color(red, green, blue, alpha);
     activeColor = color;
     qDebug() << red << " " << green<< " "<< blue<< " " << alpha;
-    emit colorChanged(color);
+    emit colorUpdated(color);
 
     QString colorStyle = QString("background-color: rgba(%1, %2, %3, %4);")
                              .arg(color.red())
@@ -38,15 +37,3 @@ void ColorManagementForm::updateColor(){
     ui->CurrentColor->setStyleSheet(colorStyle);
 }
 
-void ColorManagementForm::brushModeActivated( bool isActivated){
-    if(isActivated){
-        emit colorChanged(activeColor);
-    }
-}
-
-void ColorManagementForm::setEraseMode( bool isActivated ){
-    if(isActivated){
-        QColor eraseColor = QColor(0 ,0 , 0 ,0 );
-        colorChanged(eraseColor);
-    }
-}

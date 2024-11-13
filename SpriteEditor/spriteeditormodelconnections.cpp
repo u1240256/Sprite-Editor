@@ -10,40 +10,39 @@
 #include "spriteeditormodelconnections.h"
 #include "animationpreviewmodel.h"
 #include "colormanagementmodel.h"
-#include "colormanagementform.h"
-#include "toolbarmodel.h"
+#include "ToolbarModel.h"
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
 #include "mainwindow.h"
 
 void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager ) {
     QObject::connect( spriteCanvasModel,
-                      &SpriteCanvasModel::setFramePixel,
-                      frameManager,
-                      &FrameManager::setFramePixel );
+                     &SpriteCanvasModel::setFramePixel,
+                     frameManager,
+                     &FrameManager::setFramePixel );
     QObject::connect( frameManager,
-                      &FrameManager::activeFrameChanged,
-                      spriteCanvasModel,
-                      &SpriteCanvasModel::setActiveFrame );
+                     &FrameManager::activeFrameChanged,
+                     spriteCanvasModel,
+                     &SpriteCanvasModel::setActiveFrame );
     QObject::connect( frameManager,
-                      &FrameManager::sendOnionSkin,
-                      spriteCanvasModel,
+                     &FrameManager::sendOnionSkin,
+                     spriteCanvasModel,
                      &SpriteCanvasModel::setOnionSkinFrame );
 }
 
 void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* animationPreviewModel, FrameManager* frameManager ){
     QObject::connect( animationPreviewModel,
-                      &AnimationPreviewModel::getFrame,
-                      frameManager,
-                      &FrameManager::getFrame );
+                     &AnimationPreviewModel::getFrame,
+                     frameManager,
+                     &FrameManager::getFrame );
     QObject::connect( frameManager,
-                      &FrameManager::sendFrame,
-                      animationPreviewModel,
-                      &AnimationPreviewModel::setCurrentFrame );
+                     &FrameManager::sendFrame,
+                     animationPreviewModel,
+                     &AnimationPreviewModel::setCurrentFrame );
     QObject::connect( frameManager,
-                      &FrameManager::sendFrameCount,
-                      animationPreviewModel,
-                      &AnimationPreviewModel::setFrameCount );
+                     &FrameManager::sendFrameCount,
+                     animationPreviewModel,
+                     &AnimationPreviewModel::setFrameCount );
 }
 
 void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frameManager, ResizeDialogue* resizeDialogue, SaveAsDialogue* saveAsDialogue ) {
@@ -83,15 +82,15 @@ void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frame
                      &MainWindow::changeWindowName);
 }
 
-void connectToolbarAndColor( ToolBarModel* toolbarModel , ColorManagementForm* colorForm ){
+void connectToolbarAndColor( ToolBarModel* toolbarModel , ColorManagementModel* colorModel ){
     QObject::connect(toolbarModel,
                      &ToolBarModel::setBrushMode,
-                     colorForm,
-                     &ColorManagementForm::brushModeActivated);
+                     colorModel,
+                     &ColorManagementModel::brushModeActivated);
     QObject::connect(toolbarModel,
                      &ToolBarModel::setEraseMode,
-                     colorForm,
-                     &ColorManagementForm::setEraseMode);
+                     colorModel,
+                     &ColorManagementModel::setEraseMode);
 }
 
 void connectToolbarAndSpriteCanvas( ToolBarModel* toolbarModel , SpriteCanvasModel* spriteCanvasModel ){
@@ -108,7 +107,15 @@ void connectToolbarAndSpriteCanvas( ToolBarModel* toolbarModel , SpriteCanvasMod
     QObject::connect(toolbarModel,
                      &ToolBarModel::displayOnionSkin,
                      spriteCanvasModel,
-                     &SpriteCanvasModel::onionSkinStateChanged);
+                     &SpriteCanvasModel::setOnionSkinState);
+
+}
+
+void connectColorAndSpriteCanvas( ColorManagementModel* colorModel , SpriteCanvasModel* spriteCanvasModel){
+    QObject::connect(colorModel,
+                     &ColorManagementModel::changedColor,
+                     spriteCanvasModel,
+                     &SpriteCanvasModel::setBrushColor);
 }
 
 
