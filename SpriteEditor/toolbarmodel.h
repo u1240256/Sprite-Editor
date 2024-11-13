@@ -38,6 +38,10 @@ public slots:
 
     void buttonPressed(Tool tool, bool isPressed);
 
+private:
+    bool horizontalSymmetryEnabled = false;
+    bool verticalSymmetryEnabled = false;
+    bool onionSkinEnabled = false;
 };
 
 #endif // TOOLBARMODEL_H

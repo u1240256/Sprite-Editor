@@ -24,15 +24,21 @@ void ToolBarModel::buttonPressed(Tool tool, bool isPressed)
         break;
 
     case onionSkin:
-        emit displayOnionSkin(  isPressed );
+        // Toggle onion skin state
+        onionSkinEnabled = !onionSkinEnabled;
+        emit displayOnionSkin(onionSkinEnabled);
         break;
 
     case horizontalSymmetry:
-        emit mirrorInputsHorizontally( isPressed );
+        // Toggle horizontal symmetry state
+        horizontalSymmetryEnabled = !horizontalSymmetryEnabled;
+        emit mirrorInputsHorizontally(horizontalSymmetryEnabled);
         break;
 
     case verticalSymmetry:
-        emit mirrorInputsVertically( isPressed );
+        // Toggle vertical symmetry state
+        verticalSymmetryEnabled = !verticalSymmetryEnabled;
+        emit mirrorInputsVertically(verticalSymmetryEnabled);
         break;
     }
 }
