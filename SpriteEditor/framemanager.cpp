@@ -103,7 +103,7 @@ void FrameManager::deleteFrame( int indexToDelete ) {
         }
 
         emit sendFrameCount( frameTimeline.length() );
-        if(activeFrameIndex >= indexToDelete) {
+        if( activeFrameIndex >= indexToDelete ) {
             if ( activeFrameIndex - 1 < 0 ) {
                 activeFrameIndex = frameTimeline.length() - 1;
             }
