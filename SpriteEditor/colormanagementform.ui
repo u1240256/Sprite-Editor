@@ -22,7 +22,7 @@
      <x>19</x>
      <y>10</y>
      <width>181</width>
-     <height>241</height>
+     <height>360</height>
     </rect>
    </property>
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -153,15 +153,61 @@ font: 12pt &quot;Segoe UI&quot;;</string>
      </layout>
     </item>
     <item>
-     <widget class="QFrame" name="CurrentColor">
-      <property name="styleSheet">
-       <string notr="true">background-color: rgb(255, 255, 255);</string>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QFrame" name="CurrentColor">
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(255, 255, 255);</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="SaveButton">
+        <property name="text">
+         <string>Save</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QPushButton" name="ColorButton1">
+      <property name="text">
+       <string/>
       </property>
-      <property name="frameShape">
-       <enum>QFrame::Shape::StyledPanel</enum>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="ColorButton2">
+      <property name="text">
+       <string/>
       </property>
-      <property name="frameShadow">
-       <enum>QFrame::Shadow::Raised</enum>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="ColorButton3">
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="ColorButton4">
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="ColorButton5">
+      <property name="text">
+       <string/>
       </property>
      </widget>
     </item>

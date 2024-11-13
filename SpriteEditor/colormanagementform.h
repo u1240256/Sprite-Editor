@@ -2,6 +2,7 @@
 #define COLORMANAGEMENTFORM_H
 
 #include <QWidget>
+#include <QPushButton>
 #include <spritecanvasmodel.h>
 #include "colormanagementmodel.h"
 
@@ -18,18 +19,19 @@ public:
     ~ColorManagementForm( );
 
 signals:
-    //void colorChanged( QColor color );
     void colorUpdated( QColor color );
     std::vector<QColor> getColorHistory();
 
 private slots:
     void updateColor( );
-    //void setColorHistory( std::vector<QColor> );
-
+    void setColorHistory( );
+    void loadColorFromHistory(int index);
 
 private:
     Ui::ColorManagementForm *ui;
     QColor activeColor;
+    std::vector<QColor> colorHistory;
+    std::array<QPushButton*, 5> colorButtons;
 };
 
 #endif // COLORMANAGEMENTFORM_H

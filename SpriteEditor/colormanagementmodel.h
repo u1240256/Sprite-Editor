@@ -19,9 +19,8 @@ signals:
     void sendColorHistory(const std::vector<QColor> &history);
 
 public slots:
-    //void addColorToHistory(const QColor &color);
-    //void setColor(const QColor &color);
-    //void getColorHistory();
+    void addColorToHistory(const QColor &color);
+    void getColorHistory();
     void setColor(QColor color);
     void brushModeActivated( bool isActivated );
     void setEraseMode( bool isActivated );
