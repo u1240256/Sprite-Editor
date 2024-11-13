@@ -79,9 +79,12 @@ void SpriteCanvasModel::sendMirroredInput( int xPositionOnSprite, int yPositionO
 }
 
 int SpriteCanvasModel::mirroredCoordinate( int coordinate ){
-    int centerCoordinate = spriteDimensions / 2;
+    // The center coordinate is (spriteDimensions / 2) - 1 + 0.5
+    // The 0.5 is added to account for even sprite dimensions
+    // The 1 is subtracted to account for the coordinates being 0-indexed
+    qreal centerCoordinate = (spriteDimensions / 2) - 0.5;
 
-    int distanceFromCenterCoordinate = coordinate - centerCoordinate;
+    qreal distanceFromCenterCoordinate = coordinate - centerCoordinate;
     int mirroredCoordinate = coordinate - ( 2 * distanceFromCenterCoordinate );
 
     return mirroredCoordinate;
