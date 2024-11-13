@@ -1,7 +1,7 @@
 #include "colormanagementform.h"
 #include "ui_colormanagementform.h"
 
-ColorManagementForm::ColorManagementForm(SpriteCanvasModel *canvasModel, QWidget *parent)
+ColorManagementForm::ColorManagementForm( QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::ColorManagementForm)
 {
@@ -11,7 +11,6 @@ ColorManagementForm::ColorManagementForm(SpriteCanvasModel *canvasModel, QWidget
     connect(ui->BlueSlider , &QSlider::valueChanged, this, &ColorManagementForm::updateColor);
     connect(ui->AlphaSlider , &QSlider::valueChanged, this, &ColorManagementForm::updateColor);
 
-    connect(this, &ColorManagementForm::colorChanged, canvasModel, &SpriteCanvasModel::setBrushColor);
     activeColor = QColor( 0 , 0 , 0 , 0);
 }
 

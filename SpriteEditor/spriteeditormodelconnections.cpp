@@ -10,6 +10,7 @@
 #include "spriteeditormodelconnections.h"
 #include "animationpreviewmodel.h"
 #include "colormanagementmodel.h"
+#include "colormanagementform.h"
 #include "toolbarmodel.h"
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
@@ -80,6 +81,34 @@ void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frame
                      &FrameManager::changeWindowName,
                      mainWindow,
                      &MainWindow::changeWindowName);
+}
+
+void connectToolbarAndColor( ToolBarModel* toolbarModel , ColorManagementForm* colorForm ){
+    QObject::connect(toolbarModel,
+                     &ToolBarModel::setBrushMode,
+                     colorForm,
+                     &ColorManagementForm::brushModeActivated);
+    QObject::connect(toolbarModel,
+                     &ToolBarModel::setEraseMode,
+                     colorForm,
+                     &ColorManagementForm::setEraseMode);
+}
+
+void connectToolbarAndSpriteCanvas( ToolBarModel* toolbarModel , SpriteCanvasModel* spriteCanvasModel ){
+    QObject::connect(toolbarModel,
+                     &ToolBarModel::mirrorInputsHorizontally,
+                     spriteCanvasModel,
+                     &SpriteCanvasModel::setHorizontalSymmetry);
+
+    QObject::connect(toolbarModel,
+                     &ToolBarModel::mirrorInputsVertically,
+                     spriteCanvasModel,
+                     &SpriteCanvasModel::setVerticalSymmetry);
+
+    QObject::connect(toolbarModel,
+                     &ToolBarModel::displayOnionSkin,
+                     spriteCanvasModel,
+                     &SpriteCanvasModel::onionSkinStateChanged);
 }
 
 

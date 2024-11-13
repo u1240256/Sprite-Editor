@@ -31,14 +31,14 @@ int main( int argc, char *argv[] )
     FrameManager frameManager;
 
     AnimationPreviewForm animationPreviewForm( &animationPreviewModel );
-    ColorManagementForm colorManagementForm(&spriteCanvasModel);
+    ColorManagementForm colorManagementForm;
     SpriteCanvasForm spriteCanvasForm( &spriteCanvasModel );
     TimelineForm timelineForm( &frameManager );
 
-    ToolBarModel *toolBarModel = new ToolBarModel(&spriteCanvasModel , &colorManagementForm);
-    ToolBarForm toolBarForm(&spriteCanvasModel , &colorManagementForm);
+    ToolBarModel toolBarModel;
+    ToolBarForm toolBarForm;
 
-    MainWindow w(toolBarModel, &toolBarForm,
+    MainWindow w(&toolBarModel, &toolBarForm,
                  &spriteCanvasModel, &spriteCanvasForm,
                  &frameManager, &timelineForm,
                  &colorManagementModel, &colorManagementForm,

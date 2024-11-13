@@ -13,7 +13,7 @@ class ColorManagementForm : public QWidget
     Q_OBJECT
 
 public:
-    explicit ColorManagementForm( SpriteCanvasModel *canvasModel , QWidget* parent = nullptr );
+    explicit ColorManagementForm( QWidget* parent = nullptr );
     ~ColorManagementForm( );
 
 

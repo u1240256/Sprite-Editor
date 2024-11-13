@@ -12,7 +12,7 @@ class ToolBarModel : public QObject
 
 public:
 
-    explicit ToolBarModel(SpriteCanvasModel *canvasModel, ColorManagementForm *existingColorForm, QObject *parent = nullptr);
+    explicit ToolBarModel( QObject *parent = nullptr);
 
     enum Tool{
         brush,
@@ -22,7 +22,7 @@ public:
         verticalSymmetry
     };
 
-signals:
+ signals:
 
     void mirrorInputsHorizontally( bool );
 
@@ -40,9 +40,6 @@ public slots:
 
     void buttonPressed(Tool tool, bool isPressed);
 
-private:
-    SpriteCanvasModel *canvasModel;
-    ColorManagementForm *colorForm;
 };
 
 #endif // TOOLBARMODEL_H

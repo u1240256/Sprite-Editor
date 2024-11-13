@@ -3,16 +3,9 @@
 #include <QPushButton>
 #include <QDebug>
 
-ToolBarModel::ToolBarModel(SpriteCanvasModel *model, ColorManagementForm *existingColorForm, QObject *parent)
-    : QObject{parent}, canvasModel(model), colorForm(existingColorForm)
-{
-    //connect(this, &ToolBarModel::setBrushMode, canvasModel, &SpriteCanvasModel::setBrushMode);
-    connect(this, &ToolBarModel::setEraseMode, colorForm, &ColorManagementForm::setEraseMode);
-    connect(this, &ToolBarModel::displayOnionSkin, canvasModel, &SpriteCanvasModel::setOnionSkinState);
-    connect(this, &ToolBarModel::mirrorInputsHorizontally, canvasModel, &SpriteCanvasModel::setHorizontalSymmetry);
-    connect(this, &ToolBarModel::mirrorInputsVertically, canvasModel, &SpriteCanvasModel::setVerticalSymmetry);
-    connect(this, &ToolBarModel::setBrushMode, colorForm, &ColorManagementForm::brushModeActivated);
-}
+ToolBarModel::ToolBarModel(QObject *parent)
+    : QObject{parent}
+{}
 
 void ToolBarModel::buttonPressed(Tool tool, bool isPressed)
 {
