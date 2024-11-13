@@ -1,14 +1,25 @@
+/* Assignment 8: Sprite Editor
+ * CS 3505
+ * spritecanvasform.h
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/5/24
+ * End Date: 11/13/24
+ */
 #ifndef SPRITECANVASFORM_H
 #define SPRITECANVASFORM_H
 
-#include <QWidget>
-#include <QWidget>
 #include "spritecanvasmodel.h"
 #include "QGraphicsOpacityEffect"
+#include <QWidget>
+#include <QWidget>
 
 namespace Ui {
 class SpriteCanvasForm;
 }
+
+const qreal ONION_SKIN_TRANSPARENCY = 0.25;
 
 class SpriteCanvasForm : public QWidget
 {

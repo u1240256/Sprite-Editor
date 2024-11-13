@@ -1,6 +1,12 @@
-/*
-*/
-
+/* Assignment 8: Sprite Editor
+ * CS 3505
+ * spritecanvasmodel.h
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/5/24
+ * End Date: 11/13/24
+ */
 #ifndef SPRITECANVASMODEL_H
 #define SPRITECANVASMODEL_H
 
@@ -15,7 +21,7 @@ public:
     /// \brief SpriteCanvasModel - Creates a new SpriteCanvasModel object
     /// \param parent - The parent of this widget
     ///
-    explicit SpriteCanvasModel( QObject *parent = nullptr );
+    explicit SpriteCanvasModel( QObject* parent = nullptr );
 
 public slots:
     ///

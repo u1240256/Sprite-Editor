@@ -1,3 +1,12 @@
+/* Assignment 8: Sprite Editor
+ * CS 3505
+ * spritecanvasform.h
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/5/24
+ * End Date: 11/13/24
+ */
 #include "spritecanvasform.h"
 #include "ui_spritecanvasform.h"
 #include "spritecanvasmodel.h"
@@ -9,7 +18,7 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
     , ui( new Ui::SpriteCanvasForm )
 {
     ui->setupUi( this );
-    onionSkinEffect.setOpacity( 0.25 );
+    onionSkinEffect.setOpacity( ONION_SKIN_TRANSPARENCY );
     ui->onionSkinImageLabel->setGraphicsEffect( &onionSkinEffect );
     ui->onionSkinImageLabel->setVisible( false );
 
