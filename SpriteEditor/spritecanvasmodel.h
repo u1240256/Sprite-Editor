@@ -27,9 +27,6 @@ public slots:
 
     void setCanvasDimensions( int newCanvasDimensions );
 
-    void setEraseMode( bool active );
-
-    void setBrushMode( bool active );
 
 signals:
     void getFrame( int frameIndex );
@@ -52,8 +49,6 @@ private:
     QPixmap activeFrameImage;
     QPixmap onionSkinFrameImage;
     int mirroredCoordinate( qreal coordinate );
-    bool eraseModeActivated;
-    bool brushModeActivated;
 
 };
 

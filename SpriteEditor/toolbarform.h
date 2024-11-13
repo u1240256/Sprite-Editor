@@ -16,7 +16,7 @@ class ToolBarForm : public QWidget
 
 public:
 
-    explicit ToolBarForm(SpriteCanvasModel *spriteCanvasModel, QWidget *parent = nullptr);
+    explicit ToolBarForm(SpriteCanvasModel *spriteCanvasModel, ColorManagementForm *colorForm, QWidget *parent = nullptr);
 
     ~ToolBarForm();
 

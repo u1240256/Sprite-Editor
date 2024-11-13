@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QWidget>
 #include <spritecanvasmodel.h>
+#include <colormanagementform.h>
 
 class ToolBarModel : public QObject
 {
@@ -11,7 +12,7 @@ class ToolBarModel : public QObject
 
 public:
 
-    explicit ToolBarModel(SpriteCanvasModel *canvasModel, QObject *parent = nullptr);
+    explicit ToolBarModel(SpriteCanvasModel *canvasModel, ColorManagementForm *existingColorForm, QObject *parent = nullptr);
 
     enum Tool{
         brush,
@@ -41,6 +42,7 @@ public slots:
 
 private:
     SpriteCanvasModel *canvasModel;
+    ColorManagementForm *colorForm;
 };
 
 #endif // TOOLBARMODEL_H

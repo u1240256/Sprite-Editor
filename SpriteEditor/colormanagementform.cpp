@@ -12,6 +12,7 @@ ColorManagementForm::ColorManagementForm(SpriteCanvasModel *canvasModel, QWidget
     connect(ui->AlphaSlider , &QSlider::valueChanged, this, &ColorManagementForm::updateColor);
 
     connect(this, &ColorManagementForm::colorChanged, canvasModel, &SpriteCanvasModel::setBrushColor);
+    activeColor = QColor( 0 , 0 , 0 , 0);
 }
 
 ColorManagementForm::~ColorManagementForm()
@@ -25,8 +26,8 @@ void ColorManagementForm::updateColor(){
     int blue = ui->BlueSlider->value();
     int alpha = ui->AlphaSlider->value();
     alpha = alpha*25.5;
-
     QColor color(red, green, blue, alpha);
+    activeColor = color;
     qDebug() << red << " " << green<< " "<< blue<< " " << alpha;
     emit colorChanged(color);
 
@@ -36,4 +37,17 @@ void ColorManagementForm::updateColor(){
                              .arg(color.blue())
                              .arg(color.alpha());
     ui->CurrentColor->setStyleSheet(colorStyle);
+}
+
+void ColorManagementForm::brushModeActivated( bool isActivated){
+    if(isActivated){
+        emit colorChanged(activeColor);
+    }
+}
+
+void ColorManagementForm::setEraseMode( bool isActivated ){
+    if(isActivated){
+        QColor eraseColor = QColor(0 ,0 , 0 ,0 );
+        colorChanged(eraseColor);
+    }
 }

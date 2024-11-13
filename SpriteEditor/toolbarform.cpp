@@ -1,10 +1,10 @@
 #include "toolbarform.h"
 #include "ui_toolbarform.h"
 
-ToolBarForm::ToolBarForm(SpriteCanvasModel *spriteCanvasModel, QWidget *parent)
+ToolBarForm::ToolBarForm(SpriteCanvasModel *spriteCanvasModel, ColorManagementForm *colorForm,  QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::ToolBarForm)
-    , toolModel(new ToolBarModel(spriteCanvasModel))
+    , toolModel(new ToolBarModel(spriteCanvasModel, colorForm ))
 {
 
     brushToolButton = new ToggleButton( this );
