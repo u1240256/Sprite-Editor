@@ -109,6 +109,12 @@ void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) 
         frameIcons.push_back( createButton( 50 * indexOfFrameChanged, 0, 50, 50 ));
         deleteButtons.push_back( createButton( 50 * indexOfFrameChanged, 50, 50, 30 ));
 
+        frameIcons[ indexOfFrameChanged ]->setStyleSheet ( deselectedFrameStyle );
+
+        deleteButtons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( QImage( ":/icons/delete_button.png" ) ) ) );
+        deleteButtons[ indexOfFrameChanged ]->setIconSize( QSize( 25, 25 ) );
+        deleteButtons[ indexOfFrameChanged ]->setStyleSheet( "QPushButton {border: 0px}" );
+
         // Expand area that timeline takes up to allow scrolling.
         ui->scrollAreaWidgetContents->setMinimumWidth( 50 * frameIcons.size() );
 

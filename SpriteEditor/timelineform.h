@@ -28,7 +28,7 @@ class TimelineForm : public QWidget
 
     int frameSize;
 
-    QString deselectedFrameStyle = "QPushButton {border: 0px}";
+    QString deselectedFrameStyle = "QPushButton {border: 1px dashed white}";
     QString selectedFrameStyle = "QPushButton {border: 2px solid yellow}";
 
     QVector< QPushButton* > frameIcons;
