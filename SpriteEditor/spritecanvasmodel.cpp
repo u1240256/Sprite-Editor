@@ -82,6 +82,7 @@ int SpriteCanvasModel::mirroredCoordinate( int coordinate ){
     // The center coordinate is (spriteDimensions / 2) - 1 + 0.5
     // The 0.5 is added to account for even sprite dimensions
     // The 1 is subtracted to account for the coordinates being 0-indexed
+    // Madelyn Warr, a student not in this class, helped develop this formula
     qreal centerCoordinate = (spriteDimensions / 2) - 0.5;
 
     qreal distanceFromCenterCoordinate = coordinate - centerCoordinate;

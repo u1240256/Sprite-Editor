@@ -1,3 +1,6 @@
+/*
+*/
+
 #ifndef SPRITECANVASMODEL_H
 #define SPRITECANVASMODEL_H
 
@@ -9,18 +12,19 @@ class SpriteCanvasModel : public QObject
     Q_OBJECT
 public:
     ///
-    /// \brief SpriteCanvasModel
-    /// \param parent
+    /// \brief SpriteCanvasModel - Creates a new SpriteCanvasModel object
+    /// \param parent - The parent of this widget
     ///
     explicit SpriteCanvasModel( QObject *parent = nullptr );
 
 public slots:
     ///
     /// \brief inputReceived - Processes inputs made to the canvas
-    ///        from a sprite canvas form.
-    /// \param xPercent - The x position of the input as a percent
-    ///        of the width of the canvas.
-    /// \param yPercent
+    ///        from a SpriteCanvasForm.
+    /// \param xPositionOnCanvas - The horizontal position of the input relative
+    ///        to the top left corner of the canvas.
+    /// \param yPositionOnCanvas - The vertical position of the input relative
+    ///        to the top left corner of the canvas.
     ///
     void inputReceived( qreal xPositionOnCanvas, qreal yPositionOnCanvas );
 
@@ -74,29 +78,84 @@ public slots:
     ///
     void setBrushColor( QColor color );
 
+    ///
+    /// \brief setCanvasDimensions - Notifies this model of
+    ///        the dimensions of the canvas in a connected
+    ///        SpriteCanvasForm.
+    /// \param newCanvasDimensions - The new dimensions of
+    ///        the canvas.
+    ///
     void setCanvasDimensions( int newCanvasDimensions );
 
 signals:
+    ///
+    /// \brief addColorToHistory - Sends a color that has been used
+    ///        to draw on the canvas
+    ///
     void addColorToHistory( QColor color );
 
+    ///
+    /// \brief setFramePixel - Instructs a connected FrameManager
+    ///        to change the color of the pixel at the coordinates
+    ///        (xPosition, yPosition) on the active sprite frame.
+    ///
     void setFramePixel( int xPosition, int yPosition, QColor color );
 
+    ///
+    /// \brief activeFrameChanged - Notifies a connected SpriteCanvasFrame
+    ///        that the active frame has been changed. Sends a pixmap of
+    ///        the new frame to display.
+    ///
     void activeFrameChanged( const QPixmap& activeFrameImage );
 
+    ///
+    /// \brief onionSkinFrameChanged - Notifies a connected SpriteCanvasFrame
+    ///        that the onion skin frame has been changed. Sends a pixmap of
+    ///        the new frame to display.
+    ///
     void onionSkinFrameChanged( const QPixmap& onionSkinFrameImage );
 
+    ///
+    /// \brief onionSkinStateChanged - Notifies a connected SpriteCanvasFrame
+    ///        that the onion skin has been either enabled or disabled.
+    ///
     void onionSkinStateChanged( bool onionSkinIsActive );
 
 private:
     QColor activeColor;
+
     bool mirrorInputsHorizontally;
+
     bool mirrorInputsVertically;
+
     bool onionSkinIsActive;
+
     int spriteDimensions;
+
     int canvasDimensions;
+
     QPixmap activeFrameImage;
+
     QPixmap onionSkinFrameImage;
+
+    ///
+    /// \brief mirroredCoordinate - returns the result of reflecting
+    ///        an input coordinate across the central coordinate
+    ///        of the active sprite frame.
+    /// \param coordinate - the coordinate to reflect
+    /// \return The result of reflecting the proivided coordinate
+    ///
     int mirroredCoordinate( int coordinate );
+
+    ///
+    /// \brief sendMirroredInput - Reflects the provided horizontal sprite coordinate
+    ///        across the central vertical axis if mirrorInputsHorizontally is
+    ///        true. Reflects the provided vertical sprite coordinate across the central
+    ///        horizontal axis if mirrorInputsVertically is true. The resulting
+    ///        coordinates are processed as an input made to the canvas.
+    /// \param xPositionOnSprite - The horizontal position on the sprite to reflect
+    /// \param yPositionOnSprite - The vertical position on the sprite to reflect
+    ///
     void sendMirroredInput( int xPositionOnSprite, int yPositionOnSprite );
 
 };
