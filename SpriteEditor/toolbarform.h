@@ -54,7 +54,6 @@ private slots:
 
     void onVerticalSymmetryButtonToggled( );
 
-    void onButtonToggled(ToolBarModel::Tool tool, bool checked);
 };
 
 #endif // TOOLBARFORM_H

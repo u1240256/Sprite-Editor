@@ -11,5 +11,5 @@ void ToggleButton::setAssignedTool(ToolBarModel::Tool tool) {
 }
 
 void ToggleButton::isToggled(bool checked){
-    emit buttonPressed(assignedTool, checked);
+    emit buttonPressed(assignedTool, !checked);
 }
