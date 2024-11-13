@@ -13,6 +13,7 @@
  */
 
 #include "animationpreviewmodel.h"
+#include <QDebug>
 
 AnimationPreviewModel::AnimationPreviewModel( QObject *parent ):
     QObject( parent ),
@@ -68,6 +69,14 @@ void AnimationPreviewModel::stopAnimation()
 
 // Set the current frame image
 void AnimationPreviewModel::setCurrentFrame( QImage frame ){
+    if (frame.isNull()){
+
+        // Log a warning message
+        qWarning() << "Received a null image frame.";
+
+        return;
+    }
+
     // Convert the QImage to QPixmap and adjust its size for the preview.
     currentFrameImage = QPixmap::fromImage( frame.scaledToWidth( previewDimensions ) );
     emit sendFrame( currentFrameImage );
