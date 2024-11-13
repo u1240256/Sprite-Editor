@@ -93,8 +93,7 @@ void FrameManager::deleteFrame( int indexToDelete ) {
 
         emit frameChanged( frameTimeline[ indexToDelete ], indexToDelete );
         emit activeFrameChanged( frameTimeline[ indexToDelete ] );
-    }
-    else {
+    } else {
         frameTimeline.remove( indexToDelete );
 
         //  Inform model that every frame to the right of the deleted frame has changed. (They've been shifted left.)
