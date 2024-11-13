@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/add_button.png</file>
+        <file>icons/delete_button.png</file>
+        <file>icons/swap_button.png</file>
+    </qresource>
+</RCC>
