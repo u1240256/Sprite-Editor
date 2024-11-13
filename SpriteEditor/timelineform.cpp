@@ -110,10 +110,14 @@ void TimelineForm::frameChanged( QImage changedFrame, int indexOfFrameChanged ) 
         deleteButtons.push_back( createButton( 50 * indexOfFrameChanged, 50, 50, 30 ));
 
         frameIcons[ indexOfFrameChanged ]->setStyleSheet ( deselectedFrameStyle );
+        QString tooltip = "Frame ";
+        tooltip.append(std::to_string( indexOfFrameChanged + 1 ) );
+        frameIcons[ indexOfFrameChanged ]->setToolTip( tooltip );
 
         deleteButtons[ indexOfFrameChanged ]->setIcon( QIcon( QPixmap::fromImage( QImage( ":/icons/delete_button.png" ) ) ) );
         deleteButtons[ indexOfFrameChanged ]->setIconSize( QSize( 25, 25 ) );
         deleteButtons[ indexOfFrameChanged ]->setStyleSheet( "QPushButton {border: 0px}" );
+        deleteButtons[ indexOfFrameChanged ]->setToolTip( "Delete " + tooltip );
 
         // Expand area that timeline takes up to allow scrolling.
         ui->scrollAreaWidgetContents->setMinimumWidth( 50 * frameIcons.size() );
@@ -147,6 +151,9 @@ void TimelineForm::deleteExtraFrames( int frameCount ) {
         frameIcons.remove( i );
         deleteButtons.remove( i );
     }
+
+    // Shrink area of timeline so that scroll bar disappears if needed.
+    ui->scrollAreaWidgetContents->setMinimumWidth( 50 * frameIcons.size() );
 }
 
 void TimelineForm::checkSpinBoxValue( QSpinBox* spinBox ) {
