@@ -16,7 +16,7 @@ class ToolBarForm : public QWidget
 
 public:
 
-    explicit ToolBarForm( QWidget *parent = nullptr );
+    explicit ToolBarForm(SpriteCanvasModel *spriteCanvasModel, ColorManagementForm *colorForm, QWidget *parent = nullptr);
 
     ~ToolBarForm();
 
@@ -30,6 +30,8 @@ private:
 
     Ui::ToolBarForm *ui;
 
+    ToolBarModel *toolModel;
+
     ToggleButton *brushToolButton;
 
     ToggleButton *eraseToolButton;
@@ -42,15 +44,15 @@ private:
 
 private slots:
 
-    void onBrushToolButtonToggled( bool checked );
+    void onBrushToolButtonToggled( );
 
-    void onEraseToolButtonToggled( bool checked );
+    void onEraseToolButtonToggled( );
 
-    void onOnionSkinButtonToggled( bool checked );
+    void onOnionSkinButtonToggled( );
 
-    void onHorizontalSymmetryButtonToggled( bool checked );
+    void onHorizontalSymmetryButtonToggled( );
 
-    void onVerticalSymmetryButtonToggled( bool checked );
+    void onVerticalSymmetryButtonToggled( );
 
     void onButtonToggled(ToolBarModel::Tool tool, bool checked);
 };
