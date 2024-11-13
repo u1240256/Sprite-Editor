@@ -30,8 +30,6 @@ public:
 
     void displayOnionSkin( bool );
 
-    void setSelectedColor( QColor Color );
-
     void setEraseMode( bool active );
 
     void setBrushMode( bool active );
