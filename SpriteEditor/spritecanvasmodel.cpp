@@ -36,20 +36,15 @@ void SpriteCanvasModel::setVerticalSymmetry( bool mirrorInputsVertically ){
     this->mirrorInputsVertically = mirrorInputsVertically;
 }
 
-void SpriteCanvasModel::inputReceived( qreal xPercent, qreal yPercent ){
-    int xPosition = xPercent * spriteDimensions;
-    int yPosition = yPercent * spriteDimensions;
-    QColor pixelColor;
+void SpriteCanvasModel::inputReceived( qreal xPositionOnCanvas, qreal yPositionOnCanvas ){
+    int xPositionOnSprite = ( xPositionOnCanvas / canvasDimensions ) * spriteDimensions;
+    int yPositionOnSprite = ( yPositionOnCanvas / canvasDimensions ) * spriteDimensions;
 
-    if( mirrorInputsHorizontally ){
-        xPosition = mirroredCoordinate( xPosition );
+    emit setFramePixel( xPositionOnSprite, yPositionOnSprite, activeColor );
+
+    if( mirrorInputsHorizontally || mirrorInputsVertically ){
+        sendMirroredInput( xPositionOnSprite, yPositionOnSprite );
     }
-
-    if( mirrorInputsVertically ){
-        yPosition = mirroredCoordinate( yPosition );
-    }
-
-    emit setFramePixel( xPosition, yPosition, activeColor );
 
     if( activeColor.alpha() != 0 ){
         emit addColorToHistory( activeColor );
