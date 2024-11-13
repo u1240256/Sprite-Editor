@@ -51,56 +51,53 @@ ToolBarForm::~ToolBarForm()
 }
 
 
-void ToolBarForm::deactivateOtherButtons( ToolBarModel::Tool activeTool )
-{
-    qDebug()<<"tool is disabled";
-    if ( activeTool != ToolBarModel::brush ){ ui->brushToolButton->setStyleSheet("background-color: red; color: black;"); ui->brushToolButton->setChecked(false);}
-
-    if ( activeTool != ToolBarModel::erase ){ ui->eraseToolButton->setStyleSheet("background-color: red; color: black;"); ui->eraseToolButton->setChecked(false);}
-
-    if ( activeTool != ToolBarModel::onionSkin ){ onionSkinButton->setChecked(false);}
-
-    if ( activeTool != ToolBarModel::horizontalSymmetry ){ horizontalSymmetryButton->setChecked( false );}
-
-    if ( activeTool != ToolBarModel::verticalSymmetry ){ verticalSymmetryButton->setChecked( false );}
+void ToolBarForm::deactivateBrushAndEraseButtons(ToolBarModel::Tool activeTool) {
+    if (activeTool == ToolBarModel::brush) {
+        ui->brushToolButton->setStyleSheet("background-color: lightblue; color: black;");
+        ui->eraseToolButton->setStyleSheet("background-color: red; color: black;");
+    } else if (activeTool == ToolBarModel::erase) {
+        ui->eraseToolButton->setStyleSheet("background-color: lightblue; color: black;");
+        ui->brushToolButton->setStyleSheet("background-color: red; color: black;");
+    }
 }
 
-
-void ToolBarForm::onBrushToolButtonToggled( )
-{
-    emit buttonPressed( ToolBarModel::brush, true );
-    deactivateOtherButtons(ToolBarModel::brush);
-    ui->brushToolButton->setStyleSheet("background-color: lightblue; color: black;");
-    ui->brushToolButton->setDisabled(true);
-    ui->eraseToolButton->setEnabled(true);
+void ToolBarForm::deactivateSymmetryAndOnionButtons(ToolBarModel::Tool activeTool) {
+    if (activeTool == ToolBarModel::horizontalSymmetry) {
+        ui->horizontalSymmetryToolButton->setStyleSheet("background-color: lightblue; color: black;");
+        ui->verticalSymmetryToolButton->setStyleSheet("background-color: red; color: black;");
+        ui->onionSkinButtonTool->setStyleSheet("background-color: red; color: black;");
+    } else if (activeTool == ToolBarModel::verticalSymmetry) {
+        ui->verticalSymmetryToolButton->setStyleSheet("background-color: lightblue; color: black;");
+        ui->horizontalSymmetryToolButton->setStyleSheet("background-color: red; color: black;");
+        ui->onionSkinButtonTool->setStyleSheet("background-color: red; color: black;");
+    } else if (activeTool == ToolBarModel::onionSkin) {
+        ui->onionSkinButtonTool->setStyleSheet("background-color: lightblue; color: black;");
+        ui->horizontalSymmetryToolButton->setStyleSheet("background-color: red; color: black;");
+        ui->verticalSymmetryToolButton->setStyleSheet("background-color: red; color: black;");
+    }
 }
 
-void ToolBarForm::onEraseToolButtonToggled( )
-{
-    emit buttonPressed( ToolBarModel::erase, true );
-    deactivateOtherButtons(ToolBarModel::erase);
-    ui->eraseToolButton->setStyleSheet("background-color: lightblue; color: black;");
-    ui->brushToolButton->setEnabled(true);
-    ui->eraseToolButton->setDisabled(true);
+void ToolBarForm::onBrushToolButtonToggled() {
+    emit buttonPressed(ToolBarModel::brush, true);
+    deactivateBrushAndEraseButtons(ToolBarModel::brush);
 }
 
-void ToolBarForm::onOnionSkinButtonToggled( )
-{
-    emit buttonPressed( ToolBarModel::onionSkin, true );
-    deactivateOtherButtons(ToolBarModel::onionSkin);
-    ui->onionSkinButtonTool->setStyleSheet("background-color: lightblue; color: black;");
+void ToolBarForm::onEraseToolButtonToggled() {
+    emit buttonPressed(ToolBarModel::erase, true);
+    deactivateBrushAndEraseButtons(ToolBarModel::erase);
 }
 
-void ToolBarForm::onHorizontalSymmetryButtonToggled( )
-{
-    emit buttonPressed( ToolBarModel::horizontalSymmetry, true );
-    deactivateOtherButtons(ToolBarModel::horizontalSymmetry);
-    ui->horizontalSymmetryToolButton->setStyleSheet("background-color: lightblue; color: black;");
+void ToolBarForm::onOnionSkinButtonToggled() {
+    emit buttonPressed(ToolBarModel::onionSkin, true);
+    deactivateSymmetryAndOnionButtons(ToolBarModel::onionSkin);
 }
 
-void ToolBarForm::onVerticalSymmetryButtonToggled( )
-{
-    emit buttonPressed( ToolBarModel::verticalSymmetry, true );
-    deactivateOtherButtons(ToolBarModel::verticalSymmetry);
-    ui->verticalSymmetryToolButton->setStyleSheet("background-color: lightblue; color: black;");
+void ToolBarForm::onHorizontalSymmetryButtonToggled() {
+    emit buttonPressed(ToolBarModel::horizontalSymmetry, true);
+    deactivateSymmetryAndOnionButtons(ToolBarModel::horizontalSymmetry);
+}
+
+void ToolBarForm::onVerticalSymmetryButtonToggled() {
+    emit buttonPressed(ToolBarModel::verticalSymmetry, true);
+    deactivateSymmetryAndOnionButtons(ToolBarModel::verticalSymmetry);
 }
