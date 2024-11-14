@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include <QPushButton>
+#include <QString>
 #include "ToolbarModel.h"
 #include "togglebutton.h"
 
@@ -13,6 +14,8 @@ class ToolBarForm;
 class ToolBarForm : public QWidget
 {
     Q_OBJECT
+    QString selectedStyle = "QPushButton {border: 3px solid blue}";
+    QString deselectedStyle = "QPushButton {border: 0px }";
 
 public:
 

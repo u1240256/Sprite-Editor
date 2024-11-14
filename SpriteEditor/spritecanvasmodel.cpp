@@ -16,7 +16,7 @@ SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
     mirrorInputsHorizontally = false;
     mirrorInputsVertically = false;
     onionSkinIsActive = false;
-    activeColor = QColor(0, 0, 0, 0);
+    activeColor = QColor(0, 0, 0, 255);
     spriteDimensions = 0;
     canvasDimensions = 0;
 }

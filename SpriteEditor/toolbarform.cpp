@@ -30,7 +30,7 @@ ToolBarForm::ToolBarForm(ToolBarModel* toolBarModel , QWidget *parent)
 
     ui->setupUi(this);
 
-    ui->brushToolButton->setStyleSheet("background-color: lightblue; color: black;");
+    ui->brushToolButton->setStyleSheet( selectedStyle );
 
     connect(this, &ToolBarForm::buttonPressed, toolModel, &ToolBarModel::buttonPressed);
 
@@ -53,27 +53,38 @@ ToolBarForm::~ToolBarForm()
 
 void ToolBarForm::deactivateBrushAndEraseButtons(ToolBarModel::Tool activeTool) {
     if (activeTool == ToolBarModel::brush) {
-        ui->brushToolButton->setStyleSheet("background-color: lightblue; color: black;");
-        ui->eraseToolButton->setStyleSheet("background-color: red; color: black;");
+        ui->brushToolButton->setStyleSheet( selectedStyle );
+        ui->eraseToolButton->setStyleSheet( deselectedStyle );
     } else if (activeTool == ToolBarModel::erase) {
-        ui->eraseToolButton->setStyleSheet("background-color: lightblue; color: black;");
-        ui->brushToolButton->setStyleSheet("background-color: red; color: black;");
+        ui->eraseToolButton->setStyleSheet( selectedStyle );
+        ui->brushToolButton->setStyleSheet( deselectedStyle );
     }
 }
 
 void ToolBarForm::deactivateSymmetryAndOnionButtons(ToolBarModel::Tool activeTool) {
     if (activeTool == ToolBarModel::horizontalSymmetry) {
-        ui->horizontalSymmetryToolButton->setStyleSheet("background-color: lightblue; color: black;");
-        ui->verticalSymmetryToolButton->setStyleSheet("background-color: red; color: black;");
-        ui->onionSkinButtonTool->setStyleSheet("background-color: red; color: black;");
+        if ( ui->horizontalSymmetryToolButton->styleSheet() == selectedStyle ) {
+            ui->horizontalSymmetryToolButton->setStyleSheet( deselectedStyle );
+        }
+        else {
+            ui->horizontalSymmetryToolButton->setStyleSheet( selectedStyle );
+        }
+
     } else if (activeTool == ToolBarModel::verticalSymmetry) {
-        ui->verticalSymmetryToolButton->setStyleSheet("background-color: lightblue; color: black;");
-        ui->horizontalSymmetryToolButton->setStyleSheet("background-color: red; color: black;");
-        ui->onionSkinButtonTool->setStyleSheet("background-color: red; color: black;");
+        if ( ui->verticalSymmetryToolButton->styleSheet() == selectedStyle ) {
+            ui->verticalSymmetryToolButton->setStyleSheet( deselectedStyle );
+        }
+        else {
+            ui->verticalSymmetryToolButton->setStyleSheet( selectedStyle );
+        }
     } else if (activeTool == ToolBarModel::onionSkin) {
-        ui->onionSkinButtonTool->setStyleSheet("background-color: lightblue; color: black;");
-        ui->horizontalSymmetryToolButton->setStyleSheet("background-color: red; color: black;");
-        ui->verticalSymmetryToolButton->setStyleSheet("background-color: red; color: black;");
+        if ( ui->onionSkinButtonTool->styleSheet() == selectedStyle ) {
+            ui->onionSkinButtonTool->setStyleSheet( deselectedStyle );
+        }
+        else {
+            ui->onionSkinButtonTool->setStyleSheet( selectedStyle );
+        }
+
     }
 }
 

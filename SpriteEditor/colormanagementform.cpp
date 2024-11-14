@@ -48,7 +48,6 @@ void ColorManagementForm::updateColor(){
     alpha = alpha*25.5;
     QColor color(red, green, blue, alpha);
     activeColor = color;
-    qDebug() << red << " " << green<< " "<< blue<< " " << alpha;
     emit colorUpdated(color);
 
     QString colorStyle = QString("background-color: rgba(%1, %2, %3, %4);")

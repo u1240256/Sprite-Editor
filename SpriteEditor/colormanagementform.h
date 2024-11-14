@@ -29,7 +29,7 @@ private slots:
 
 private:
     Ui::ColorManagementForm *ui;
-    QColor activeColor;
+    QColor activeColor = QColor( 0, 0, 0, 255 );
     std::vector<QColor> colorHistory;
     std::array<QPushButton*, 5> colorButtons;
 };

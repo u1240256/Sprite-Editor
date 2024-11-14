@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>197</width>
+    <width>78</width>
     <height>752</height>
    </rect>
   </property>
@@ -14,94 +14,123 @@
    <string>Form</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QWidget {background-color: rgb(255, 0, 0)}</string>
+   <string notr="true"/>
   </property>
   <layout class="QHBoxLayout" name="horizontalLayout">
    <item>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_2">
-       <item>
-        <widget class="QToolButton" name="brushToolButton">
-         <property name="styleSheet">
-          <string notr="true">font: 15pt &quot;Segoe UI&quot;;</string>
-         </property>
-         <property name="text">
-          <string>Brush</string>
-         </property>
-         <property name="iconSize">
-          <size>
-           <width>18</width>
-           <height>18</height>
-          </size>
-         </property>
-        </widget>
-       </item>
-      </layout>
+      <widget class="QPushButton" name="brushToolButton">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {border: 0px}</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="toolbar_icons.qrc">
+         <normaloff>:/icons/brush_button.png</normaloff>:/icons/brush_button.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>50</width>
+         <height>50</height>
+        </size>
+       </property>
+      </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_3">
-       <item>
-        <widget class="QToolButton" name="eraseToolButton">
-         <property name="styleSheet">
-          <string notr="true">font: 15pt &quot;Segoe UI&quot;;</string>
-         </property>
-         <property name="text">
-          <string>Erase</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
+      <widget class="QPushButton" name="eraseToolButton">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {border: 0px}</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="toolbar_icons.qrc">
+         <normaloff>:/icons/erase_button..png</normaloff>:/icons/erase_button..png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>50</width>
+         <height>50</height>
+        </size>
+       </property>
+      </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_4">
-       <item>
-        <widget class="QToolButton" name="horizontalSymmetryToolButton">
-         <property name="styleSheet">
-          <string notr="true">font: 12pt &quot;Segoe UI&quot;;</string>
-         </property>
-         <property name="text">
-          <string>Horizontal 
-Symmetry</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
+      <widget class="QPushButton" name="horizontalSymmetryToolButton">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {border: 0px}</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="toolbar_icons.qrc">
+         <normaloff>:/icons/vertical_symm_button.png</normaloff>:/icons/vertical_symm_button.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>50</width>
+         <height>50</height>
+        </size>
+       </property>
+      </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_5">
-       <item>
-        <widget class="QToolButton" name="verticalSymmetryToolButton">
-         <property name="styleSheet">
-          <string notr="true">font: 12pt &quot;Segoe UI&quot;;</string>
-         </property>
-         <property name="text">
-          <string>Vertical
- Symmetry</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
+      <widget class="QPushButton" name="verticalSymmetryToolButton">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {border: 0px}</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="toolbar_icons.qrc">
+         <normaloff>:/icons/horizontal_symm_button.png</normaloff>:/icons/horizontal_symm_button.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>50</width>
+         <height>50</height>
+        </size>
+       </property>
+      </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_6">
-       <item>
-        <widget class="QToolButton" name="onionSkinButtonTool">
-         <property name="styleSheet">
-          <string notr="true">font: 13pt &quot;Segoe UI&quot;;</string>
-         </property>
-         <property name="text">
-          <string>Onion 
-Skin</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
+      <widget class="QPushButton" name="onionSkinButtonTool">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {border: 0px}</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="toolbar_icons.qrc">
+         <normaloff>:/icons/onion_skin.png</normaloff>:/icons/onion_skin.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>50</width>
+         <height>50</height>
+        </size>
+       </property>
+      </widget>
      </item>
     </layout>
    </item>
   </layout>
  </widget>
- <resources/>
+ <resources>
+  <include location="toolbar_icons.qrc"/>
+ </resources>
  <connections/>
 </ui>
