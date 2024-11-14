@@ -11,7 +11,7 @@
 #include "spriteeditormodelconnections.h"
 #include "animationpreviewmodel.h"
 #include "colormanagementmodel.h"
-#include "toolbarmodel.h"
+#include "ToolbarModel.h"
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
 #include "mainwindow.h"
@@ -68,7 +68,7 @@ void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frame
     QObject::connect(frameManager,
                      &FrameManager::requestSaveAs,
                      mainWindow,
-                     &MainWindow::on_actionSave_As_triggered);
+                     &MainWindow::onActionSaveAsTriggered);
 
     QObject::connect( mainWindow,
                      &MainWindow::loadFile,

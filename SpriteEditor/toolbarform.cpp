@@ -7,7 +7,7 @@
  * End Date: 11/13/2024
  * Reviewed by: Nate Fierro
  */
-#include "toolbarform.h"
+#include "ToolBarForm.h"
 #include "ui_toolbarform.h"
 
 ToolBarForm::ToolBarForm(ToolBarModel* toolBarModel , QWidget *parent)
