@@ -2,10 +2,10 @@
  * CS 3505
  * spritecanvasmodel.cpp
  * Authors:
- * Bingying Wang, Eden Parish, Ethan Nguyen,
- * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Bingying Wang, Nate Fierro
  * Start Date: 11/5/24
  * End Date: 11/13/24
+ * Reviewed by: Eden Parish
  */
 #include "spritecanvasmodel.h"
 #include <QDebug>
@@ -16,14 +16,14 @@ SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
     mirrorInputsHorizontally = false;
     mirrorInputsVertically = false;
     onionSkinIsActive = false;
-    activeColor = QColor(0, 0, 0, 255);
+    activeColor = QColor( 0, 0, 0, 255 );
     spriteDimensions = 0;
     canvasDimensions = 0;
 }
 
 void SpriteCanvasModel::setActiveFrame( QImage newActiveFrame ){
     if( newActiveFrame.isNull() ){
-        qWarning("Null Active Frame Sent To Canvas!");
+        qWarning( "Null Active Frame Sent To Canvas!" );
         return;
     }
 
@@ -34,7 +34,7 @@ void SpriteCanvasModel::setActiveFrame( QImage newActiveFrame ){
 
 void SpriteCanvasModel::setOnionSkinFrame( QImage onionSkinFrame ){
     if( onionSkinFrame.isNull() ){
-        qWarning("Null Onion Skin Frame Sent To Canvas!");
+        qWarning( "Null Onion Skin Frame Sent To Canvas!" );
         return;
     }
 

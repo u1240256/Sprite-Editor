@@ -2,14 +2,14 @@
  * CS 3505
  * animationpreviewmodel.cpp
  * Authors:
- * Bingying Wang, Eden Parish, Ethan Nguyen,
- * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Bingying Wang, Nate Fierro
  * Start Date: 11/05/2024
  * End Date: 11/13/2024
  * This is the source file for AnimationPreviewModel class.
  * The AnimationPreviewModel class provides the main logic of
  * animaiton preview. Including frame playing preview, animation control,
  * and accomplish the communication with the FrameManager.
+ * Reviewed by: Isaac Koizumi
  */
 
 #include "animationpreviewmodel.h"

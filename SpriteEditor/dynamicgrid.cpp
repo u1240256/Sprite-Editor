@@ -2,10 +2,10 @@
  * CS 3505
  * dynamicgrid.cpp
  * Authors:
- * Bingying Wang, Eden Parish, Ethan Nguyen,
- * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Nate Fierro
  * Start Date: 11/5/24
  * End Date: 11/13/24
+ * Reviewed by: Eden Parish
  */
 #include "dynamicgrid.h"
 #include <QPixmap>

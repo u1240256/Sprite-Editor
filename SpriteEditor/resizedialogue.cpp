@@ -2,10 +2,10 @@
  * CS 3505
  * framemanager.h
  * Authors:
- * Bingying Wang, Eden Parish, Ethan Nguyen,
- * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Eden Parish, Isaac Koizumi
  * Start Date: 11/11/24
  * End Date: 11/12/24
+ * Reviewed by: Munkh-Orgil Purevdorj
  */
 #include "resizedialogue.h"
 #include "ui_resizedialogue.h"

@@ -18,7 +18,7 @@
 #include "colormanagementmodel.h"
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
-#include "ui_toolbarform.h"
+#include "toolbarform.h"
 #include "toolbarmodel.h"
 
 #include "resizedialogue.h"
@@ -37,7 +37,7 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    MainWindow( ToolBarModel* toolBarModel, Ui::ToolBarForm* toolBarForm,
+    MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
                SpriteCanvasModel* spriteCanvasModel, SpriteCanvasForm* spriteCanvasForm,
                FrameManager* frameManager, TimelineForm* timelineForm,
                ColorManagementModel* colorManagementModel, ColorManagementForm* colorManagementForm,

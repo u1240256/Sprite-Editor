@@ -6,6 +6,7 @@
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/5/24
  * End Date: 11/13/24
+ * Reviewed by: Nate Fierro
  */
 #include "spriteeditormodelconnections.h"
 #include "animationpreviewmodel.h"
