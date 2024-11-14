@@ -2,9 +2,9 @@
  * CS 3505
  * colormanagementmodel.cpp
  * Authors:
- * Ethan Nguyen, Munkh-Orgil Purevdorj
+ * Ethan Nguyen, Munkh-Orgil Purevdorj, Nate Fierro
  * Start Date: 11/05/2024
- * End Date: 11/13/2024
+ * End Date: 11/14/2024
  * Reviewed by: Bingying Wang
  */
 #include "colormanagementmodel.h"

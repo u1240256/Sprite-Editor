@@ -5,7 +5,7 @@
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/5/24
- * End Date: 11/14/24
+ * End Date: 11/13/24
  * This is the header file for the toggle button class which handles user interactions with tool bar buttons
  * and accurately updates values and sends approrpriate signals.
  */

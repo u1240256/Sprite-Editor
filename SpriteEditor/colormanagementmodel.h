@@ -2,10 +2,10 @@
  * CS 3505
  * colormanagmentmodel.h
  * Authors:
- * Ethan Nguyen, Munkh-Orgil Purevdorj
+ * Ethan Nguyen, Munkh-Orgil Purevdorj, Nate Fierro
  * Reviewed by: Bingying Wang
  * Start Date: 11/5/24
- * End Date: 11/12/24
+ * End Date: 11/14/24
  * This is the header file for the color management model which provides the implementation of the color management, sends the
  * scaled values from the sliders to the canvas (dependent on brush/erase) and updates the preview to match the current
  * scaled values of the ARGB sliders.

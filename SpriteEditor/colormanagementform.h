@@ -2,10 +2,10 @@
  * CS 3505
  * colormanagmentform.h
  * Authors:
- * Ethan Nguyen, Munkh-Orgil Purevdorj
+ * Ethan Nguyen, Munkh-Orgil Purevdorj, Nate Fierro
  * Reviewed by: Bingying Wang
  * Start Date: 11/5/24
- * End Date: 11/12/24
+ * End Date: 11/14/24
  * This header file defines the ColorManagementForm class, which manages color
  * settings and interactions for the sprite editor. The form enables users to
  * adjust ARGB (Alpha, Red, Green, Blue) values using sliders and applies
