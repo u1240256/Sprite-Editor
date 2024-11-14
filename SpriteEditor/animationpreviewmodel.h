@@ -1,15 +1,15 @@
 /* Assignment 8: Sprite Editor
  * CS 3505
- * animationpreviewmodel.h
+ * animationpreviewform.h
  * Authors:
- * Bingying Wang, Eden Parish, Ethan Nguyen,
- * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Bingying Wang, Nate Fierro
  * Start Date: 11/05/2024
  * End Date: 11/13/2024
- * This is the header file for AnimationPreviewModel class.
- * The AnimationPreviewModel class provides the main logic of
- * animaiton preview. Including frame playing preview, animation control,
- * and accomplish the communication with the FrameManager.
+ * This is the header file for AnimationPreviewForm class.
+ * The AnimationPreviewForm class provides the user interface for the animation preview,
+ * which allows users to control playback and preview frames.
+ *
+ * Reviewd by: Isaac Koizumi
  */
 
 #ifndef ANIMATIONPREVIEWMODEL_H

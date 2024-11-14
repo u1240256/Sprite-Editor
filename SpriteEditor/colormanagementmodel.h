@@ -1,3 +1,14 @@
+/* Assignment 8: Sprite Editor
+ * CS 3505
+ * animationpreviewform.h
+ * Authors:
+ * Ethan Nguyen, Munkh-Orgil Purevdorj
+ * Start Date: 11/05/2024
+ * End Date: 11/13/2024
+ *
+ * Reviewd by: Bingying Wang
+ */
+
 #ifndef COLORMANAGEMENTMODEL_H
 #define COLORMANAGEMENTMODEL_H
 

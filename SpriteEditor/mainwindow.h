@@ -6,6 +6,8 @@
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/5/24
  * End Date: 11/12/24
+ *
+ * Reviewed by: Munkh-Orgil Purevdorj
  */
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
@@ -14,12 +16,11 @@
 #include "colormanagementform.h"
 #include "timelineform.h"
 #include "spritecanvasform.h"
-#include "toolbarform.h"
-
 #include "animationpreviewmodel.h"
 #include "colormanagementmodel.h"
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
+#include "ui_toolbarform.h"
 #include "toolbarmodel.h"
 
 #include "resizedialogue.h"
@@ -38,7 +39,7 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
+    MainWindow( ToolBarModel* toolBarModel, Ui::ToolBarForm* toolBarForm,
                SpriteCanvasModel* spriteCanvasModel, SpriteCanvasForm* spriteCanvasForm,
                FrameManager* frameManager, TimelineForm* timelineForm,
                ColorManagementModel* colorManagementModel, ColorManagementForm* colorManagementForm,
@@ -72,7 +73,7 @@ private:
     Ui::MainWindow *ui;
 
     ToolBarModel* toolBarModel;
-    ToolBarForm* toolBarForm;
+    Ui::ToolBarForm* toolBarForm;
     SpriteCanvasModel* spriteCanvasModel;
     SpriteCanvasForm* spriteCanvasForm;
     FrameManager* frameManager;

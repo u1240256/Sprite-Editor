@@ -65,7 +65,7 @@ void ColorManagementForm::setColorHistory( ){
     colorHistory.push_back(activeColor);
 
     // Update the UI buttons with the saved colors
-    for (int i = 0; i < colorHistory.size(); ++i) {
+    for (unsigned int i = 0; i < colorHistory.size(); ++i) {
         QString colorStyle = QString("background-color: rgba(%1, %2, %3, %4);")
         .arg(colorHistory[i].red())
             .arg(colorHistory[i].green())
@@ -75,7 +75,7 @@ void ColorManagementForm::setColorHistory( ){
     }
 }
 
-void ColorManagementForm::loadColorFromHistory(int index) {
+void ColorManagementForm::loadColorFromHistory(unsigned int index) {
     if (index < colorHistory.size()) {
         QColor color = colorHistory[index];
         ui->RedSlider->setValue(color.red());
