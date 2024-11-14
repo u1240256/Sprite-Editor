@@ -25,13 +25,23 @@ public:
     void addSibling( ToggleButton* newSibling );
 
 signals:
+    ///
+    /// \brief stateChanged - signal to other models that this button was clicked.
+    /// \param isActive - whether the button is currently active.
+    ///
     void stateChanged( bool isActive );
     void toggledOn();
 
 public slots:
+    ///
+    /// \brief toggle - toggles button on
+    ///
     void toggle();
 
 private slots:
+    ///
+    /// \brief toggleOff - toggles button off
+    ///
     void toggleOff();
 
 private:
