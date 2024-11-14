@@ -26,7 +26,7 @@ ToolBarForm::ToolBarForm( SpriteCanvasModel* spriteCanvasModel, ColorManagementM
     connect( ui->verticalSymmetryToolButton,
             &ToggleButton::stateChanged,
             spriteCanvasModel,
-            &SpriteCanvasModel::setHorizontalSymmetry );
+            &SpriteCanvasModel::setVerticalSymmetry );
     connect( ui->onionSkinButtonTool,
             &ToggleButton::stateChanged,
             spriteCanvasModel,
@@ -35,10 +35,6 @@ ToolBarForm::ToolBarForm( SpriteCanvasModel* spriteCanvasModel, ColorManagementM
              &ToggleButton::toggledOn,
              colorManagementModel,
              &ColorManagementModel::sendCurrentColor);
-    connect( ui->brushToolButton,
-            &ToggleButton::toggledOn,
-            colorManagementModel,
-            &ColorManagementModel::sendCurrentColor);
     connect( ui->eraseToolButton,
             &ToggleButton::toggledOn,
             this,
