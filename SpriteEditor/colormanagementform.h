@@ -87,9 +87,9 @@ private:
     std::vector< QColor > colorHistory;
 
     ///
-    /// \brief Array of 5 QPushButton pointers representing color history buttons.
+    /// \brief Array of 99 QPushButton pointers representing color history buttons.
     ///
-    std::array< QPushButton*, 5 > colorButtons;
+    std::array< QPushButton*, 99 > colorButtons;
 };
 
 #endif // COLORMANAGEMENTFORM_H

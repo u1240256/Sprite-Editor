@@ -28,18 +28,15 @@ ColorManagementForm::ColorManagementForm(ColorManagementModel* colorModel ,QWidg
 
     connect(ui->SaveButton, &QPushButton::clicked, this, &ColorManagementForm::setColorHistory);
 
+    for ( int i = 0; i < 99; i++ ) {
+        colorButtons[i] = new QPushButton( ui->scrollAreaWidgetContents );
+        colorButtons[i]->move(0, i*20);
+        colorButtons[i]->setMinimumWidth(125);
+    }
+    ui->scrollAreaWidgetContents->setMinimumHeight(99*20 + 5);
 
-    colorButtons[0] = ui->ColorButton1;
 
-    colorButtons[1] = ui->ColorButton2;
-
-    colorButtons[2] = ui->ColorButton3;
-
-    colorButtons[3] = ui->ColorButton4;
-
-    colorButtons[4] = ui->ColorButton5;
-
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < 99; ++i) {
         connect(colorButtons[i], &QPushButton::clicked, [this, i]() { loadColorFromHistory(i); });
     }
 }
@@ -70,7 +67,7 @@ void ColorManagementForm::updateColor(){
 }
 
 void ColorManagementForm::setColorHistory( ){
-    if (colorHistory.size() == 5) {
+    if (colorHistory.size() == 99) {
         colorHistory.erase(colorHistory.begin());  // Remove the oldest color if we have 5
     }
     colorHistory.push_back(activeColor);
