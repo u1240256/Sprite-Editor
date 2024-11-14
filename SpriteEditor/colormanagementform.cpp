@@ -18,6 +18,7 @@ ColorManagementForm::ColorManagementForm( ColorManagementModel* colorModel, QWid
     colorButtonLayout.setDirection( QBoxLayout::Direction::BottomToTop );
     ui->scrollAreaWidgetContents->setLayout( &colorButtonLayout );
 
+    // Connect sliders and color model
     connect( ui->redSlider,
              &QSlider::valueChanged,
              colorModel,
@@ -35,6 +36,7 @@ ColorManagementForm::ColorManagementForm( ColorManagementModel* colorModel, QWid
              colorModel,
              &ColorManagementModel::updateCurrentAlphaValue );
 
+    // Connections for color history and displaying active color
     connect( this,
              &ColorManagementForm::colorButtonSelected,
              colorModel,
@@ -47,11 +49,46 @@ ColorManagementForm::ColorManagementForm( ColorManagementModel* colorModel, QWid
              &ColorManagementModel::colorAddedToHistory,
              this,
              &ColorManagementForm::addColorButton );
-
     connect( colorModel,
              &ColorManagementModel::sendActiveColor,
              this,
              &ColorManagementForm::displayColor );
+
+    // Connect sliders to spin boxes
+    connect( ui->redSlider,
+            &QSlider::valueChanged,
+            ui->redSpinBox,
+            &QSpinBox::setValue );
+    connect( ui->greenSlider,
+            &QSlider::valueChanged,
+            ui->greenSpinBox,
+            &QSpinBox::setValue );
+    connect( ui->blueSlider,
+            &QSlider::valueChanged,
+            ui->blueSpinBox,
+            &QSpinBox::setValue );
+    connect( ui->alphaSlider,
+            &QSlider::valueChanged,
+            ui->alphaSpinBox,
+            &QSpinBox::setValue );
+
+    // Connect spin boxes to sliders
+    connect( ui->redSpinBox,
+             &QSpinBox::valueChanged,
+             ui->redSlider,
+             &QSlider::valueChanged);
+    connect( ui->greenSpinBox,
+            &QSpinBox::valueChanged,
+            ui->greenSlider,
+            &QSlider::valueChanged);
+    connect( ui->blueSpinBox,
+            &QSpinBox::valueChanged,
+            ui->blueSlider,
+            &QSlider::valueChanged);
+    connect( ui->alphaSpinBox,
+            &QSpinBox::valueChanged,
+            ui->alphaSlider,
+            &QSlider::valueChanged);
 }
 
 ColorManagementForm::~ColorManagementForm()
