@@ -21,6 +21,9 @@
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
       <widget class="ToggleButton" name="brushToolButton">
+       <property name="enabled">
+        <bool>false</bool>
+       </property>
        <property name="sizePolicy">
         <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
          <horstretch>0</horstretch>
