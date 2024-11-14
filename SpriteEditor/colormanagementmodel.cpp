@@ -14,14 +14,10 @@ ColorManagementModel::ColorManagementModel(QObject *parent)
 {
 
 <<<<<<< HEAD
-<<<<<<< HEAD
     activeColor = QColor( 0 , 0 , 0 , 255);
 =======
     activeColor = QColor( 0 , 0 , 0 , 255 );
 >>>>>>> proposedChangesByNate
-=======
-    activeColor = QColor( 0 , 0 , 0 , 0);
->>>>>>> parent of 01e1755 (Color model starts with correct initial color now)
 
 }
 
