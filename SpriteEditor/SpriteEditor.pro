@@ -24,8 +24,7 @@ SOURCES += \
     spriteeditormodelconnections.cpp \
     timelineform.cpp \
     togglebutton.cpp \
-    toolbarform.cpp \
-    toolbarmodel.cpp
+    toolbarform.cpp
 
 HEADERS += \
     animationpreviewform.h \
@@ -42,8 +41,7 @@ HEADERS += \
     spriteeditormodelconnections.h \
     timelineform.h \
     togglebutton.h \
-    toolbarform.h \
-    toolbarmodel.h
+    toolbarform.h
 
 FORMS += \
     animationpreviewform.ui \
