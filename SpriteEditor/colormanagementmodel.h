@@ -30,16 +30,67 @@ public:
     explicit ColorManagementModel( QObject *parent = nullptr );
 
 signals:
+    ///
+    /// \brief sendActiveColor - Sends the active
+    ///        color to connected widgets. This is
+    ///        sent when the active color changes
+    ///        or when the getActiveColor slot is called.
+    ///
     void sendActiveColor( QColor activeColor );
+
+    ///
+    /// \brief colorAddedToHistory - Notifies connected
+    ///        widgets that a new color has been added to
+    ///        the color history.
+    ///
     void colorAddedToHistory( QColor color );
 
 public slots:
+
+    ///
+    /// \brief updateCurrentRedValue - Updates the value of the
+    ///        red channel on the active color.
+    /// \param newRedValue - The new value of the red channel.
+    ///
     void updateCurrentRedValue( int newRedValue );
+
+    ///
+    /// \brief updateCurrentBlueValue - Updates the value of the
+    ///        blue channel on the active color.
+    /// \param newBlueValue - The new value of the blue channel.
+    ///
     void updateCurrentBlueValue( int newBlueValue );
+
+    ///
+    /// \brief updateCurrentGreenValue - Updates the value of the
+    ///        green channel on the active color.
+    /// \param newGreenValue - The new value of the green channel.
+    ///
     void updateCurrentGreenValue( int newGreenValue );
+
+    ///
+    /// \brief updateCurrentAlphaValue - Updates the value of the
+    ///        alpha channel on the active color.
+    /// \param newAlphaValue - The new value of the alpha channel.
+    ///
     void updateCurrentAlphaValue( int newAlphaValue );
+
+    ///
+    /// \brief saveActiveColorToHistory - Saves the active color
+    ///        to the color history.
+    ///
     void saveActiveColorToHistory();
+
+    ///
+    /// \brief selectColorFromHistory - Sets the active color to a color
+    ///        from the color history.
+    /// \param colorIndex - The position of the color in the color history.
+    ///
     void selectColorFromHistory( int colorIndex );
+
+    ///
+    /// \brief getActiveColor - Sends the active color to connected widgets.
+    ///
     void getActiveColor();
 
 private:
