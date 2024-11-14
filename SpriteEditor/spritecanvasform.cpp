@@ -47,11 +47,11 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
     updateTransparencyGrid();
 }
 
-void SpriteCanvasForm::mousePressEvent( QMouseEvent *event ){
+void SpriteCanvasForm::mousePressEvent( QMouseEvent* event ){
     processMouseEvent( event );
 }
 
-void SpriteCanvasForm::mouseMoveEvent( QMouseEvent *event ){
+void SpriteCanvasForm::mouseMoveEvent( QMouseEvent* event ){
     qreal xPosition = event->position().x();
     qreal yPosition = event->position().y();
 

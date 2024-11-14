@@ -7,7 +7,7 @@
  * End Date: 11/13/2024
  * Reviewed by: Nate Fierro
  */
-#include "ToolBarForm.h"
+#include "toolbarform.h"
 #include "ui_toolbarform.h"
 
 ToolBarForm::ToolBarForm( SpriteCanvasModel* spriteCanvasModel, ColorManagementModel* colorManagementModel, QWidget *parent)
@@ -34,7 +34,7 @@ ToolBarForm::ToolBarForm( SpriteCanvasModel* spriteCanvasModel, ColorManagementM
     connect( ui->brushToolButton,
              &ToggleButton::toggledOn,
              colorManagementModel,
-             &ColorManagementModel::sendCurrentColor);
+             &ColorManagementModel::sendCurrentColor );
     connect( ui->eraseToolButton,
             &ToggleButton::toggledOn,
             this,

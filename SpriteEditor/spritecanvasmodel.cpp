@@ -11,7 +11,7 @@
 #include <QDebug>
 
 SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
-    : QObject{parent}
+    : QObject{ parent }
 {
     mirrorInputsHorizontally = false;
     mirrorInputsVertically = false;
@@ -62,10 +62,6 @@ void SpriteCanvasModel::inputReceived( qreal xPositionOnCanvas, qreal yPositionO
 
     if( mirrorInputsHorizontally || mirrorInputsVertically ){
         sendMirroredInput( xPositionOnSprite, yPositionOnSprite );
-    }
-
-    if( activeColor.alpha() != 0 ){
-        emit addColorToHistory( activeColor );
     }
 }
 

@@ -26,6 +26,12 @@ class ToolBarForm : public QWidget
     Q_OBJECT
 
 public:
+    ///
+    /// \brief ToolBarForm - Creates a new ToolBarForm object.
+    /// \param spriteCanvasModel - A sprite canvas model to associate with this toolbar form.
+    /// \param colorManagementModel - A color management model to associate with this toolbar form.
+    /// \param parent - A parent widget for this ToolBarForm.
+    ///
     explicit ToolBarForm( SpriteCanvasModel* spriteCanvasModel, ColorManagementModel* colorManagementModel, QWidget* parent = nullptr );
 
     ///

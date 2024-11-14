@@ -10,7 +10,7 @@
 #include "togglebutton.h"
 #include <QMouseEvent>
 
-ToggleButton::ToggleButton( QWidget *parent )
+ToggleButton::ToggleButton( QWidget* parent )
     : QPushButton( parent )
     , isActive( false )
     , hasSibling( false )
@@ -48,6 +48,7 @@ void ToggleButton::toggleOff(){
 
 void ToggleButton::addSibling( ToggleButton* newSibling ){
     hasSibling = true;
+
     connect( newSibling,
              &ToggleButton::toggledOn,
              this,

@@ -34,14 +34,13 @@ int main( int argc, char *argv[] )
     ColorManagementForm colorManagementForm( &colorManagementModel );
     SpriteCanvasForm spriteCanvasForm( &spriteCanvasModel );
     TimelineForm timelineForm( &frameManager );
-
     ToolBarForm toolBarForm( &spriteCanvasModel, &colorManagementModel );
 
-    MainWindow w(&toolBarForm,
-                 &spriteCanvasModel, &spriteCanvasForm,
-                 &frameManager, &timelineForm,
-                 &colorManagementModel, &colorManagementForm,
-                 &animationPreviewModel, &animationPreviewForm);
+    MainWindow w( &toolBarForm,
+                  &spriteCanvasModel, &spriteCanvasForm,
+                  &frameManager, &timelineForm,
+                  &colorManagementModel, &colorManagementForm,
+                  &animationPreviewModel, &animationPreviewForm );
     w.show();
     return a.exec();
 }

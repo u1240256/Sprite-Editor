@@ -15,11 +15,6 @@
 #include "framemanager.h"
 #include "mainwindow.h"
 
-///
-/// \brief connectSpriteCanvasAndFrameManager -
-/// \param spriteCanvasModel -
-/// \param frameManager -
-///
 void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager ) {
     QObject::connect( spriteCanvasModel,
                       &SpriteCanvasModel::setFramePixel,
@@ -43,10 +38,12 @@ void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* animationPre
                      &AnimationPreviewModel::getFrame,
                      frameManager,
                      &FrameManager::getFrame );
+
     QObject::connect( frameManager,
                      &FrameManager::sendFrame,
                      animationPreviewModel,
                      &AnimationPreviewModel::setCurrentFrame );
+
     QObject::connect( frameManager,
                      &FrameManager::sendFrameCount,
                      animationPreviewModel,
@@ -95,10 +92,6 @@ void connectColorAndSpriteCanvas( ColorManagementModel* colorModel , SpriteCanva
                       &ColorManagementModel::changedColor,
                       spriteCanvasModel,
                       &SpriteCanvasModel::setBrushColor );
-    QObject::connect( spriteCanvasModel,
-                      &SpriteCanvasModel::addColorToHistory,
-                      colorModel,
-                      &ColorManagementModel::addColorToHistory );
 }
 
 

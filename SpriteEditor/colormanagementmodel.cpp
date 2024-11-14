@@ -9,24 +9,18 @@
  */
 #include "colormanagementmodel.h"
 
-ColorManagementModel::ColorManagementModel(QObject *parent)
-    : QObject{parent}
+ColorManagementModel::ColorManagementModel( QObject* parent )
+    : QObject{ parent }
 {
-
     activeColor = QColor( 0 , 0 , 0 , 255 );
-
 }
 
-void ColorManagementModel::setColor(QColor color){
+void ColorManagementModel::setColor( QColor color ){
     activeColor = color;
-    emit changedColor(color);
+    emit changedColor( color );
 }
 
 void ColorManagementModel::sendCurrentColor(){
-    emit changedColor(activeColor);
-}
-
-void ColorManagementModel::addColorToHistory(QColor color){
-
+    emit changedColor( activeColor );
 }
 
