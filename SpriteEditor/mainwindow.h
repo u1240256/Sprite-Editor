@@ -19,7 +19,6 @@
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
 #include "toolbarform.h"
-#include "ToolbarModel.h"
 
 #include "resizedialogue.h"
 #include "saveasdialogue.h"
