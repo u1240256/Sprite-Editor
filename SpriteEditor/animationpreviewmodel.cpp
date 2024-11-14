@@ -53,7 +53,7 @@ void AnimationPreviewModel::startAnimation()
 {
     // Start the timer to begin animation playback.
     if ( framesPerSecond > 0 && !previewTimer.isActive() ) {
-        previewTimer.start(1000 / framesPerSecond);
+        previewTimer.start( 1000 / framesPerSecond );
     }
 }
 
@@ -69,11 +69,7 @@ void AnimationPreviewModel::stopAnimation()
 
 // Set the current frame image
 void AnimationPreviewModel::setCurrentFrame( QImage frame ){
-    if (frame.isNull()){
-
-        // Log a warning message
-        qWarning() << "Received a null image frame.";
-
+    if ( frame.isNull() ){
         return;
     }
 
@@ -94,7 +90,7 @@ void AnimationPreviewModel::setPreviewDimensions( int newPreviewDimensions ){
 
 // Get the next frame image
 void AnimationPreviewModel::getNextFrame(){
-    if (frameCount <= 0) {
+    if ( frameCount <= 0 ) {
         return;
     }
 
@@ -113,11 +109,11 @@ void AnimationPreviewModel::getNextFrameAndStopAnimation(){
 void AnimationPreviewModel::getPreviousFrameAndStopAnimation(){
     stopAnimation();
 
-    if (frameCount <= 0) {
+    if ( frameCount <= 0 ) {
         return;
     }
 
     // Update the current frame index
-    currentFrameIndex = (currentFrameIndex - 1 + frameCount) % frameCount;
+    currentFrameIndex = ( currentFrameIndex - 1 + frameCount ) % frameCount;
     emit getFrame( currentFrameIndex );
 }
