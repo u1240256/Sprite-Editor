@@ -13,26 +13,30 @@
 #include <QObject>
 #include <QPushButton>
 #include <QWidget>
-#include <toolbarmodel.h>
-
 
 class ToggleButton : public QPushButton
 {
     Q_OBJECT
 
 public:
-    explicit ToggleButton( QWidget *parent = nullptr );
-    void setAssignedTool(ToolBarModel::Tool tool);
+    explicit ToggleButton( QWidget* parent = nullptr );
+    void addSibling( ToggleButton* newSibling );
 
 signals:
-    void buttonPressed(ToolBarModel::Tool tool, bool toggled);
+    void stateChanged( bool isActive );
+    void toggledOn();
+
+public slots:
+    void toggle();
 
 private slots:
-    void isToggled(bool checked);
+    void toggleOff();
 
 private:
-    bool value;
-    ToolBarModel::Tool assignedTool;
+    bool isActive;
+    bool hasSibling;
+    QString activeStyle = "QPushButton {border: 3px solid blue}";
+    QString inactiveStyle = "QPushButton {border: 0px }";
 };
 
 #endif // TOGGLEBUTTON_H
