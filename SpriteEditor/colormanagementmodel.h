@@ -42,7 +42,16 @@ signals:
     void changedColor( QColor color );
 
 public slots:
+    ///
+    /// \brief setColor - Sets the active color
+    /// \param color - A color to set the active color to
+    ///
     void setColor( QColor color );
+
+    ///
+    /// \brief sendCurrentColor - Sends the active color
+    ///        to a connected sprite canvas model.
+    ///
     void sendCurrentColor();
 };
 
