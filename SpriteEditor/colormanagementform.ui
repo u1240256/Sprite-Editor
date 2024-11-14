@@ -53,19 +53,28 @@
        <number>0</number>
       </property>
       <item row="0" column="0">
-       <widget class="QLabel" name="RedLabel">
+       <widget class="QLabel" name="redLabel">
+        <property name="maximumSize">
+         <size>
+          <width>15</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
         <property name="styleSheet">
-         <string notr="true">color: rgb(0, 0, 0);
-font: 12pt &quot;Segoe UI&quot;;
-background: white;</string>
+         <string notr="true"/>
         </property>
         <property name="text">
-         <string>RED</string>
+         <string>R</string>
         </property>
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QSlider" name="RedSlider">
+       <widget class="QSlider" name="redSlider">
         <property name="maximum">
          <number>255</number>
         </property>
@@ -75,7 +84,13 @@ background: white;</string>
        </widget>
       </item>
       <item row="1" column="0">
-       <widget class="QLabel" name="GreenLabel">
+       <widget class="QLabel" name="greenLabel">
+        <property name="maximumSize">
+         <size>
+          <width>15</width>
+          <height>16777215</height>
+         </size>
+        </property>
         <property name="font">
          <font>
           <family>Segoe UI</family>
@@ -85,17 +100,15 @@ background: white;</string>
          </font>
         </property>
         <property name="styleSheet">
-         <string notr="true">color: rgb(0, 0, 0);
-font: 12pt &quot;Segoe UI&quot;;
-background: white;</string>
+         <string notr="true"/>
         </property>
         <property name="text">
-         <string>GREEN</string>
+         <string>G</string>
         </property>
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QSlider" name="GreenSlider">
+       <widget class="QSlider" name="greenSlider">
         <property name="maximum">
          <number>255</number>
         </property>
@@ -105,7 +118,13 @@ background: white;</string>
        </widget>
       </item>
       <item row="2" column="0">
-       <widget class="QLabel" name="BlueLabel">
+       <widget class="QLabel" name="blueLabel">
+        <property name="maximumSize">
+         <size>
+          <width>15</width>
+          <height>16777215</height>
+         </size>
+        </property>
         <property name="font">
          <font>
           <family>Segoe UI</family>
@@ -115,17 +134,15 @@ background: white;</string>
          </font>
         </property>
         <property name="styleSheet">
-         <string notr="true">color: rgb(0, 0, 0);
-font: 12pt &quot;Segoe UI&quot;;
-background: white;</string>
+         <string notr="true"/>
         </property>
         <property name="text">
-         <string>BLUE</string>
+         <string>B</string>
         </property>
        </widget>
       </item>
       <item row="2" column="1">
-       <widget class="QSlider" name="BlueSlider">
+       <widget class="QSlider" name="blueSlider">
         <property name="maximum">
          <number>255</number>
         </property>
@@ -135,21 +152,42 @@ background: white;</string>
        </widget>
       </item>
       <item row="3" column="0">
-       <widget class="QLabel" name="AlphaLabel">
+       <widget class="QLabel" name="alphaLabel">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>15</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>15</width>
+          <height>20</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>12</pointsize>
+         </font>
+        </property>
         <property name="styleSheet">
-         <string notr="true">color: rgb(0, 0, 0);
-font: 12pt &quot;Segoe UI&quot;;
-background: white;</string>
+         <string notr="true"/>
         </property>
         <property name="text">
-         <string>ALPHA</string>
+         <string>A</string>
         </property>
        </widget>
       </item>
       <item row="3" column="1">
-       <widget class="QSlider" name="AlphaSlider">
+       <widget class="QSlider" name="alphaSlider">
         <property name="maximum">
-         <number>10</number>
+         <number>255</number>
         </property>
         <property name="singleStep">
          <number>1</number>
@@ -158,7 +196,7 @@ background: white;</string>
          <number>10</number>
         </property>
         <property name="value">
-         <number>10</number>
+         <number>255</number>
         </property>
         <property name="orientation">
          <enum>Qt::Orientation::Horizontal</enum>
@@ -173,7 +211,7 @@ background: white;</string>
        <number>3</number>
       </property>
       <item>
-       <widget class="QFrame" name="CurrentColor">
+       <widget class="QFrame" name="currentColorFrame">
         <property name="styleSheet">
          <string notr="true">QFrame {background: black}</string>
         </property>
@@ -186,7 +224,7 @@ background: white;</string>
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="SaveButton">
+       <widget class="QPushButton" name="saveButton">
         <property name="text">
          <string>Save</string>
         </property>
@@ -205,7 +243,7 @@ background: white;</string>
          <x>0</x>
          <y>0</y>
          <width>153</width>
-         <height>180</height>
+         <height>185</height>
         </rect>
        </property>
       </widget>

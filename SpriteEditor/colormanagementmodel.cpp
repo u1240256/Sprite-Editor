@@ -15,12 +15,43 @@ ColorManagementModel::ColorManagementModel( QObject* parent )
     activeColor = QColor( 0 , 0 , 0 , 255 );
 }
 
-void ColorManagementModel::setColor( QColor color ){
-    activeColor = color;
-    emit changedColor( color );
+void ColorManagementModel::saveActiveColorToHistory(){
+    colorHistory.push_back( activeColor );
+    emit colorAddedToHistory( activeColor );
 }
 
-void ColorManagementModel::sendCurrentColor(){
-    emit changedColor( activeColor );
+void ColorManagementModel::selectColorFromHistory( int colorIndex ){
+    if( colorIndex >= colorHistory.size() || colorIndex < 0 ){
+        return;
+    }
+
+    activeColor = colorHistory.at( colorIndex );
+    emit sendActiveColor( activeColor );
 }
+
+void ColorManagementModel::getActiveColor(){
+    emit sendActiveColor( activeColor );
+}
+
+void ColorManagementModel::updateCurrentRedValue( int newRedValue ){
+    activeColor.setRed( newRedValue );
+    emit sendActiveColor( activeColor );
+}
+
+void ColorManagementModel::updateCurrentBlueValue( int newBlueValue ){
+    activeColor.setBlue( newBlueValue );
+    emit sendActiveColor( activeColor );
+}
+
+void ColorManagementModel::updateCurrentGreenValue( int newGreenValue ){
+    activeColor.setGreen( newGreenValue );
+    emit sendActiveColor( activeColor );
+}
+
+void ColorManagementModel::updateCurrentAlphaValue( int newAlphaValue ){
+    activeColor.setAlpha( newAlphaValue );
+    emit sendActiveColor( activeColor );
+}
+
+
 

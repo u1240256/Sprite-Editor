@@ -16,6 +16,7 @@
 
 #include <QObject>
 #include <QWidget>
+#include <QVector>
 
 class ColorManagementModel : public QObject
 {
@@ -23,36 +24,78 @@ class ColorManagementModel : public QObject
 public:
 
     ///
-    /// \brief ColorManagementModel This uses the default constructor for a color management model.
-    /// \param parent This is not applicable and is set to a null pointer.
+    /// \brief ColorManagementModel - Creates a new ColorManagementModel object.
+    /// \param parent - A parent widget for this ColorManagementModel
     ///
     explicit ColorManagementModel( QObject *parent = nullptr );
 
-    ///
-    /// \brief activeColor a global variable stores Color.
-    ///
-    QColor activeColor;
-
 signals:
+    ///
+    /// \brief sendActiveColor - Sends the active
+    ///        color to connected widgets. This is
+    ///        sent when the active color changes
+    ///        or when the getActiveColor slot is called.
+    ///
+    void sendActiveColor( QColor activeColor );
 
     ///
-    /// \brief changedColor This signal is emitted when the active color is changed.
-    /// \param color The new color that has been set as active.
+    /// \brief colorAddedToHistory - Notifies connected
+    ///        widgets that a new color has been added to
+    ///        the color history.
     ///
-    void changedColor( QColor color );
+    void colorAddedToHistory( QColor color );
 
 public slots:
-    ///
-    /// \brief setColor - Sets the active color
-    /// \param color - A color to set the active color to
-    ///
-    void setColor( QColor color );
 
     ///
-    /// \brief sendCurrentColor - Sends the active color
-    ///        to a connected sprite canvas model.
+    /// \brief updateCurrentRedValue - Updates the value of the
+    ///        red channel on the active color.
+    /// \param newRedValue - The new value of the red channel.
     ///
-    void sendCurrentColor();
+    void updateCurrentRedValue( int newRedValue );
+
+    ///
+    /// \brief updateCurrentBlueValue - Updates the value of the
+    ///        blue channel on the active color.
+    /// \param newBlueValue - The new value of the blue channel.
+    ///
+    void updateCurrentBlueValue( int newBlueValue );
+
+    ///
+    /// \brief updateCurrentGreenValue - Updates the value of the
+    ///        green channel on the active color.
+    /// \param newGreenValue - The new value of the green channel.
+    ///
+    void updateCurrentGreenValue( int newGreenValue );
+
+    ///
+    /// \brief updateCurrentAlphaValue - Updates the value of the
+    ///        alpha channel on the active color.
+    /// \param newAlphaValue - The new value of the alpha channel.
+    ///
+    void updateCurrentAlphaValue( int newAlphaValue );
+
+    ///
+    /// \brief saveActiveColorToHistory - Saves the active color
+    ///        to the color history.
+    ///
+    void saveActiveColorToHistory();
+
+    ///
+    /// \brief selectColorFromHistory - Sets the active color to a color
+    ///        from the color history.
+    /// \param colorIndex - The position of the color in the color history.
+    ///
+    void selectColorFromHistory( int colorIndex );
+
+    ///
+    /// \brief getActiveColor - Sends the active color to connected widgets.
+    ///
+    void getActiveColor();
+
+private:
+    QColor activeColor;
+    QVector<QColor> colorHistory;
 };
 
 

@@ -34,7 +34,7 @@ ToolBarForm::ToolBarForm( SpriteCanvasModel* spriteCanvasModel, ColorManagementM
     connect( ui->brushToolButton,
              &ToggleButton::toggledOn,
              colorManagementModel,
-             &ColorManagementModel::sendCurrentColor );
+             &ColorManagementModel::getActiveColor );
     connect( ui->eraseToolButton,
             &ToggleButton::toggledOn,
             this,

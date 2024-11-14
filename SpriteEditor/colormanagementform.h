@@ -20,7 +20,8 @@
 #include "colormanagementmodel.h"
 #include <QWidget>
 #include <QPushButton>
-
+#include <QVBoxLayout>
+#include <QVector>
 
 namespace Ui {
 class ColorManagementForm;
@@ -32,65 +33,56 @@ class ColorManagementForm : public QWidget
 
 public:
     ///
-    /// \brief ColorManagementForm This is the constructor for the color managment form object
-    /// and just uses the default constructor.
-    /// \param parent Not applicable in this case set to null.
+    /// \brief ColorManagementForm - Creates a new ColorMangagementForm object.
+    /// \param parent - A parent widget for this ColorMangagementForm.
     ///
     explicit ColorManagementForm( ColorManagementModel* colorModel, QWidget* parent = nullptr );
 
     ///
-    /// \brief ~ColorManagementForm This is the destructor for the color managment form object.
+    /// \brief ~ColorManagementForm - Frees allocated resources associated with
+    ///        this ColorMangagementForm
     ///
     ~ColorManagementForm( );
 
 signals:
-
     ///
-    /// \brief This emits a signal when the slider value changes
-    /// \param color This sends the current values of the red, blue, green, alpha sliders.
+    /// \brief colorButtonSelected - Notifes a connected ColorManagementModel that
+    ///        a color button has been clicked.
+    /// \param indexOfColorButton - The position of the color button that has been
+    ///        clicked, relative to other color buttons.
     ///
-    void colorUpdated( QColor color );
+    void colorButtonSelected( int indexOfColorButton );
 
 private slots:
 
     ///
-    /// \brief updateColor This method handles when the slider's values change, sends the scaled values of ARGB to the canvas,
-    ///  and uses those same values to update the preview.
+    /// \brief displayColor - Displays a color to the user.
+    /// \param colorToDisplay - The color to be displayed.
     ///
-    void updateColor( );
+    void displayColor( QColor colorToDisplay );
 
     ///
-    /// \brief Adds the currently active color to the history list and updates the color buttons in the UI
+    /// \brief addColorButton - Adds a new, colored button to the
+    ///        dynamic and scrollable color history section on this widget.
+    /// \param colorToDisplayOnButton - The color to display
+    ///        on the new color button.
     ///
-    void setColorHistory( );
-
-    ///
-    /// \brief Loads a color from the color history and sets the ARGB sliders in the UI to match it
-    /// \param The index of the color in the history to load
-    ///
-    void loadColorFromHistory( unsigned int index );
+    void addColorButton( QColor colorToDisplayOnButton );
 
 private:
 
-    ///
-    /// \brief ui Pointer to the ui element.
-    ///
     Ui::ColorManagementForm *ui;
 
-    ///
-    /// \brief activeColor a global variable storing the value of the slider.
-    ///
-    QColor activeColor = QColor( 0, 0, 0, 255 );
+    QVBoxLayout colorButtonLayout;
+
+    QVector< QPushButton* > colorButtons;
 
     ///
-    /// \brief vector that stores color history.
+    /// \brief colorToStyle - Converts a QColor to a background-color stylesheet
+    /// \param color - The QColor to convert to a stylesheet
+    /// \return A QString containing the background-color stylesheet
     ///
-    std::vector< QColor > colorHistory;
-
-    ///
-    /// \brief Array of 99 QPushButton pointers representing color history buttons.
-    ///
-    std::array< QPushButton*, 99 > colorButtons;
+    QString colorToStyle( QColor color );
 };
 
 #endif // COLORMANAGEMENTFORM_H
