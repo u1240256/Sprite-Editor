@@ -19,7 +19,7 @@
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
 #include "toolbarform.h"
-#include "toolbarmodel.h"
+#include "ToolbarModel.h"
 
 #include "resizedialogue.h"
 #include "saveasdialogue.h"
@@ -71,7 +71,6 @@ private:
     Ui::MainWindow *ui;
 
     ToolBarModel* toolBarModel;
-    Ui::ToolBarForm* toolBarForm;
     SpriteCanvasModel* spriteCanvasModel;
     SpriteCanvasForm* spriteCanvasForm;
     FrameManager* frameManager;

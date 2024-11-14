@@ -15,7 +15,7 @@
 #include "colormanagementform.h"
 #include "colormanagementmodel.h"
 #include "toolbarform.h"
-#include "toolbarmodel.h"
+#include "ToolbarModel.h"
 #include "spritecanvasform.h"
 #include "spritecanvasmodel.h"
 #include "timelineform.h"
