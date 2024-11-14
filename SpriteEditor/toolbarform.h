@@ -16,11 +16,14 @@ class ToolBarForm : public QWidget
 
 public:
 
-    explicit ToolBarForm( QWidget *parent = nullptr );
+    explicit ToolBarForm(ToolBarModel* toolBarModel, QWidget *parent = nullptr );
 
     ~ToolBarForm();
 
-    void deactivateOtherButtons(ToolBarModel::Tool activeTool);
+    void deactivateSymmetryAndOnionButtons(ToolBarModel::Tool activeTool);
+
+    void deactivateBrushAndEraseButtons(ToolBarModel::Tool activeTool);
+
 
 signals:
 
@@ -29,6 +32,8 @@ signals:
 private:
 
     Ui::ToolBarForm *ui;
+
+    ToolBarModel *toolModel;
 
     ToggleButton *brushToolButton;
 
@@ -42,17 +47,16 @@ private:
 
 private slots:
 
-    void onBrushToolButtonToggled( bool checked );
+    void onBrushToolButtonToggled( );
 
-    void onEraseToolButtonToggled( bool checked );
+    void onEraseToolButtonToggled( );
 
-    void onOnionSkinButtonToggled( bool checked );
+    void onOnionSkinButtonToggled( );
 
-    void onHorizontalSymmetryButtonToggled( bool checked );
+    void onHorizontalSymmetryButtonToggled( );
 
-    void onVerticalSymmetryButtonToggled( bool checked );
+    void onVerticalSymmetryButtonToggled( );
 
-    void onButtonToggled(ToolBarModel::Tool tool, bool checked);
 };
 
 #endif // TOOLBARFORM_H

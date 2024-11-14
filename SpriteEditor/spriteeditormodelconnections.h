@@ -29,5 +29,7 @@ void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* AnimationPre
 /// \param saveAsDialogue - The pop-up for saving the project as to add connections between.
 ///
 void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frameManager, ResizeDialogue* resizeDialogue, SaveAsDialogue* saveAsDialogue );
-
+void connectToolbarAndColor( ToolBarModel* toolbarModel , ColorManagementModel* colorModel );
+void connectToolbarAndSpriteCanvas( ToolBarModel* toolbarModel , SpriteCanvasModel* spriteCanvasModel );
+void connectColorAndSpriteCanvas( ColorManagementModel* colorModel , SpriteCanvasModel* spriteCanvasModel );
 #endif // SPRITEEDITORMODELCONNECTIONS_H

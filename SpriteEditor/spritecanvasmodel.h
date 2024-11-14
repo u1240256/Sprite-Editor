@@ -93,6 +93,7 @@ public slots:
     ///
     void setCanvasDimensions( int newCanvasDimensions );
 
+
 signals:
     ///
     /// \brief addColorToHistory - Sends a color that has been used

@@ -1,25 +1,44 @@
 #include "toolbarmodel.h"
+#include "toolbarform.h"
 #include <QPushButton>
+#include <QDebug>
 
 ToolBarModel::ToolBarModel(QObject *parent)
     : QObject{parent}
-{}
+{
+}
 
 void ToolBarModel::buttonPressed(Tool tool, bool isPressed)
 {
     switch(tool){
-        case brush:
-            break;
-        case erase:
-            break;
-        case onionSkin:
-            emit displayOnionSkin(isPressed);
-            break;
-        case horizontalSymmetry:
-            emit mirrorInputsHorizontally(isPressed);
-            break;
-        case verticalSymmetry:
-            emit mirrorInputsVertically(isPressed);
-            break;
+
+    // change color whats currently toggled and have tool bar keep track of bools
+    // grid of colors
+    // stack
+    case brush:
+        emit setBrushMode( isPressed );
+        break;
+
+    case erase:
+        emit setEraseMode( isPressed );
+        break;
+
+    case onionSkin:
+        // Toggle onion skin state
+        onionSkinEnabled = !onionSkinEnabled;
+        emit displayOnionSkin(onionSkinEnabled);
+        break;
+
+    case horizontalSymmetry:
+        // Toggle horizontal symmetry state
+        horizontalSymmetryEnabled = !horizontalSymmetryEnabled;
+        emit mirrorInputsHorizontally(horizontalSymmetryEnabled);
+        break;
+
+    case verticalSymmetry:
+        // Toggle vertical symmetry state
+        verticalSymmetryEnabled = !verticalSymmetryEnabled;
+        emit mirrorInputsVertically(verticalSymmetryEnabled);
+        break;
     }
 }
