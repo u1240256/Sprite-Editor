@@ -5,8 +5,6 @@
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/5/24
- * End Date: 11/12/24
- *
  * Reviewed by: Munkh-Orgil Purevdorj
  */
 #ifndef MAINWINDOW_H
