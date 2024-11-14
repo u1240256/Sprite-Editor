@@ -29,7 +29,7 @@
       <height>711</height>
      </rect>
     </property>
-    <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,9,5">
+    <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,10,5">
      <item>
       <layout class="QVBoxLayout" name="toolBarLayout">
        <property name="sizeConstraint">
