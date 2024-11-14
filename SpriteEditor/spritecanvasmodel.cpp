@@ -63,10 +63,6 @@ void SpriteCanvasModel::inputReceived( qreal xPositionOnCanvas, qreal yPositionO
     if( mirrorInputsHorizontally || mirrorInputsVertically ){
         sendMirroredInput( xPositionOnSprite, yPositionOnSprite );
     }
-
-    if( activeColor.alpha() != 0 ){
-        emit addColorToHistory( activeColor );
-    }
 }
 
 void SpriteCanvasModel::setOnionSkinState( bool newOnionSkinState ){

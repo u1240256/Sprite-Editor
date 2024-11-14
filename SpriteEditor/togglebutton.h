@@ -5,7 +5,7 @@
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/5/24
- * End Date: 11/12/24
+ * End Date: 11/14/24
  * This is the header file for the toggle button class which handles user interactions with tool bar buttons
  * and accurately updates values and sends approrpriate signals.
  */
@@ -21,8 +21,11 @@ class ToggleButton : public QPushButton
     Q_OBJECT
 
 public:
+    ///
+    /// \brief ToggleButton - Creates a new ToggleButton object.
+    /// \param parent - The parent widget of this toggle button.
+    ///
     explicit ToggleButton( QWidget* parent = nullptr );
-    void addSibling( ToggleButton* newSibling );
 
 signals:
     ///
@@ -30,11 +33,17 @@ signals:
     /// \param isActive - whether the button is currently active.
     ///
     void stateChanged( bool isActive );
+
+    ///
+    /// \brief toggledOn - Notifes connected widgets that this toggle button
+    ///        was toggled on.
+    ///
     void toggledOn();
 
 public slots:
     ///
-    /// \brief toggle - toggles button on
+    /// \brief toggle - switches the state of this toggle button
+    ///        (i.e. toggles it on/off).
     ///
     void toggle();
 
@@ -49,6 +58,18 @@ private:
     bool hasSibling;
     QString activeStyle = "QPushButton {border: 3px solid blue}";
     QString inactiveStyle = "QPushButton {border: 0px }";
+    ///
+    /// \brief addSibling - Registers a sibling toggle button
+    ///        to this toggle button. Also registers this toggle
+    ///        button as a sibling to the given toggle button.
+    ///        If a toggle button has siblings, only one of the
+    ///        siblings can be active at a time, and the active sibling
+    ///        won't be toggled off until another sibling is toggled on.
+    /// \param newSibling - A toggle button to register as a sibling to
+    ///        this toggle button. This toggle button will also be registered
+    ///        as a sibling to newSibling.
+    ///
+    void addSibling( ToggleButton* newSibling );
 };
 
 #endif // TOGGLEBUTTON_H

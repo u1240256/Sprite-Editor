@@ -96,12 +96,6 @@ public slots:
 
 signals:
     ///
-    /// \brief addColorToHistory - Sends a color that has been used
-    ///        to draw on the canvas
-    ///
-    void addColorToHistory( QColor color );
-
-    ///
     /// \brief setFramePixel - Instructs a connected FrameManager
     ///        to change the color of the pixel at the coordinates
     ///        (xPosition, yPosition) on the active sprite frame.
