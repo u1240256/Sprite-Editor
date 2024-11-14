@@ -27,6 +27,19 @@ public:
     ///
     explicit ToggleButton( QWidget* parent = nullptr );
 
+    ///
+    /// \brief addSibling - Registers a sibling toggle button
+    ///        to this toggle button. Also registers this toggle
+    ///        button as a sibling to the given toggle button.
+    ///        If a toggle button has siblings, only one of the
+    ///        siblings can be active at a time, and the active sibling
+    ///        won't be toggled off until another sibling is toggled on.
+    /// \param newSibling - A toggle button to register as a sibling to
+    ///        this toggle button. This toggle button will also be registered
+    ///        as a sibling to newSibling.
+    ///
+    void addSibling( ToggleButton* newSibling );
+
 signals:
     ///
     /// \brief stateChanged - signal to other models that this button was clicked.
@@ -58,18 +71,6 @@ private:
     bool hasSibling;
     QString activeStyle = "QPushButton {border: 3px solid blue}";
     QString inactiveStyle = "QPushButton {border: 0px }";
-    ///
-    /// \brief addSibling - Registers a sibling toggle button
-    ///        to this toggle button. Also registers this toggle
-    ///        button as a sibling to the given toggle button.
-    ///        If a toggle button has siblings, only one of the
-    ///        siblings can be active at a time, and the active sibling
-    ///        won't be toggled off until another sibling is toggled on.
-    /// \param newSibling - A toggle button to register as a sibling to
-    ///        this toggle button. This toggle button will also be registered
-    ///        as a sibling to newSibling.
-    ///
-    void addSibling( ToggleButton* newSibling );
 };
 
 #endif // TOGGLEBUTTON_H

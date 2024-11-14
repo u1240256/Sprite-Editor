@@ -95,10 +95,6 @@ void connectColorAndSpriteCanvas( ColorManagementModel* colorModel , SpriteCanva
                       &ColorManagementModel::changedColor,
                       spriteCanvasModel,
                       &SpriteCanvasModel::setBrushColor );
-    QObject::connect( spriteCanvasModel,
-                      &SpriteCanvasModel::addColorToHistory,
-                      colorModel,
-                      &ColorManagementModel::addColorToHistory );
 }
 
 
