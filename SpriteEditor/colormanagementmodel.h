@@ -26,7 +26,7 @@ public:
     /// \brief ColorManagementModel This uses the default constructor for a color management model.
     /// \param parent This is not applicable and is set to a null pointer.
     ///
-    explicit ColorManagementModel(QObject *parent = nullptr);
+    explicit ColorManagementModel( QObject *parent = nullptr );
 
     ///
     /// \brief activeColor a global variable stores Color.
@@ -39,15 +39,11 @@ signals:
     /// \brief changedColor This signal is emitted when the active color is changed.
     /// \param color The new color that has been set as active.
     ///
-    void changedColor(QColor color);
+    void changedColor( QColor color );
 
 public slots:
-    void addColorToHistory( QColor color );
     void setColor( QColor color );
     void sendCurrentColor();
-
-private:
-   // QColor selectedColor;   // Selected color (not used in the current code)
 };
 
 

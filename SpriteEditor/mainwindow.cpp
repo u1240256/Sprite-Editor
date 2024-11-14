@@ -26,25 +26,26 @@ MainWindow::MainWindow( ToolBarForm* toolBarForm,
                         FrameManager* frameManager, TimelineForm* timelineForm,
                         ColorManagementModel* colorManagementModel, ColorManagementForm* colorManagementForm,
                         AnimationPreviewModel* animationPreviewModel, AnimationPreviewForm* animationPreviewForm,
-                        QWidget* parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow), toolBarForm(toolBarForm),
-    spriteCanvasModel(spriteCanvasModel), spriteCanvasForm(spriteCanvasForm), frameManager(frameManager), timelineForm(timelineForm),
-    colorManagementModel(colorManagementModel), colorManagementForm(colorManagementForm), animationPreviewModel(animationPreviewModel),
-    animationPreviewForm(animationPreviewForm)
+                        QWidget* parent )
+    : QMainWindow( parent )
+    , ui( new Ui::MainWindow ), toolBarForm( toolBarForm ),
+    spriteCanvasModel( spriteCanvasModel ), spriteCanvasForm( spriteCanvasForm ), frameManager( frameManager ), timelineForm( timelineForm ),
+    colorManagementModel( colorManagementModel ), colorManagementForm( colorManagementForm ), animationPreviewModel( animationPreviewModel ),
+    animationPreviewForm( animationPreviewForm )
 {
-    ui->setupUi(this);
-    ui->animationPreviewLayout->addWidget(animationPreviewForm);
-    ui->timelineLayout->addWidget(timelineForm);
-    ui->toolBarLayout->addWidget(toolBarForm);
-    ui->spriteCanvasLayout->addWidget(spriteCanvasForm);
-    ui->colorManagementLayout->addWidget(colorManagementForm);
-    connectSpriteCanvasAndFrameManager(spriteCanvasModel, frameManager);
-    connectAnimationPreviewAndFrameManager(animationPreviewModel, frameManager);
-    connectColorAndSpriteCanvas(colorManagementModel, spriteCanvasModel);
+    ui->setupUi( this );
+    ui->animationPreviewLayout->addWidget( animationPreviewForm );
+    ui->timelineLayout->addWidget( timelineForm );
+    ui->toolBarLayout->addWidget( toolBarForm );
+    ui->spriteCanvasLayout->addWidget( spriteCanvasForm );
+    ui->colorManagementLayout->addWidget( colorManagementForm );
 
-    connectFileMenuAndFrameManager(this, frameManager, &resizeDialogue, &saveAsDialogue);
-    this->setWindowTitle("Sprite Editor - untitled");
+    connectSpriteCanvasAndFrameManager( spriteCanvasModel, frameManager );
+    connectAnimationPreviewAndFrameManager( animationPreviewModel, frameManager );
+    connectColorAndSpriteCanvas( colorManagementModel, spriteCanvasModel );
+    connectFileMenuAndFrameManager( this, frameManager, &resizeDialogue, &saveAsDialogue );
+
+    this->setWindowTitle( "Sprite Editor - untitled" );
 }
 
 MainWindow::~MainWindow()

@@ -11,7 +11,7 @@
 #include <QDebug>
 
 SpriteCanvasModel::SpriteCanvasModel( QObject* parent )
-    : QObject{parent}
+    : QObject{ parent }
 {
     mirrorInputsHorizontally = false;
     mirrorInputsVertically = false;

@@ -14,11 +14,11 @@
 #include <QLabel>
 #include <QTimer>
 
-TimelineForm::TimelineForm( FrameManager* frameManager, QWidget *parent )
+TimelineForm::TimelineForm( FrameManager* frameManager, QWidget* parent )
     : QWidget( parent )
     , ui( new Ui::TimelineForm )
 {
-    ui->setupUi(this);
+    ui->setupUi( this );
 
     // Connections from ui to frameManager.
     QObject::connect( ui->addFrameButton,

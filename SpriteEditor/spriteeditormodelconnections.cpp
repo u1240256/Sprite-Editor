@@ -15,11 +15,6 @@
 #include "framemanager.h"
 #include "mainwindow.h"
 
-///
-/// \brief connectSpriteCanvasAndFrameManager -
-/// \param spriteCanvasModel -
-/// \param frameManager -
-///
 void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, FrameManager* frameManager ) {
     QObject::connect( spriteCanvasModel,
                       &SpriteCanvasModel::setFramePixel,
