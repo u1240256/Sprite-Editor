@@ -38,6 +38,7 @@ void FrameManager::setFramePixel( int xPosition, int yPosition, QColor color ) {
     frameTimeline[ activeFrameIndex ].setPixelColor( xPosition, yPosition, color );
     emit frameChanged( frameTimeline[ activeFrameIndex ], activeFrameIndex );
     emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
+    emit sendFrame( frameTimeline[ activeFrameIndex ] );
 
     savedSinceLastEdit = false;
 }
