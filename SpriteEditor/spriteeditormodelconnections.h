@@ -6,6 +6,7 @@
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/5/24
  * End Date: 11/12/24
+ * Reviewed by: Nate Fierro
  */
 #ifndef SPRITEEDITORMODELCONNECTIONS_H
 #define SPRITEEDITORMODELCONNECTIONS_H

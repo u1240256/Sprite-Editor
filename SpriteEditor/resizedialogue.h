@@ -2,10 +2,10 @@
  * CS 3505
  * resizedialogue.h
  * Authors:
- * Bingying Wang, Eden Parish, Ethan Nguyen,
- * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Eden Parish
  * Start Date: 11/10/24
  * End Date: 11/12/24
+ * Reviewed by: Munkh-Orgil Purevdorj
  */
 #ifndef RESIZEDIALOGUE_H
 #define RESIZEDIALOGUE_H
@@ -21,7 +21,7 @@ class ResizeDialogue : public QDialog
     Q_OBJECT
 
 public:
-    explicit ResizeDialogue(QWidget *parent = nullptr);
+    explicit ResizeDialogue( QWidget *parent = nullptr );
     ~ResizeDialogue();
 
 private:

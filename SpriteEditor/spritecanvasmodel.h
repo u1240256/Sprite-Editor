@@ -1,11 +1,11 @@
 /* Assignment 8: Sprite Editor
  * CS 3505
- * spritecanvasmodel.h
+ * spritecanvasform.h
  * Authors:
- * Bingying Wang, Eden Parish, Ethan Nguyen,
- * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Bingying Wang, Nate Fierro
  * Start Date: 11/5/24
  * End Date: 11/13/24
+ * Reviewed by: Eden Parish
  */
 #ifndef SPRITECANVASMODEL_H
 #define SPRITECANVASMODEL_H

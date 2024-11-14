@@ -2,13 +2,14 @@
  * CS 3505
  * animationpreviewform.h
  * Authors:
- * Bingying Wang, Eden Parish, Ethan Nguyen,
- * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Bingying Wang, Nate Fierro
  * Start Date: 11/05/2024
  * End Date: 11/13/2024
  * This is the header file for AnimationPreviewForm class.
  * The AnimationPreviewForm class provides the user interface for the animation preview,
  * which allows users to control playback and preview frames.
+ *
+ * Reviewd by: Isaac Koizumi
  */
 
 #ifndef ANIMATIONPREVIEWFORM_H

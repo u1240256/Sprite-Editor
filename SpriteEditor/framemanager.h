@@ -2,10 +2,10 @@
  * CS 3505
  * framemanager.h
  * Authors:
- * Bingying Wang, Eden Parish, Ethan Nguyen,
- * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Eden Parish, Isaac Koizumi
  * Start Date: 11/5/24
  * End Date: 11/12/24
+ * Reviewed by: Ethan Nguyen
  */
 #ifndef FRAMEMANAGER_H
 #define FRAMEMANAGER_H
