@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/step_backward_button.png</file>
+        <file>icons/step_forward_button.png</file>
+    </qresource>
+</RCC>

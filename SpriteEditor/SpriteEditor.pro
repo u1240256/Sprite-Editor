@@ -59,5 +59,6 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 RESOURCES += \
+    animation_preview_icons.qrc \
     timeline_icons.qrc \
     toolbar_icons.qrc
