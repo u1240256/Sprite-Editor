@@ -25,7 +25,7 @@ signals:
 private slots:
     void updateColor( );
     void setColorHistory( );
-    void loadColorFromHistory(int index);
+    void loadColorFromHistory(unsigned int index);
 
 private:
     Ui::ColorManagementForm *ui;
