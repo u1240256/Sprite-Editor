@@ -10,7 +10,7 @@
 #include "spriteeditormodelconnections.h"
 #include "animationpreviewmodel.h"
 #include "colormanagementmodel.h"
-#include "ToolbarModel.h"
+#include "toolbarmodel.h"
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
 #include "mainwindow.h"
