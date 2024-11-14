@@ -15,14 +15,13 @@
 #include <QObject>
 #include <QPushButton>
 #include <QWidget>
-#include <toolbarmodel.h>
-
 
 class ToggleButton : public QPushButton
 {
     Q_OBJECT
 
 public:
+<<<<<<< HEAD
 
     ///
     /// \brief ToggleButton This is the default constructor for toggle button class
@@ -67,6 +66,26 @@ private:
     /// \brief assignedTool a variable to represent the current tool clicked.
     ///
     ToolBarModel::Tool assignedTool;
+=======
+    explicit ToggleButton( QWidget* parent = nullptr );
+    void addSibling( ToggleButton* newSibling );
+
+signals:
+    void stateChanged( bool isActive );
+    void toggledOn();
+
+public slots:
+    void toggle();
+
+private slots:
+    void toggleOff();
+
+private:
+    bool isActive;
+    bool hasSibling;
+    QString activeStyle = "QPushButton {border: 3px solid blue}";
+    QString inactiveStyle = "QPushButton {border: 0px }";
+>>>>>>> proposedChangesByNate
 };
 
 #endif // TOGGLEBUTTON_H

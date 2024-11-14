@@ -42,6 +42,7 @@ signals:
     void changedColor(QColor color);
 
 public slots:
+<<<<<<< HEAD
 
     ///
     /// \brief setColor Sets the active color and notifies other components.
@@ -60,6 +61,11 @@ public slots:
     /// \param isActivated Boolean flag indicating whether erase mode is activated.
     ///
     void setEraseMode( bool isActivated );
+=======
+    void addColorToHistory( QColor color );
+    void setColor( QColor color );
+    void sendCurrentColor();
+>>>>>>> proposedChangesByNate
 
 private:
    // QColor selectedColor;   // Selected color (not used in the current code)

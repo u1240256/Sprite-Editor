@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* Assignment 8: Sprite Editor
  * CS 3505
  * togglebutton.h
@@ -84,3 +85,6 @@ private:
 };
 
 #endif // TOOLBARMODEL_H
+=======
+
+>>>>>>> proposedChangesByNate
