@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/brush_button.png</file>
+        <file>icons/erase_button..png</file>
+        <file>icons/horizontal_symm_button.png</file>
+        <file>icons/onion_skin.png</file>
+        <file>icons/swap_button.png</file>
+        <file>icons/vertical_symm_button.png</file>
+    </qresource>
+</RCC>
