@@ -44,22 +44,6 @@ void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* animationPre
 void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frameManager, ResizeDialogue* resizeDialogue, SaveAsDialogue* saveAsDialogue );
 
 ///
-/// \brief connectToolbarAndColor - Makes all necessary connections between
-///        the signals and slots of a toolbar model and color model.
-/// \param toolbarModel - The toolbar model to make connections between.
-/// \param colorModel - The color model to make connections between.
-///
-void connectToolbarAndColor( ToolBarModel* toolbarModel , ColorManagementModel* colorModel );
-
-///
-/// \brief connectToolbarAndSpriteCanvas - Makes all necessary connections between
-///        the signals and slots of a toolbar model and sprite canvas model.
-/// \param toolbarModel - The toolbar model to make connections between.
-/// \param spriteCanvasModel - The sprite canvas model to make connections between.
-///
-void connectToolbarAndSpriteCanvas( ToolBarModel* toolbarModel , SpriteCanvasModel* spriteCanvasModel );
-
-///
 /// \brief connectColorAndSpriteCanvas - Makes all necessary connections between
 ///        the signals and slots of a color model and sprite canvas model.
 /// \param colorModel - The color model to make connections between.

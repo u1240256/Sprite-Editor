@@ -37,12 +37,12 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
-               SpriteCanvasModel* spriteCanvasModel, SpriteCanvasForm* spriteCanvasForm,
-               FrameManager* frameManager, TimelineForm* timelineForm,
-               ColorManagementModel* colorManagementModel, ColorManagementForm* colorManagementForm,
-               AnimationPreviewModel* animationPreviewModel, AnimationPreviewForm* animationPreviewForm,
-               QWidget* parent = nullptr );
+    MainWindow( ToolBarForm* toolBarForm,
+                SpriteCanvasModel* spriteCanvasModel, SpriteCanvasForm* spriteCanvasForm,
+                FrameManager* frameManager, TimelineForm* timelineForm,
+                ColorManagementModel* colorManagementModel, ColorManagementForm* colorManagementForm,
+                AnimationPreviewModel* animationPreviewModel, AnimationPreviewForm* animationPreviewForm,
+                QWidget* parent = nullptr );
     ~MainWindow();
 
 signals:
@@ -70,7 +70,6 @@ public slots:
 private:
     Ui::MainWindow *ui;
 
-    ToolBarModel* toolBarModel;
     ToolBarForm* toolBarForm;
     SpriteCanvasModel* spriteCanvasModel;
     SpriteCanvasForm* spriteCanvasForm;

@@ -42,24 +42,9 @@ signals:
     void changedColor(QColor color);
 
 public slots:
-
-    ///
-    /// \brief setColor Sets the active color and notifies other components.
-    /// \param color The color to set as active.
-    ///
-    void setColor(QColor color);
-
-    ///
-    /// \brief brushModeActivated Activates brush mode and sends the active color.
-    /// \param isActivated Boolean flag indicating whether brush mode is activated.
-    ///
-    void brushModeActivated( bool isActivated );
-
-    ///
-    /// \brief setEraseMode Activates erase mode and sends a transparent color for erasing.
-    /// \param isActivated Boolean flag indicating whether erase mode is activated.
-    ///
-    void setEraseMode( bool isActivated );
+    void addColorToHistory( QColor color );
+    void setColor( QColor color );
+    void sendCurrentColor();
 
 private:
    // QColor selectedColor;   // Selected color (not used in the current code)

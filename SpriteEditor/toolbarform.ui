@@ -20,7 +20,7 @@
    <item>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
-      <widget class="QPushButton" name="brushToolButton">
+      <widget class="ToggleButton" name="brushToolButton">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
          <horstretch>0</horstretch>
@@ -49,7 +49,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="eraseToolButton">
+      <widget class="ToggleButton" name="eraseToolButton">
        <property name="toolTip">
         <string notr="true">Select Eraser</string>
        </property>
@@ -72,7 +72,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="horizontalSymmetryToolButton">
+      <widget class="ToggleButton" name="horizontalSymmetryToolButton">
        <property name="toolTip">
         <string>Toggle Horizontal Symmetry</string>
        </property>
@@ -95,7 +95,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="verticalSymmetryToolButton">
+      <widget class="ToggleButton" name="verticalSymmetryToolButton">
        <property name="toolTip">
         <string>Toggle Vertical Symmetry</string>
        </property>
@@ -118,7 +118,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="onionSkinButtonTool">
+      <widget class="ToggleButton" name="onionSkinButtonTool">
        <property name="toolTip">
         <string>Toggle Onion Skin</string>
        </property>
@@ -144,6 +144,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ToggleButton</class>
+   <extends>QPushButton</extends>
+   <header>togglebutton.h</header>
+  </customwidget>
+ </customwidgets>
  <resources>
   <include location="toolbar_icons.qrc"/>
  </resources>
