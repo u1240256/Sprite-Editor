@@ -8,14 +8,14 @@
  * End Date: 11/12/24
  * This is the header file for the tool bar form class which sets up the user interface for the tool bar and tool bar buttons.
  */
+
 #ifndef TOOLBARFORM_H
 #define TOOLBARFORM_H
-
-#include "spritecanvasmodel.h"
-#include "colormanagementmodel.h"
 #include <QWidget>
 #include <QPushButton>
 #include <QString>
+#include "ToolbarModel.h"
+#include "togglebutton.h"
 
 namespace Ui {
 class ToolBarForm;
@@ -24,25 +24,22 @@ class ToolBarForm;
 class ToolBarForm : public QWidget
 {
     Q_OBJECT
+    QString selectedStyle = "QPushButton {border: 3px solid blue}";
+    QString deselectedStyle = "QPushButton {border: 0px }";
 
 public:
-<<<<<<< HEAD
 
     ///
     /// \brief ToolBarForm This uses the default constructor to create a tool bar form object.
     /// \param parent This is not applicable set to null pointer.
     ///
     explicit ToolBarForm(ToolBarModel* toolBarModel, QWidget *parent = nullptr );
-=======
-    explicit ToolBarForm( SpriteCanvasModel* spriteCanvasModel, ColorManagementModel* colorManagementModel, QWidget* parent = nullptr );
->>>>>>> proposedChangesByNate
 
     ///
     /// \brief ~ToolBarForm This is the default destructor for tool bar form.
     ///
     ~ToolBarForm();
 
-<<<<<<< HEAD
     ///
     /// \brief deactivateOtherButtons sets other buttons toggled to false if another button is enabled.
     /// \param activeTool The current tool activated.
@@ -65,12 +62,10 @@ signals:
     ///
     void buttonPressed( ToolBarModel::Tool tool, bool isPressed );
 
-=======
->>>>>>> proposedChangesByNate
 private:
+
     Ui::ToolBarForm *ui;
 
-<<<<<<< HEAD
     ToolBarModel *toolModel;
 
     ToggleButton *brushToolButton;
@@ -110,8 +105,6 @@ private slots:
     ///
     void onVerticalSymmetryButtonToggled( );
 
-=======
->>>>>>> proposedChangesByNate
 };
 
 #endif // TOOLBARFORM_H

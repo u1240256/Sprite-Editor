@@ -58,48 +58,73 @@ void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frame
     QObject::connect( resizeDialogue,
                      &ResizeDialogue::sendResize,
                      frameManager,
-                     &FrameManager::resize );
+                     &FrameManager::resize);
 
     QObject::connect( saveAsDialogue,
                      &SaveAsDialogue::saveAs,
                      frameManager,
-                     &FrameManager::saveAs );
+                     &FrameManager::saveAs);
 
     QObject::connect(frameManager,
                      &FrameManager::requestSaveAs,
                      mainWindow,
-                     &MainWindow::on_actionSave_As_triggered );
+                     &MainWindow::on_actionSave_As_triggered);
 
     QObject::connect( mainWindow,
                      &MainWindow::loadFile,
                      frameManager,
-                     &FrameManager::load );
+                     &FrameManager::load);
 
     QObject::connect( mainWindow,
                      &MainWindow::saveFile,
                      frameManager,
-                     &FrameManager::save );
+                     &FrameManager::save);
 
     QObject::connect( mainWindow,
                      &MainWindow::exportProject,
                      frameManager,
-                     &FrameManager::exportFile );
+                     &FrameManager::exportFile);
 
     QObject::connect( frameManager,
                      &FrameManager::changeWindowName,
                      mainWindow,
-                     &MainWindow::changeWindowName );
+                     &MainWindow::changeWindowName);
+}
+
+void connectToolbarAndColor( ToolBarModel* toolbarModel , ColorManagementModel* colorModel ){
+    QObject::connect(toolbarModel,
+                     &ToolBarModel::setBrushMode,
+                     colorModel,
+                     &ColorManagementModel::brushModeActivated);
+    QObject::connect(toolbarModel,
+                     &ToolBarModel::setEraseMode,
+                     colorModel,
+                     &ColorManagementModel::setEraseMode);
+}
+
+void connectToolbarAndSpriteCanvas( ToolBarModel* toolbarModel , SpriteCanvasModel* spriteCanvasModel ){
+    QObject::connect(toolbarModel,
+                     &ToolBarModel::mirrorInputsHorizontally,
+                     spriteCanvasModel,
+                     &SpriteCanvasModel::setHorizontalSymmetry);
+
+    QObject::connect(toolbarModel,
+                     &ToolBarModel::mirrorInputsVertically,
+                     spriteCanvasModel,
+                     &SpriteCanvasModel::setVerticalSymmetry);
+
+    QObject::connect(toolbarModel,
+                     &ToolBarModel::displayOnionSkin,
+                     spriteCanvasModel,
+                     &SpriteCanvasModel::setOnionSkinState);
+
 }
 
 void connectColorAndSpriteCanvas( ColorManagementModel* colorModel , SpriteCanvasModel* spriteCanvasModel){
-    QObject::connect( colorModel,
-                      &ColorManagementModel::changedColor,
-                      spriteCanvasModel,
-                      &SpriteCanvasModel::setBrushColor );
-    QObject::connect( spriteCanvasModel,
-                      &SpriteCanvasModel::addColorToHistory,
-                      colorModel,
-                      &ColorManagementModel::addColorToHistory );
+    QObject::connect(colorModel,
+                     &ColorManagementModel::changedColor,
+                     spriteCanvasModel,
+                     &SpriteCanvasModel::setBrushColor);
 }
 
 

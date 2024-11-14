@@ -10,52 +10,15 @@
 #include "togglebutton.h"
 #include <QMouseEvent>
 
-ToggleButton::ToggleButton( QWidget *parent )
-    : QPushButton( parent )
-    , isActive( false )
-    , hasSibling( false )
-{
-    connect( this,
-             &ToggleButton::clicked,
-             this,
-             &ToggleButton::toggle);
+ToggleButton::ToggleButton(QWidget *parent)
+    :QPushButton(parent) , value(false){
+    connect(this, &QPushButton::toggled, this, &ToggleButton::isToggled);
 }
 
-void ToggleButton::toggle(){
-    isActive = !isActive;
-
-    if( isActive ){
-        setStyleSheet( activeStyle );
-        emit toggledOn();
-        if( hasSibling ){
-            setEnabled( false );
-        }
-    }
-    else {
-        setStyleSheet( inactiveStyle );
-    }
-
-    emit stateChanged( isActive );
+void ToggleButton::setAssignedTool(ToolBarModel::Tool tool) {
+    assignedTool = tool;
 }
 
-void ToggleButton::toggleOff(){
-    if( isActive ){
-        toggle();
-    }
-
-    setEnabled( true );
-}
-
-void ToggleButton::addSibling( ToggleButton* newSibling ){
-    hasSibling = true;
-    connect( newSibling,
-             &ToggleButton::toggledOn,
-             this,
-             &ToggleButton::toggleOff );
-    connect( this,
-             &ToggleButton::toggledOn,
-             newSibling,
-             &ToggleButton::toggleOff );
-
-    newSibling->hasSibling = true;
+void ToggleButton::isToggled(bool checked){
+    emit buttonPressed(assignedTool, !checked);
 }

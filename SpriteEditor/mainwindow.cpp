@@ -22,14 +22,14 @@
 #include "framemanager.h"
 #include "spriteeditormodelconnections.h"
 
-MainWindow::MainWindow( ToolBarForm* toolBarForm,
-                        SpriteCanvasModel* spriteCanvasModel, SpriteCanvasForm* spriteCanvasForm,
-                        FrameManager* frameManager, TimelineForm* timelineForm,
-                        ColorManagementModel* colorManagementModel, ColorManagementForm* colorManagementForm,
-                        AnimationPreviewModel* animationPreviewModel, AnimationPreviewForm* animationPreviewForm,
-                        QWidget* parent)
+MainWindow::MainWindow( ToolBarModel* toolBarModel, ToolBarForm* toolBarForm,
+                       SpriteCanvasModel* spriteCanvasModel, SpriteCanvasForm* spriteCanvasForm,
+                       FrameManager* frameManager, TimelineForm* timelineForm,
+                       ColorManagementModel* colorManagementModel, ColorManagementForm* colorManagementForm,
+                       AnimationPreviewModel* animationPreviewModel, AnimationPreviewForm* animationPreviewForm,
+                       QWidget* parent)
     : QMainWindow(parent)
-    , ui(new Ui::MainWindow), toolBarForm(toolBarForm),
+    , ui(new Ui::MainWindow), toolBarModel(toolBarModel), toolBarForm(toolBarForm),
     spriteCanvasModel(spriteCanvasModel), spriteCanvasForm(spriteCanvasForm), frameManager(frameManager), timelineForm(timelineForm),
     colorManagementModel(colorManagementModel), colorManagementForm(colorManagementForm), animationPreviewModel(animationPreviewModel),
     animationPreviewForm(animationPreviewForm)
@@ -42,6 +42,8 @@ MainWindow::MainWindow( ToolBarForm* toolBarForm,
     ui->colorManagementLayout->addWidget(colorManagementForm);
     connectSpriteCanvasAndFrameManager(spriteCanvasModel, frameManager);
     connectAnimationPreviewAndFrameManager(animationPreviewModel, frameManager);
+    connectToolbarAndColor(toolBarModel, colorManagementModel);
+    connectToolbarAndSpriteCanvas(toolBarModel , spriteCanvasModel);
     connectColorAndSpriteCanvas(colorManagementModel, spriteCanvasModel);
 
     connectFileMenuAndFrameManager(this, frameManager, &resizeDialogue, &saveAsDialogue);

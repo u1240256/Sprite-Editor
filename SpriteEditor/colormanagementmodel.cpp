@@ -13,11 +13,7 @@ ColorManagementModel::ColorManagementModel(QObject *parent)
     : QObject{parent}
 {
 
-<<<<<<< HEAD
     activeColor = QColor( 0 , 0 , 0 , 255);
-=======
-    activeColor = QColor( 0 , 0 , 0 , 255 );
->>>>>>> proposedChangesByNate
 
 }
 
@@ -26,15 +22,17 @@ void ColorManagementModel::setColor(QColor color){
     emit changedColor(color);
 }
 
-void ColorManagementModel::sendCurrentColor(){
-    emit changedColor(activeColor);
+void ColorManagementModel::brushModeActivated( bool isActivated){
+    if(isActivated){
+        emit changedColor(activeColor);
+    }
 }
 
-void ColorManagementModel::addColorToHistory(QColor color){
-
+void ColorManagementModel::setEraseMode( bool isActivated ){
+    if(isActivated){
+        QColor eraseColor = QColor(0 ,0 , 0 ,0 );
+        emit changedColor(eraseColor);
+    }
 }
 
-<<<<<<< HEAD
 
-=======
->>>>>>> proposedChangesByNate

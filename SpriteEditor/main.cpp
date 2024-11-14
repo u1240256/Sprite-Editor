@@ -18,6 +18,7 @@
 #include "colormanagementmodel.h"
 #include "spritecanvasmodel.h"
 #include "framemanager.h"
+#include "toolbarmodel.h"
 
 #include <QApplication>
 
@@ -35,9 +36,10 @@ int main( int argc, char *argv[] )
     SpriteCanvasForm spriteCanvasForm( &spriteCanvasModel );
     TimelineForm timelineForm( &frameManager );
 
-    ToolBarForm toolBarForm( &spriteCanvasModel, &colorManagementModel );
+    ToolBarModel toolBarModel;
+    ToolBarForm toolBarForm( &toolBarModel );
 
-    MainWindow w(&toolBarForm,
+    MainWindow w(&toolBarModel, &toolBarForm,
                  &spriteCanvasModel, &spriteCanvasForm,
                  &frameManager, &timelineForm,
                  &colorManagementModel, &colorManagementForm,
