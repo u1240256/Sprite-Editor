@@ -33,7 +33,7 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
     connect( spriteCanvasModel,
             &SpriteCanvasModel::onionSkinStateChanged,
             ui->onionSkinImageLabel,
-            &QLabel::setVisible);
+            &QLabel::setVisible );
     connect( this,
              &SpriteCanvasForm::mousePressed,
              spriteCanvasModel,
@@ -41,7 +41,7 @@ SpriteCanvasForm::SpriteCanvasForm( SpriteCanvasModel* spriteCanvasModel, QWidge
     connect( this,
              &SpriteCanvasForm::canvasDimensionsChanged,
              spriteCanvasModel,
-             &SpriteCanvasModel::setCanvasDimensions);
+             &SpriteCanvasModel::setCanvasDimensions );
 
     spriteCanvasModel->setCanvasDimensions( this->height() );
     updateTransparencyGrid();

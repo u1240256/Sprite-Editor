@@ -5,6 +5,7 @@
  * Nate Fierro
  * Start Date: 11/5/24
  * End Date: 11/13/24
+ * Reviewed by: Eden Parish
  */
 #ifndef DYNAMICGRID_H
 #define DYNAMICGRID_H
@@ -12,8 +13,8 @@
 #include <QPixmap>
 #include <QImage>
 
-const QColor LIGHT_GREY(230, 230, 230);
-const QColor DARK_GREY(180, 180, 180);
+const QColor LIGHT_GREY( 230, 230, 230 );
+const QColor DARK_GREY( 180, 180, 180 );
 
 ///
 /// \brief generateTransparencyGrid - Generates a square image of a "transparency
