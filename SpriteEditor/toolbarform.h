@@ -1,11 +1,12 @@
 /* Assignment 8: Sprite Editor
  * CS 3505
- * toolbarform.h
+ * togglebutton.h
  * Authors:
- * Ethan Nguyen, Munkh-Orgil Purevdorj
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/5/24
  * End Date: 11/12/24
- * Reviewed by: Nate Fierro
+ * This is the header file for the tool bar form class which sets up the user interface for the tool bar and tool bar buttons.
  */
 
 #ifndef TOOLBARFORM_H
@@ -28,17 +29,37 @@ class ToolBarForm : public QWidget
 
 public:
 
+    ///
+    /// \brief ToolBarForm This uses the default constructor to create a tool bar form object.
+    /// \param parent This is not applicable set to null pointer.
+    ///
     explicit ToolBarForm(ToolBarModel* toolBarModel, QWidget *parent = nullptr );
 
+    ///
+    /// \brief ~ToolBarForm This is the default destructor for tool bar form.
+    ///
     ~ToolBarForm();
 
+    ///
+    /// \brief deactivateOtherButtons sets other buttons toggled to false if another button is enabled.
+    /// \param activeTool The current tool activated.
+    ///
     void deactivateSymmetryAndOnionButtons(ToolBarModel::Tool activeTool);
 
+    ///
+    /// \brief deactivateBrushAndEraseButtons sets other button toggled to false if another button is enabled.
+    /// \param activeTool The current tool activated.
+    ///
     void deactivateBrushAndEraseButtons(ToolBarModel::Tool activeTool);
 
 
 signals:
 
+    ///
+    /// \brief buttonPressed This emits a signal representing the current button pressed and true.
+    /// \param tool The current tool in tool bar being clicked.
+    /// \param isPressed the button's toggle state.
+    ///
     void buttonPressed( ToolBarModel::Tool tool, bool isPressed );
 
 private:
@@ -59,14 +80,29 @@ private:
 
 private slots:
 
+    ///
+    /// \brief onBrushToolButtonToggled Handles the logic when the brush tool button is clicked.
+    ///
     void onBrushToolButtonToggled( );
 
+    ///
+    /// \brief onEraseToolButtonToggled Handles the logic when the erase tool button is clicked.
+    ///
     void onEraseToolButtonToggled( );
 
+    ///
+    /// \brief onOnionSkinButtonToggled Handles the logic when the onion skin button is clicked.
+    ///
     void onOnionSkinButtonToggled( );
 
+    ///
+    /// \brief onHorizontalSymmetryButtonToggled Handles the logic when the horizontal symmetry button is clicked.
+    ///
     void onHorizontalSymmetryButtonToggled( );
 
+    ///
+    /// \brief onVerticalSymmetryButtonToggled Handles the logic when the vertical symmetry button is clicked.
+    ///
     void onVerticalSymmetryButtonToggled( );
 
 };

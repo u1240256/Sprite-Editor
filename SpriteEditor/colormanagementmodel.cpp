@@ -35,10 +35,4 @@ void ColorManagementModel::setEraseMode( bool isActivated ){
     }
 }
 
-void ColorManagementModel::addColorToHistory(const QColor &color){
-
-};
-void ColorManagementModel::getColorHistory(){
-
-};
 
