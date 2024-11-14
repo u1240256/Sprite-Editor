@@ -20,7 +20,10 @@ public:
 
     ~ToolBarForm();
 
-    void deactivateOtherButtons(ToolBarModel::Tool activeTool);
+    void deactivateSymmetryAndOnionButtons(ToolBarModel::Tool activeTool);
+
+    void deactivateBrushAndEraseButtons(ToolBarModel::Tool activeTool);
+
 
 signals:
 
