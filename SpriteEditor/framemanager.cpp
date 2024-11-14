@@ -79,12 +79,7 @@ void FrameManager::updateActiveFrame( int newActiveFrameIndex ) {
 
     emit activeFrameChanged( frameTimeline[ activeFrameIndex ] );
 
-    if(activeFrameIndex == 0) {
-        // Send the onion skin of the last frame if the user is selecting the first frame.
-        emit sendOnionSkin( frameTimeline[ frameTimeline.length() - 1 ] );
-    } else {
-        emit sendOnionSkin( frameTimeline[ activeFrameIndex - 1 ] );
-    }
+    updateOnionSkin();
 }
 
 void FrameManager::deleteFrame( int indexToDelete ) {
@@ -113,6 +108,8 @@ void FrameManager::deleteFrame( int indexToDelete ) {
     emit activeFrameChanged( frameTimeline [ activeFrameIndex ] );
     emit sendFrame ( frameTimeline [ activeFrameIndex ]);
     emit sendSelectedIndex( activeFrameIndex );
+
+    updateOnionSkin();
 
     savedSinceLastEdit = false;
 }
@@ -272,4 +269,13 @@ QByteArray FrameManager::imageToByteArray( QImage image ) {
     buffer.open( QIODevice::WriteOnly );
     image.save( &buffer, "PNG" );
     return arr.toBase64();
+}
+
+void FrameManager::updateOnionSkin() {
+    if( activeFrameIndex == 0) {
+        // Send the onion skin of the last frame if the user is selecting the first frame.
+        emit sendOnionSkin( frameTimeline[ frameTimeline.length() - 1 ] );
+    } else {
+        emit sendOnionSkin( frameTimeline[ activeFrameIndex - 1 ] );
+    }
 }

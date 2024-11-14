@@ -176,6 +176,11 @@ private:
     /// \param fileName - The name of the file that the project should be saved as.
     ///
     void saveAsHelper( QString fileName );
+
+    ///
+    /// \brief updateOnionSkin - sends new information to models when the onion skin would have changed.
+    ///
+    void updateOnionSkin();
 };
 
 #endif // FRAMEMANAGER_H
