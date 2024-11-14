@@ -13,7 +13,7 @@ ColorManagementModel::ColorManagementModel(QObject *parent)
     : QObject{parent}
 {
 
-    activeColor = QColor( 0 , 0 , 0 , 0);
+    activeColor = QColor( 0 , 0 , 0 , 255);
 
 }
 
