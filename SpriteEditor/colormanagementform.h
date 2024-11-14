@@ -16,10 +16,11 @@
 #ifndef COLORMANAGEMENTFORM_H
 #define COLORMANAGEMENTFORM_H
 
+#include "spritecanvasmodel.h"
+#include "colormanagementmodel.h"
 #include <QWidget>
 #include <QPushButton>
-#include <spritecanvasmodel.h>
-#include "colormanagementmodel.h"
+
 
 namespace Ui {
 class ColorManagementForm;

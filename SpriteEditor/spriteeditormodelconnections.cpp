@@ -38,10 +38,12 @@ void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* animationPre
                      &AnimationPreviewModel::getFrame,
                      frameManager,
                      &FrameManager::getFrame );
+
     QObject::connect( frameManager,
                      &FrameManager::sendFrame,
                      animationPreviewModel,
                      &AnimationPreviewModel::setCurrentFrame );
+
     QObject::connect( frameManager,
                      &FrameManager::sendFrameCount,
                      animationPreviewModel,

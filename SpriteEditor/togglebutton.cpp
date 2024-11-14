@@ -48,6 +48,7 @@ void ToggleButton::toggleOff(){
 
 void ToggleButton::addSibling( ToggleButton* newSibling ){
     hasSibling = true;
+
     connect( newSibling,
              &ToggleButton::toggledOn,
              this,

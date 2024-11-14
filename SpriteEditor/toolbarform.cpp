@@ -7,7 +7,7 @@
  * End Date: 11/13/2024
  * Reviewed by: Nate Fierro
  */
-#include "ToolBarForm.h"
+#include "toolbarform.h"
 #include "ui_toolbarform.h"
 
 ToolBarForm::ToolBarForm( SpriteCanvasModel* spriteCanvasModel, ColorManagementModel* colorManagementModel, QWidget *parent)
