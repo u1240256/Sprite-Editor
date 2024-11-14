@@ -71,6 +71,7 @@ private:
     Ui::MainWindow *ui;
 
     ToolBarModel* toolBarModel;
+    ToolBarForm* toolBarForm;
     SpriteCanvasModel* spriteCanvasModel;
     SpriteCanvasForm* spriteCanvasForm;
     FrameManager* frameManager;

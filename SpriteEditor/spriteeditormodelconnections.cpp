@@ -68,7 +68,7 @@ void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frame
     QObject::connect(frameManager,
                      &FrameManager::requestSaveAs,
                      mainWindow,
-                     &MainWindow::onActionSaveAsTriggered);
+                     &MainWindow::on_actionSave_As_triggered);
 
     QObject::connect( mainWindow,
                      &MainWindow::loadFile,
