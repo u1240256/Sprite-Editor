@@ -25,11 +25,13 @@ void connectSpriteCanvasAndFrameManager( SpriteCanvasModel* spriteCanvasModel, F
                      &FrameManager::activeFrameChanged,
                      spriteCanvasModel,
                      &SpriteCanvasModel::setActiveFrame );
+
     QObject::connect( frameManager,
                      &FrameManager::sendOnionSkin,
                      spriteCanvasModel,
                      &SpriteCanvasModel::setOnionSkinFrame );
 }
+
 
 void connectAnimationPreviewAndFrameManager( AnimationPreviewModel* animationPreviewModel, FrameManager* frameManager ){
     QObject::connect( animationPreviewModel,
