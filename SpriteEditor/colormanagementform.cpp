@@ -76,19 +76,19 @@ ColorManagementForm::ColorManagementForm( ColorManagementModel* colorModel, QWid
     connect( ui->redSpinBox,
              &QSpinBox::valueChanged,
              ui->redSlider,
-             &QSlider::valueChanged);
+             &QSlider::setValue);
     connect( ui->greenSpinBox,
             &QSpinBox::valueChanged,
             ui->greenSlider,
-            &QSlider::valueChanged);
+            &QSlider::setValue);
     connect( ui->blueSpinBox,
             &QSpinBox::valueChanged,
             ui->blueSlider,
-            &QSlider::valueChanged);
+            &QSlider::setValue);
     connect( ui->alphaSpinBox,
             &QSpinBox::valueChanged,
             ui->alphaSlider,
-            &QSlider::valueChanged);
+            &QSlider::setValue);
 }
 
 ColorManagementForm::~ColorManagementForm()
