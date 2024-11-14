@@ -14,15 +14,15 @@
    <string>Form</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QWidget {background-color: rgb(255, 170, 0)}</string>
+   <string notr="true">QWidget {background-color: argb(205, 205, 205 , 0.5)}</string>
   </property>
   <widget class="QWidget" name="verticalLayoutWidget">
    <property name="geometry">
     <rect>
-     <x>19</x>
+     <x>9</x>
      <y>10</y>
-     <width>181</width>
-     <height>360</height>
+     <width>175</width>
+     <height>340</height>
     </rect>
    </property>
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -50,7 +50,7 @@
        <number>5</number>
       </property>
       <property name="bottomMargin">
-       <number>5</number>
+       <number>0</number>
       </property>
       <item row="0" column="0">
        <widget class="QLabel" name="RedLabel">
@@ -154,6 +154,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
     </item>
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout">
+      <property name="spacing">
+       <number>3</number>
+      </property>
       <item>
        <widget class="QFrame" name="CurrentColor">
         <property name="styleSheet">
@@ -206,6 +209,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
     </item>
     <item>
      <widget class="QPushButton" name="ColorButton5">
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
       <property name="text">
        <string/>
       </property>

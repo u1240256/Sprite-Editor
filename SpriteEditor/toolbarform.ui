@@ -23,6 +23,9 @@
       <layout class="QHBoxLayout" name="horizontalLayout_2">
        <item>
         <widget class="QToolButton" name="brushToolButton">
+         <property name="styleSheet">
+          <string notr="true">font: 15pt &quot;Segoe UI&quot;;</string>
+         </property>
          <property name="text">
           <string>Brush</string>
          </property>
@@ -40,6 +43,9 @@
       <layout class="QHBoxLayout" name="horizontalLayout_3">
        <item>
         <widget class="QToolButton" name="eraseToolButton">
+         <property name="styleSheet">
+          <string notr="true">font: 15pt &quot;Segoe UI&quot;;</string>
+         </property>
          <property name="text">
           <string>Erase</string>
          </property>
@@ -51,8 +57,12 @@
       <layout class="QHBoxLayout" name="horizontalLayout_4">
        <item>
         <widget class="QToolButton" name="horizontalSymmetryToolButton">
+         <property name="styleSheet">
+          <string notr="true">font: 12pt &quot;Segoe UI&quot;;</string>
+         </property>
          <property name="text">
-          <string>Horizontal Symmetry</string>
+          <string>Horizontal 
+Symmetry</string>
          </property>
         </widget>
        </item>
@@ -62,8 +72,12 @@
       <layout class="QHBoxLayout" name="horizontalLayout_5">
        <item>
         <widget class="QToolButton" name="verticalSymmetryToolButton">
+         <property name="styleSheet">
+          <string notr="true">font: 12pt &quot;Segoe UI&quot;;</string>
+         </property>
          <property name="text">
-          <string>Vertical Symmetry</string>
+          <string>Vertical
+ Symmetry</string>
          </property>
         </widget>
        </item>
@@ -73,8 +87,12 @@
       <layout class="QHBoxLayout" name="horizontalLayout_6">
        <item>
         <widget class="QToolButton" name="onionSkinButtonTool">
+         <property name="styleSheet">
+          <string notr="true">font: 13pt &quot;Segoe UI&quot;;</string>
+         </property>
          <property name="text">
-          <string>Onion Skin</string>
+          <string>Onion 
+Skin</string>
          </property>
         </widget>
        </item>
