@@ -89,7 +89,7 @@ void connectFileMenuAndFrameManager( MainWindow* mainWindow, FrameManager* frame
 
 void connectColorAndSpriteCanvas( ColorManagementModel* colorModel , SpriteCanvasModel* spriteCanvasModel){
     QObject::connect( colorModel,
-                      &ColorManagementModel::changedColor,
+                      &ColorManagementModel::sendActiveColor,
                       spriteCanvasModel,
                       &SpriteCanvasModel::setBrushColor );
 }

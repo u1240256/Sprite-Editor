@@ -16,6 +16,7 @@
 
 #include <QObject>
 #include <QWidget>
+#include <QVector>
 
 class ColorManagementModel : public QObject
 {
@@ -23,36 +24,27 @@ class ColorManagementModel : public QObject
 public:
 
     ///
-    /// \brief ColorManagementModel This uses the default constructor for a color management model.
-    /// \param parent This is not applicable and is set to a null pointer.
+    /// \brief ColorManagementModel - Creates a new ColorManagementModel object.
+    /// \param parent - A parent widget for this ColorManagementModel
     ///
     explicit ColorManagementModel( QObject *parent = nullptr );
 
-    ///
-    /// \brief activeColor a global variable stores Color.
-    ///
-    QColor activeColor;
-
 signals:
-
-    ///
-    /// \brief changedColor This signal is emitted when the active color is changed.
-    /// \param color The new color that has been set as active.
-    ///
-    void changedColor( QColor color );
+    void sendActiveColor( QColor activeColor );
+    void colorAddedToHistory( QColor color );
 
 public slots:
-    ///
-    /// \brief setColor - Sets the active color
-    /// \param color - A color to set the active color to
-    ///
-    void setColor( QColor color );
+    void updateCurrentRedValue( int newRedValue );
+    void updateCurrentBlueValue( int newBlueValue );
+    void updateCurrentGreenValue( int newGreenValue );
+    void updateCurrentAlphaValue( int newAlphaValue );
+    void saveActiveColorToHistory();
+    void selectColorFromHistory( int colorIndex );
+    void getActiveColor();
 
-    ///
-    /// \brief sendCurrentColor - Sends the active color
-    ///        to a connected sprite canvas model.
-    ///
-    void sendCurrentColor();
+private:
+    QColor activeColor;
+    QVector<QColor> colorHistory;
 };
 
 
