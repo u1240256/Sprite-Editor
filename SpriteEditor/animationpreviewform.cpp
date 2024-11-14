@@ -33,7 +33,7 @@ AnimationPreviewForm::AnimationPreviewForm( AnimationPreviewModel* animationPrev
     connect( animationPreviewModel,
              &AnimationPreviewModel::sendFrame,
              ui->currentFrameImageLabel,
-             &QLabel::setPixmap);
+             &QLabel::setPixmap );
 
     // Synchronize the fpsSpinBox and fpsSlider values.
     connect( ui->fpsSpinBox,
@@ -43,29 +43,29 @@ AnimationPreviewForm::AnimationPreviewForm( AnimationPreviewModel* animationPrev
     connect( ui->fpsSlider,
             &QSlider::valueChanged,
             ui->fpsSpinBox,
-            &QSpinBox::setValue);
+            &QSpinBox::setValue );
 
     // Connect the Next Frame button to the animationpreviewmodel's getNextFrameAndStopAnimation slot.
     connect( ui->nextFramePushButton,
              &QPushButton::clicked,
              animationPreviewModel,
-             &AnimationPreviewModel::getNextFrameAndStopAnimation);
+             &AnimationPreviewModel::getNextFrameAndStopAnimation );
 
     // Connect the Previous Frame button to the animationpreviewmodel's getPreviousFrameAndStopAnimation slot.
     connect( ui->previousFramePushButton,
             &QPushButton::clicked,
             animationPreviewModel,
-            &AnimationPreviewModel::getPreviousFrameAndStopAnimation);
+            &AnimationPreviewModel::getPreviousFrameAndStopAnimation );
 
     // Reset the value of FPS slider when Next or Previous Frame buttons are clicked.
     connect( ui->nextFramePushButton,
             &QPushButton::clicked,
             this,
-            &AnimationPreviewForm::resetFpsSlider);
+            &AnimationPreviewForm::resetFpsSlider );
     connect( ui->previousFramePushButton,
             &QPushButton::clicked,
             this,
-            &AnimationPreviewForm::resetFpsSlider);
+            &AnimationPreviewForm::resetFpsSlider );
 
     // Set the preview dimensions based on the label size.
     animationPreviewModel->setPreviewDimensions( ui->currentFrameImageLabel->height() );
