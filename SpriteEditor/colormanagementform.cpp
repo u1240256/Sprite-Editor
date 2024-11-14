@@ -54,8 +54,6 @@ void ColorManagementForm::updateColor(){
     int green = ui->GreenSlider->value();
     int blue = ui->BlueSlider->value();
     int alpha = ui->AlphaSlider->value();
-
-    // scales alpha to 1-10
     alpha = alpha*25.5;
     QColor color(red, green, blue, alpha);
     activeColor = color;

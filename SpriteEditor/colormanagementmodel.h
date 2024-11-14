@@ -2,7 +2,8 @@
  * CS 3505
  * colormanagmentmodel.h
  * Authors:
- * Ethan Nguyen, Munkh-Orgil Purevdorj
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Reviewed by: Bingying Wang
  * Start Date: 11/5/24
  * End Date: 11/12/24
@@ -62,7 +63,7 @@ public slots:
     void setEraseMode( bool isActivated );
 
 private:
-   // QColor selectedColor;   // Selected color (not used in the current code)
+    QColor selectedColor;   // Selected color (not used in the current code)
 };
 
 
