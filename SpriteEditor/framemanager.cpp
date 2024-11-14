@@ -91,9 +91,6 @@ void FrameManager::deleteFrame( int indexToDelete ) {
     if ( frameTimeline.length() <= 1 ) {
         // If there is only one frame, clear the frame instead of deleting it.
         frameTimeline[ indexToDelete ].fill( QColor( 0, 0, 0, 0 ) );
-
-        emit frameChanged( frameTimeline[ indexToDelete ], indexToDelete );
-        emit activeFrameChanged( frameTimeline[ indexToDelete ] );
     } else {
         frameTimeline.remove( indexToDelete );
 
@@ -111,11 +108,11 @@ void FrameManager::deleteFrame( int indexToDelete ) {
                 activeFrameIndex--;
             }
         }
-
-        emit activeFrameChanged( frameTimeline [ activeFrameIndex ] );
-        emit sendSelectedIndex( activeFrameIndex );
-
     }
+
+    emit activeFrameChanged( frameTimeline [ activeFrameIndex ] );
+    emit sendFrame ( frameTimeline [ activeFrameIndex ]);
+    emit sendSelectedIndex( activeFrameIndex );
 
     savedSinceLastEdit = false;
 }

@@ -27,6 +27,9 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="toolTip">
+        <string>Select Brush</string>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton {border: 0px}</string>
        </property>
@@ -47,6 +50,9 @@
      </item>
      <item>
       <widget class="QPushButton" name="eraseToolButton">
+       <property name="toolTip">
+        <string notr="true">Select Eraser</string>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton {border: 0px}</string>
        </property>
@@ -67,6 +73,9 @@
      </item>
      <item>
       <widget class="QPushButton" name="horizontalSymmetryToolButton">
+       <property name="toolTip">
+        <string>Toggle Horizontal Symmetry</string>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton {border: 0px}</string>
        </property>
@@ -87,6 +96,9 @@
      </item>
      <item>
       <widget class="QPushButton" name="verticalSymmetryToolButton">
+       <property name="toolTip">
+        <string>Toggle Vertical Symmetry</string>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton {border: 0px}</string>
        </property>
@@ -107,6 +119,9 @@
      </item>
      <item>
       <widget class="QPushButton" name="onionSkinButtonTool">
+       <property name="toolTip">
+        <string>Toggle Onion Skin</string>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton {border: 0px}</string>
        </property>
